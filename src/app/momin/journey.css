@@ -1,0 +1,585 @@
+/* One accent, generous contact areas, and a keyboard outline on both paper and charcoal. */
+.studio :is(button, a, summary, select, textarea, input, canvas):focus-visible {
+  outline: 2px solid #ff844d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px #151313;
+}
+.studio :is(.paper, footer, .overlay) :focus-visible {
+  outline: 2px solid #121414;
+  box-shadow: 0 0 0 4px #fff9;
+}
+.studio :is(button, a, summary):active {
+  transition-duration: 0.1s;
+}
+.studio .lang {
+  min-width: 40px;
+  min-height: 44px;
+}
+.studio :is(.intro button, .faq a, .foot-actions a, .last a, .networks a) {
+  min-height: 44px;
+}
+.studio .networks a {
+  width: 44px;
+}
+.studio .overlay .close {
+  width: 44px;
+  height: 44px;
+}
+.studio .overlay .close svg {
+  width: 20px;
+}
+/* The image itself accepts tap, Space and the arrow keys. */
+.studio .story-surface {
+  position: absolute;
+  inset: 12% 0 0 auto;
+  width: 45%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+.studio .story .story-surface:focus-visible {
+  outline-offset: -5px;
+  box-shadow: none;
+}
+.story-surface:focus-visible::after {
+  content: attr(aria-label);
+  display: inline-block;
+  color: #fff;
+  background: #060a0bdd;
+  padding: 0.6em 1.15em;
+  border-radius: 30px;
+  font-weight: 550;
+}
+.story .cut-clock {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(57%, 117svh);
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.story .frame.portrait .optical-insert {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #060a0b;
+  display: none;
+}
+.story .frame.portrait .optical-insert[data-loaded="true"] {
+  display: block;
+}
+.story .frame.portrait .optical-insert img {
+  object-position: 50% 46%;
+}
+.story .cut-clock:not(:has([data-loaded="true"])) .lens-index {
+  opacity: 0 !important;
+}
+.story .frame.layers video[hidden] {
+  display: none;
+}
+@media (min-width: 741px) and (max-width: 950px) {
+  .story .cut-clock {
+    width: 55%;
+  }
+}
+@media (max-width: 740px) {
+  .story .cut-clock {
+    width: 100%;
+    height: 61%;
+  }
+  .story.scene0 .cinema .portrait .cut-clock picture {
+    height: 100%;
+  }
+}
+@media (max-width: 740px) and (min-aspect-ratio: 68/100) {
+  .story .cut-clock {
+    height: 54%;
+  }
+}
+.story .lens-index {
+  position: absolute;
+  top: 39%;
+  left: 51%;
+  translate: -50% -50%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffb27a8c;
+}
+.lens-index:before,
+.lens-index:after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-block-color: #ff7733;
+}
+.lens-index:after {
+  inset: 7%;
+  border-width: 1px;
+  border-color: transparent #fff8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story .cut-clock {
+    animation: optics-cut var(--duration) steps(1, end) both;
+  }
+  .story .lens-index {
+    animation: inspect-lens var(--duration) linear both;
+  }
+  .story:not(.running) :is(.cut-clock, .lens-index) {
+    animation-play-state: paused;
+  }
+}
+@keyframes optics-cut {
+  0%,
+  77%,
+  100% {
+    visibility: hidden;
+  }
+  46% {
+    visibility: visible;
+  }
+}
+@keyframes inspect-lens {
+  0%,
+  46% {
+    transform: scale(1.23) rotate(-13deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+  71% {
+    transform: scale(0.97) rotate(77deg);
+    opacity: 1;
+  }
+  77%,
+  100% {
+    transform: scale(0.96) rotate(90deg);
+    opacity: 0;
+  }
+}
+.layers:has(video[hidden]) {
+  background: #070808 url("/lab/exploded.webp") 75% center/50% auto no-repeat;
+}
+.film-box,
+.film-retry {
+  position: relative;
+  aspect-ratio: 1;
+}
+.film-retry {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 20px;
+  color: #fff;
+}
+.film-loading {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #171818e6;
+  font-size: 14px;
+  white-space: nowrap;
+  border-radius: 22px;
+  padding: 9px 17px;
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  .layers:has(video[hidden]) {
+    background-position: center 16%;
+    background-size: auto 40%;
+  }
+}
+@media (max-width: 380px) {
+  .studio .access {
+    gap: 7px;
+  }
+}
+
+.studio summary::-webkit-details-marker {
+  display: none;
+}
+.gallery-scale {
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #100e0c20;
+  margin-top: 25px;
+}
+.gallery-scale i {
+  display: block;
+  height: 100%;
+  background: #e54d17;
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.studio[dir="rtl"] .gallery-scale i {
+  transform-origin: right;
+}
+.studio .paging .round {
+  width: 44px;
+  height: 44px;
+}
+.studio .print .mono {
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+.studio .print > span + span {
+  gap: 12px;
+}
+.questions details[open] summary {
+  color: #a0360c;
+}
+.questions details[open] p {
+  max-width: 50ch;
+}
+@media (max-width: 380px) {
+  .studio .paging .round {
+    width: 40px;
+    height: 40px;
+  }
+  .studio .intro button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .intro button svg {
+    width: 15px;
+  }
+  .studio .print > span + span {
+    font-size: 13px;
+    gap: 7px;
+  }
+}
+
+/* The English menu only needs the four letters in the language switch. */
+@font-face {
+  font-family: "Urdu switch";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/studio/fonts/urdu-switch.woff2") format("woff2");
+}
+.studio[dir="ltr"] .lang {
+  font-family: "Urdu switch", sans-serif;
+}
+
+/* A full-screen blur is expensive to composite behind the native player. */
+.studio .overlay.film::backdrop {
+  background: #050708f7;
+  backdrop-filter: none;
+}
+.studio .overlay.film[open] {
+  animation: none;
+  box-shadow: none;
+}
+.studio .film video {
+  object-fit: cover;
+}
+@media (max-width: 740px) {
+  .studio header.solid {
+    background: #070b0c;
+    backdrop-filter: none;
+  }
+  .studio .overlay::backdrop {
+    background: #050708e8;
+    backdrop-filter: none;
+  }
+  .studio .overlay.film {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 740px) {
+  .story {
+    --picture-height: 76%;
+  }
+  .studio .story-surface {
+    inset: 68px 0 auto;
+    width: 100%;
+    height: calc(60% - 68px);
+  }
+  .story .frame.macro picture,
+  .story .frame.portrait > picture,
+  .story .cut-clock {
+    height: var(--picture-height);
+  }
+  .story .cinema .shade {
+    background: linear-gradient(
+      180deg,
+      #030808d6,
+      transparent 23%,
+      transparent 44%,
+      #060a0b48 56%,
+      #060a0b var(--picture-height)
+    );
+  }
+  .story .layers video {
+    top: 8%;
+    height: 58%;
+  }
+  .story .loupe {
+    top: 42%;
+  }
+}
+@media (max-width: 740px) and (max-height: 740px) {
+  .story {
+    --picture-height: 72%;
+  }
+}
+
+/* The chapter ends just before the certificate would leave the center. */
+.archive-deck {
+  position: absolute;
+  top: 14%;
+  left: 49%;
+  width: 51%;
+  height: 79%;
+  container-type: size;
+  mask-image: linear-gradient(90deg, transparent, black 12% 94%, transparent);
+}
+.archive-deck figure {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 0.7;
+  width: min(56cqw, 61cqh);
+  padding: clamp(4px, 1.35cqw, 10px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 10%;
+  background: #efe8d9;
+  border-radius: 2px;
+  box-shadow:
+    0 8px 22px #0d08055c,
+    0 22px 50px #0d08054a;
+  opacity: 0;
+}
+.archive-deck img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.studio .archive-deck figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #241e19;
+  padding: 1.7% 2% 0;
+  font-size: clamp(8px, min(2.64cqw, 2.85cqh), 14px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.archive-deck figcaption [dir="auto"]:lang(ur) {
+  font-family: "Noto Sans Arabic Variable", sans-serif;
+  font-size: 1.12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene1 .archive-deck figure {
+    --pass: calc(var(--duration) * 1.12);
+    animation: training-scroll var(--pass) cubic-bezier(0.63, 0.03, 0.21, 1)
+      calc(var(--slot) * var(--pass) / 4) both;
+  }
+  .scene1:not(.running) .archive-deck figure {
+    animation-play-state: paused;
+  }
+}
+@keyframes training-scroll {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translate3d(135%, 7%, 0) rotate(16deg) scale(0.73);
+    z-index: 0;
+  }
+  25%,
+  41% {
+    opacity: 0.66;
+    transform: translate3d(64%, 2%, 0) rotate(10deg) scale(0.83);
+    z-index: 1;
+  }
+  50%,
+  66% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    z-index: 3;
+  }
+  75%,
+  91% {
+    opacity: 0.66;
+    transform: translate3d(-64%, 2%, 0) rotate(-10deg) scale(0.83);
+    z-index: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-135%, 7%, 0) rotate(-16deg) scale(0.73);
+    z-index: 0;
+  }
+}
+@media (max-width: 740px) {
+  .archive-deck {
+    inset: 12% 0 auto;
+    width: 100%;
+    height: 54%;
+    mask-image: none;
+  }
+}
+@media (max-width: 740px) and (max-height: 740px) {
+  .archive-deck {
+    top: 12%;
+    height: 51%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-deck figure:nth-child(4) {
+    opacity: 0.66;
+    transform: translateX(-64%) rotate(-10deg) scale(0.83);
+  }
+  .archive-deck figure:nth-child(5) {
+    opacity: 1;
+    z-index: 1;
+  }
+  .archive-deck figure:nth-child(6) {
+    opacity: 0.66;
+    transform: translateX(64%) rotate(10deg) scale(0.83);
+  }
+}
+
+/* The certificate mark shares the story's baseline and opens the original scan. */
+.credential {
+  position: relative;
+  width: fit-content;
+  z-index: 1;
+  animation: rise 0.7s var(--ease) both;
+}
+.technician-badge {
+  --seal: clamp(40px, 3.55vw, 64px);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: calc(var(--seal) * 0.3);
+  border-radius: 8px;
+  color: #fcfbf8;
+  text-align: start;
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-shadow: 0 1px 6px #05080880;
+}
+.technician-emblem {
+  width: auto;
+  height: calc(var(--seal) * 1.07);
+  flex: none;
+  filter: drop-shadow(0 1px 4px #0004);
+}
+.technician-sensor {
+  fill: var(--hot);
+}
+.technician-type {
+  display: grid;
+  line-height: 1.14;
+  gap: calc(var(--seal) * 0.082);
+  padding-inline-start: calc(var(--seal) * 0.3);
+  border-inline-start: 1px solid #ffffff55;
+}
+.technician-type strong {
+  font-size: calc(var(--seal) * 0.397);
+  font-weight: 640;
+  letter-spacing: -0.035em;
+}
+.technician-type > span {
+  color: #e0dfdb;
+  font-size: calc(var(--seal) * 0.319);
+  font-weight: 490;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.technician-type i {
+  width: 0.25em;
+  height: 0.25em;
+  border-radius: 50%;
+  background: var(--hot);
+}
+.technician-type svg {
+  height: 1.1em;
+  width: 1.1em;
+  color: #ff8e53;
+  margin-inline-start: -0.28em;
+  transition: transform 0.3s var(--ease);
+}
+.studio[dir="rtl"] .technician-type {
+  line-height: 1.68;
+  font-family: var(--urdu);
+  gap: 0;
+}
+.studio[dir="rtl"] .technician-type :is(span, strong) {
+  letter-spacing: normal;
+}
+.studio[dir="rtl"] .technician-type svg {
+  scale: -1 1;
+}
+@media (max-width: 740px) {
+  .technician-badge {
+    --seal: clamp(36px, 9.7vw, 43px);
+    padding: 8px 13px;
+    gap: calc(var(--seal) * 0.26);
+    border-radius: 14px;
+    border: 1px solid #ffffff32;
+    background: linear-gradient(125deg, #ffffff0e, transparent 64%), #0a0d0ee8;
+    box-shadow:
+      inset 0 1px #ffffff08,
+      0 3px 14px #0002;
+  }
+  .technician-type {
+    padding-inline-start: calc(var(--seal) * 0.26);
+  }
+  .studio[dir="rtl"] .technician-badge {
+    padding-block: 5px;
+  }
+  .studio[dir="rtl"] .technician-type > span {
+    font-size: calc(var(--seal) * 0.35);
+  }
+  .technician-type strong {
+    font-size: calc(var(--seal) * 0.405);
+  }
+}
+@media (hover: hover) {
+  .technician-badge:hover .technician-type svg {
+    transform: translate(2px, -2px);
+  }
+  .technician-badge:hover .technician-type > span {
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .technician-sensor {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stethoscope-beat 1s 0.58s var(--ease);
+  }
+  .technician-badge:active {
+    transform: scale(0.985);
+  }
+}
+@keyframes stethoscope-beat {
+  0%,
+  48%,
+  100% {
+    transform: scale(1);
+  }
+  21% {
+    transform: scale(1.42);
+    fill: #ffbb82;
+  }
+  66% {
+    transform: scale(1.18);
+    fill: #ff9d66;
+  }
+}

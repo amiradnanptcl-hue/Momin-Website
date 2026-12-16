@@ -1,58 +1,90 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Mono, Syne } from "next/font/google";
-import localFont from "next/font/local";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource-variable/noto-sans-arabic";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
-
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-});
-
-const kugile = localFont({
-  src: "../fonts/Kugile-Regular.ttf",
-  variable: "--font-kugile",
-  display: "swap",
-});
+// Link crawlers need an absolute, public image URL in the initial HTML.
+const site = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NETLIFY === "true"
+      ? "https://mominali.tech"
+      : "https://momin-ali-ifix.vercel.app"),
+);
+const title = "Momin Ali | iFix Repair · iPhone Repair Specialist";
+const description =
+  "Explore eight iPhone repairs, see Momin at work and request a quote. Serving Islamabad, Rawalpindi and Lahore, with mail-in service available.";
+const image = new URL("/studio/ifix-momin-ali.jpg", site).href;
+const alt =
+  "Momin Ali using a microscope to inspect an iPhone, with the iFix Repair logo";
 
 export const metadata: Metadata = {
-  title: "Momin Ali — Certified iPhone Technician",
-  description: "Level 1 & 2 Certified Apple Device Repair Specialist from iPhone Fix Lab, Lahore. Screen repair, micro-soldering, board-level diagnostics.",
+  metadataBase: site,
+  title,
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Momin Ali — Certified iPhone Technician",
-    description: "Level 1 & 2 Certified Apple Device Repair Specialist from iPhone Fix Lab, Lahore.",
-    images: [{ url: "/momin/og-image.jpg", width: 1200, height: 630 }],
     type: "website",
-    url: "https://mominali.tech",
+    siteName: "iFix Repair",
+    locale: "en_PK",
+    url: site.href,
+    title,
+    description,
+    images: [
+      {
+        url: image,
+        secureUrl: image,
+        type: "image/jpeg",
+        width: 1200,
+        height: 630,
+        alt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Momin Ali — Certified iPhone Technician",
-    description: "Level 1 & 2 Certified Apple Device Repair Specialist from iPhone Fix Lab, Lahore.",
-    images: ["/momin/og-image.jpg"],
+    title,
+    description,
+    images: [{ url: image, alt }],
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
+  const profile = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "iPhone repair by Momin Ali",
+    serviceType: "iPhone repair",
+    url: site.href,
+    areaServed: ["Islamabad", "Rawalpindi", "Lahore"].map((name) => ({
+      "@type": "City",
+      name,
+    })),
+    provider: {
+      "@type": "Person",
+      name: "Momin Ali",
+      jobTitle: "iPhone repair technician",
+      email: "contact@mominali.tech",
+      telephone: "+923120123816",
+      image: new URL("/momin/lab-sitting-relaxed.jpeg", site).href,
+      sameAs: [
+        "https://www.instagram.com/momin__512",
+        "https://www.tiktok.com/@momin_ali_512",
+      ],
+    },
+  };
   return (
     <html lang="en">
-      <body className={`${dmSans.variable} ${dmMono.variable} ${syne.variable} ${kugile.variable} antialiased`}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }}
+        />
         {children}
       </body>
     </html>

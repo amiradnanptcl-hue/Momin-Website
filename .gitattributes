@@ -1,0 +1,2 @@
+# vCard requires CRLF delimiters. Preserve them across checkouts.
+*.vcf -text whitespace=cr-at-eol

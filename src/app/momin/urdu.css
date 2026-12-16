@@ -1,0 +1,302 @@
+/* Noto's Urdu forms need natural spacing, room for marks above and below
+   the baseline, and normal width even beside condensed Latin display type. */
+.studio[dir="rtl"] {
+  --urdu: "Noto Sans Arabic Variable", sans-serif;
+  --sans: "Inter Variable", var(--urdu);
+  --title: "Archivo Variable", var(--urdu);
+  font-family: var(--urdu);
+  letter-spacing: normal;
+}
+.studio[dir="rtl"]
+  :is(
+    h2.display,
+    h3,
+    .story-type,
+    .drawer-film-title,
+    .stub div,
+    .foot-top h2,
+    .request-title h3
+  ) {
+  font-family: var(--urdu);
+  font-variation-settings: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  margin-inline: 0;
+}
+.studio[dir="rtl"]
+  :is(
+    .mono,
+    nav a,
+    .pill,
+    .questions summary,
+    .questions details p,
+    .intro button,
+    .intro p,
+    .foot-actions a,
+    .last a,
+    .print > span + span,
+    .words p,
+    .faq a,
+    .viewer-foot,
+    .step-body p,
+    .process-next,
+    .steps button,
+    .request-form,
+    .request-intro p,
+    .request-row select,
+    .send-request
+  ) {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+.studio[dir="rtl"] :is(.direct > [dir="ltr"], .drawer-top .lang, .film-time) {
+  font-family: var(--sans);
+}
+.studio[dir="rtl"] .mono:not([dir="ltr"]) {
+  font-family: var(--urdu);
+  font-weight: 560;
+}
+.studio[dir="rtl"] :is(.kicker, .eyeline) {
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.65;
+}
+.studio[dir="rtl"] main .kicker {
+  font-size: clamp(17px, 1.5vw, 23px);
+  line-height: 1.62;
+}
+.studio[dir="rtl"] .story-type {
+  line-height: 1.62;
+  gap: 0.2em;
+}
+.studio[dir="rtl"] .story-type span {
+  overflow: visible;
+}
+.studio[dir="rtl"] .story-type strong {
+  padding: 0;
+  animation-name: rise;
+}
+.studio[dir="rtl"] .words p {
+  line-height: 1.85;
+  max-width: 30em;
+  text-wrap: pretty;
+}
+.studio[dir="rtl"]
+  :is(
+    .intro p,
+    .intro button,
+    .faq a,
+    .questions summary,
+    .print > span + span,
+    .viewer-foot,
+    .foot-top p,
+    .last a,
+    .foot-actions a,
+    .plate-caption,
+    .process-next
+  ) {
+  line-height: 1.85;
+}
+.studio[dir="rtl"] .questions details p {
+  padding-inline: 0 26px;
+  line-height: 1.95;
+  max-width: 35em;
+}
+.studio[dir="rtl"] .questions summary {
+  font-weight: 630;
+}
+.studio[dir="rtl"]
+  :is(.paging, .viewer-foot, .intro, .faq a, .process-next, .send-request)
+  svg {
+  scale: -1 1;
+}
+.studio[dir="rtl"] .intro button svg:first-child {
+  scale: none;
+}
+.studio[dir="rtl"] .process-title h2.display {
+  font-size: clamp(36px, 4.25vw, 80px);
+  line-height: 1.55;
+}
+.studio[dir="rtl"] .process-title .kicker {
+  margin-bottom: 3px;
+}
+.studio[dir="rtl"] .steps {
+  margin-block: clamp(16px, 1.7vw, 32px);
+}
+.studio[dir="rtl"] .steps button {
+  font-size: clamp(14px, 1.2vw, 21px);
+  line-height: 1.8;
+}
+.studio[dir="rtl"] .step-body h3 {
+  font-size: clamp(22px, 1.95vw, 37px);
+  line-height: 1.6;
+}
+.studio[dir="rtl"] .step-body p {
+  line-height: 1.82;
+  margin-top: 6px;
+  min-height: 5.46em;
+}
+.studio[dir="rtl"] .stub {
+  line-height: 1.72;
+}
+.studio[dir="rtl"] .stub div {
+  font-size: 4.12cqw;
+}
+.studio[dir="rtl"] .plate-caption {
+  font-size: clamp(13px, 2.7cqw, 18px);
+  padding-block: 1.12cqw;
+}
+.studio[dir="rtl"] .plate-index bdi {
+  letter-spacing: 0.055em;
+}
+@media (max-width: 800px) {
+  .studio[dir="rtl"] .process-title h2.display {
+    font-size: clamp(31px, 9vw, 52px);
+  }
+  .studio[dir="rtl"] .process-title {
+    margin-bottom: 14px;
+  }
+  .studio[dir="rtl"] .steps button {
+    gap: 5px;
+  }
+  .studio[dir="rtl"] .service-route {
+    padding-block: 29px 38px;
+  }
+  .studio[dir="rtl"] .step-body p {
+    line-height: 1.78;
+    min-height: 5.34em;
+  }
+  .studio[dir="rtl"] .process-next {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .studio[dir="rtl"] .story-type {
+    font-size: clamp(38px, 12.2vw, 61px);
+  }
+  .studio[dir="rtl"] .words p {
+    font-size: clamp(15px, 4.1vw, 18px);
+    max-width: 100%;
+  }
+  .studio[dir="rtl"] .intro button {
+    font-size: 14px;
+  }
+  .studio[dir="rtl"] .print > span + span {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .studio[dir="rtl"] .print .mono {
+    font-size: 11px;
+    flex: none;
+  }
+  .studio[dir="rtl"] .questions details p {
+    padding-inline: 0;
+    font-size: 16px;
+  }
+  .studio[dir="rtl"] .tour-info p {
+    line-height: 1.8;
+  }
+}
+.studio[dir="rtl"] .request-title h3 {
+  font-size: clamp(42px, 4.4vw, 53px);
+  line-height: 1.38;
+  max-width: 5em;
+}
+.studio[dir="rtl"] .request-title .kicker {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+.studio[dir="rtl"] .request-intro p {
+  line-height: 1.77;
+  max-width: 21em;
+}
+.studio[dir="rtl"]
+  :is(
+    .request-row select,
+    .request-row > span:nth-child(2),
+    .request-note,
+    .request-note textarea,
+    .draft-preview p,
+    .draft-actions button,
+    .request-end small
+  ) {
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+.studio[dir="rtl"] .request-row > span:nth-child(2) {
+  font-size: 13px;
+}
+.studio[dir="rtl"] .request-note em,
+.studio[dir="rtl"] .request-note bdi,
+.studio[dir="rtl"] .request-end small {
+  font-size: 13px;
+}
+.studio[dir="rtl"] .request-note textarea {
+  font-family: var(--sans);
+}
+.studio[dir="rtl"] .draft-preview {
+  border-radius: 17px 17px 4px 17px;
+}
+.studio[dir="rtl"] .draft-actions button {
+  font-size: 14px;
+}
+.studio[dir="rtl"] .send-request {
+  font-size: 17px;
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .studio[dir="rtl"] .request-title h3 {
+    font-size: clamp(28px, 8vw, 42px);
+    line-height: 1.48;
+  }
+  .studio[dir="rtl"] .request-intro {
+    min-height: 0;
+    gap: 7px;
+    padding-block: 17px 13px;
+  }
+  .studio[dir="rtl"] .request-intro p {
+    max-width: 15.5em;
+  }
+  .studio[dir="rtl"] .request-device {
+    mask-image:
+      linear-gradient(transparent, #000 20%, #000 74%, transparent),
+      linear-gradient(-90deg, transparent, #000 24%);
+  }
+  .studio[dir="rtl"] .request-row {
+    padding-block: 7px;
+  }
+}
+.studio[dir="rtl"] .request-row select[dir="ltr"] {
+  text-align: right;
+  font-family: var(--sans);
+}
+@media (min-width: 741px) {
+  .studio[dir="rtl"] .story-type {
+    font-size: min(6.15vw, 115px);
+  }
+  .studio[dir="rtl"] .scene2 .cinema .shade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      #04090c6b,
+      #060b0ebd 43%,
+      transparent 68%
+    );
+  }
+  .studio[dir="rtl"] .scene3 .script {
+    width: 44%;
+  }
+  .studio[dir="rtl"] .scene3 .story-type {
+    font-size: min(5.85vw, 110px);
+  }
+}
+@media (max-width: 360px) {
+  .studio[dir="rtl"] .request-row {
+    padding-inline: 10px;
+    column-gap: 8px;
+  }
+  .studio[dir="rtl"] .request-intro p {
+    max-width: 14em;
+  }
+}

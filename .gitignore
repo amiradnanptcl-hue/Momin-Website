@@ -40,7 +40,15 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
-
 # Local Netlify folder
 .netlify
+
+# Locally installed Codex skills
+/.agents/skills/
+
+
+# Local design tools and generated test files
+/.21st/
+/qa/
+__pycache__/
+*.py[cod]

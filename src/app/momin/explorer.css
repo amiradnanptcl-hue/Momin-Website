@@ -1,0 +1,860 @@
+/* Project a small caption from the component. No modal or scroll lock. */
+.repair-note {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  container-type: inline-size;
+  pointer-events: none;
+  visibility: hidden;
+}
+.repair-note[data-visible="true"] {
+  visibility: visible;
+}
+.repair-lead {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffa46e;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.25px;
+  filter: drop-shadow(0 1px 1px #0c0807e6);
+}
+.repair-lead path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.23s ease-in,
+    opacity 0.16s ease-in;
+}
+.repair-note[data-open="true"][data-visible="true"] .repair-lead path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  animation: trace-lead 0.4s var(--ease) both;
+}
+@keyframes trace-lead {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.studio .repair-pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: auto;
+  background: transparent;
+}
+.repair-pin span {
+  position: relative;
+  display: block;
+  width: 13px;
+  height: 13px;
+  background: var(--hot);
+  border-radius: 50%;
+  border: 2px solid #fff1e6;
+  box-shadow:
+    0 0 0 4px #170c07a3,
+    0 0 16px #ff7123b0;
+  transition: transform 0.3s var(--ease);
+}
+.repair-pin span::before,
+.repair-pin span::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid #ffb077;
+}
+.repair-note[data-visible="true"] .repair-pin span::before {
+  animation: pin-light 1.6s 0.08s ease-out 2 both;
+}
+@keyframes pin-light {
+  from {
+    opacity: 1;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+.repair-pin span::after {
+  opacity: 0;
+}
+.repair-note[data-open="false"] .repair-pin span,
+.repair-pin:focus-visible span {
+  transform: scale(1.55);
+}
+.repair-note[data-open="false"] .repair-pin span::after {
+  background:
+    linear-gradient(#23170e 0 0) center/7px 1px no-repeat,
+    linear-gradient(#23170e 0 0) center/1px 7px no-repeat;
+  border: 0;
+  opacity: 1;
+}
+.repair-card {
+  position: absolute;
+  width: clamp(185px, 37cqw, 236px);
+  max-width: calc(100% - 26px);
+  padding: 11px 13px 12px;
+  color: #fffbf6;
+  border-radius: 15px;
+  border: 1px solid #ffffff38;
+  background: linear-gradient(122deg, #252528f5, #131315f2);
+
+  box-shadow:
+    inset 0 1px #fff1,
+    0 12px 34px #0004,
+    0 4px 8px #0003;
+  font: 500 clamp(13px, 2.25cqw, 16px)/1.4 var(--sans);
+  letter-spacing: -0.017em;
+  opacity: 0;
+  transform: translateY(5px) scale(0.88);
+  transition:
+    transform 0.2s ease,
+    opacity 0.16s ease;
+}
+.repair-note[data-open="true"][data-visible="true"] .repair-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  animation: pop-note 0.34s 0.14s cubic-bezier(0.2, 1.12, 0.36, 1) both;
+}
+@keyframes pop-note {
+  from {
+    transform: translateY(5px) scale(0.87);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.repair-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+  line-height: 1.25;
+  color: #fffaf6;
+}
+.repair-caption > svg {
+  color: var(--ice);
+  flex-shrink: 0;
+}
+.repair-caption strong {
+  font-weight: 650;
+  font-size: 1.055em;
+}
+.studio .repair-caption button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 22px;
+  width: 22px;
+  margin: -2px -3px -2px auto;
+  color: #e1dcd7;
+  border-radius: 50%;
+  background: #ffffff14;
+}
+.studio .repair-caption button::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+.studio .repair-caption button:hover {
+  background: #ffffff2a;
+  color: white;
+}
+.repair-card p {
+  font-weight: 420;
+  color: #e2dfdb;
+  text-wrap: pretty;
+}
+.repair-card[dir="rtl"] {
+  letter-spacing: 0;
+  font-family: "Noto Sans Arabic Variable", sans-serif;
+  line-height: 1.65;
+}
+.repair-card[dir="rtl"] .repair-caption {
+  line-height: 1.55;
+}
+.studio .repair-card[dir="rtl"] button {
+  margin: -2px auto -2px -3px;
+}
+@container (max-width:400px) {
+  .repair-card {
+    width: min(189px, 68cqw);
+    padding: 9px 11px 10px;
+    border-radius: 12px;
+  }
+  .repair-caption {
+    gap: 6px;
+  }
+}
+/* One assembly, one labelled component and one path through the services. */
+.studio .repair-tour {
+  --ice: #ff905c;
+  --note-tint: #ffc7a7;
+  background:
+    radial-gradient(
+      ellipse 54% 95% at 67% 48%,
+      #231d19 0%,
+      #111313 52%,
+      transparent 90%
+    ),
+    #090c0d;
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid #ffffff14;
+  overflow: clip;
+  padding-block: clamp(44px, 6.1svh, 96px);
+}
+.repair-tour::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 48% 58% at 69% 50%, #000a, transparent);
+}
+.tour-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 58fr);
+  grid-template-rows: 1fr auto 1fr;
+  grid-template-areas: "heading device" "info device" "track device";
+  column-gap: 5%;
+  align-items: center;
+}
+.tour-head {
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  align-self: end;
+  margin-bottom: clamp(30px, 4.6svh, 74px);
+}
+.studio .tour-head h2.display {
+  font-size: clamp(21px, 2.13vw, 40px);
+  line-height: 1;
+  color: #fff9f3;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.tour-count.mono {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #aaa6a3;
+  white-space: nowrap;
+  margin-inline-start: auto;
+}
+.tour-count b {
+  color: var(--ice);
+  font-weight: 500;
+}
+.tour-device {
+  position: relative;
+  grid-area: device;
+  min-width: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y pinch-zoom;
+  transform: translateX(var(--shift, 0px));
+  transition: transform 0.32s var(--ease);
+}
+.tour-device[data-dragging="true"] {
+  cursor: grabbing;
+  transition: none;
+}
+.tour-device :is(button, svg) {
+  touch-action: pan-y pinch-zoom;
+}
+.device-camera {
+  height: clamp(400px, min(47vw, 75svh), 880px);
+  position: relative;
+  isolation: isolate;
+}
+.specimen,
+.specimen canvas,
+.specimen picture,
+.specimen picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.specimen canvas {
+  opacity: 0;
+}
+.specimen[data-live="true"] canvas {
+  opacity: 1;
+}
+.device-camera:has(canvas[data-moving]) .repair-note,
+.device-camera:has(.current-pose[data-ready="false"]) .repair-note,
+.specimen picture[data-ready="false"] {
+  opacity: 0;
+}
+.specimen picture img {
+  display: block;
+}
+.specimen:has(.current-pose[data-ready="true"]) .former-pose {
+  opacity: 0;
+  transition: opacity 0.28s;
+}
+.specimen .current-pose[data-ready="true"] {
+  animation: service-arrive 0.43s var(--ease) both;
+}
+@keyframes service-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--step-dir) * 5%)) scale(0.965);
+  }
+}
+.tour-device .repair-card {
+  background: linear-gradient(120deg, #262626f7, #151514f5);
+  color: #fffaf5;
+  border-color: #ffffff33;
+  box-shadow:
+    0 10px 33px #0004,
+    inset 0 1px 0 #ffffff09;
+}
+.tour-device .repair-caption button {
+  margin-inline-end: -2px;
+}
+.studio .tour-device .repair-caption button:after {
+  inset: -11px;
+}
+.tour-device[data-dragging="true"] .repair-note {
+  opacity: 0.28;
+}
+.tour-device .repair-note {
+  transition: opacity 0.18s;
+}
+.tour-device .swipe-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.005em;
+  color: #ccc7bf;
+  padding-top: 12px;
+  line-height: 20px;
+  transition: opacity 0.28s;
+}
+.tour-device .swipe-tip svg {
+  color: var(--ice);
+  animation: drag-hint 1.5s 0.12s ease-in-out 3;
+}
+@keyframes drag-hint {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateX(-6px);
+  }
+  70% {
+    transform: translateX(3px);
+  }
+}
+.tour-device[data-moved="true"] .swipe-tip {
+  opacity: 0;
+}
+.tour-track {
+  grid-area: track;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(26px, 4svh, 62px);
+}
+.tour-rail {
+  height: 46px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  --grip: 44px;
+}
+.tour-ticks {
+  position: absolute;
+  inset: 50% calc(var(--grip) * 0.5) auto;
+  height: 2px;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff34;
+}
+.tour-ticks::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  transform: scaleX(calc(var(--position) / 7));
+  transform-origin: left;
+  background: var(--hot);
+  transition: transform 0.18s var(--ease);
+}
+.studio[dir="rtl"] .tour-ticks::before {
+  transform-origin: right;
+}
+.tour-ticks i {
+  position: relative;
+  width: 2px;
+  height: 10px;
+  background: #a0a09d;
+  border-radius: 2px;
+}
+.tour-ticks i[data-past="true"] {
+  background: var(--hot);
+}
+.tour-rail input {
+  --thumb:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 32'%3E%3Cpath d='M18 11l-5 5 5 5m8-10 5 5-5 5' stroke='%23181512' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
+      center / 44px 32px no-repeat,
+    linear-gradient(140deg, #ff8047, var(--hot));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  touch-action: pan-y pinch-zoom;
+  border: 0;
+  border-radius: 15px;
+}
+.tour-rail input:active {
+  cursor: grabbing;
+}
+.tour-rail input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--grip);
+  height: 32px;
+  border-radius: 18px;
+  background: var(--thumb);
+  box-shadow:
+    0 0 0 4px #141413,
+    0 2px 14px #ff6a2b25,
+    inset 0 1px 1px #ffbc90;
+  transition: scale 0.22s var(--ease);
+}
+.tour-rail input::-moz-range-thumb {
+  width: var(--grip);
+  height: 32px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--thumb);
+  box-shadow:
+    0 0 0 4px #141413,
+    0 2px 14px #ff6a2b25,
+    inset 0 1px 1px #ffbc90;
+}
+.tour-rail input:active::-webkit-slider-thumb {
+  scale: 1.06;
+}
+.tour-info {
+  grid-area: info;
+}
+.tour-picker {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+}
+/* Reserve the space of the tallest translation so cycling never shifts
+   the progress rail, CTA, or the page below the explorer. */
+.tour-descriptions {
+  display: grid;
+}
+.tour-picker h3,
+.tour-descriptions p {
+  grid-area: 1/1;
+}
+.tour-picker h3[aria-hidden="true"],
+.tour-descriptions p[aria-hidden="true"] {
+  visibility: hidden;
+  animation: none;
+  pointer-events: none;
+}
+.tour-picker h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(36px, 3.65vw, 70px);
+  line-height: 1.08;
+  font-weight: 625;
+  letter-spacing: -0.053em;
+  animation: rise 0.34s var(--ease);
+}
+.tour-picker svg {
+  flex: none;
+  color: var(--ice);
+  transition: transform 0.25s;
+}
+.tour-picker:hover svg {
+  transform: translateY(3px);
+}
+.tour-picker select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 16px;
+}
+.tour-picker:focus-within {
+  outline: 2px solid var(--ice);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.tour-info p {
+  margin-top: 18px;
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.53;
+  color: #d4d4d1;
+  max-width: 43ch;
+  text-wrap: pretty;
+  animation: rise 0.34s var(--ease);
+}
+.tour-info .primary {
+  margin-top: 26px;
+  min-height: 52px;
+}
+.studio[dir="rtl"] .tour-head h2.display {
+  font-size: clamp(20px, 2.1vw, 38px);
+  line-height: 1.5;
+}
+.studio[dir="rtl"] .tour-picker h3 {
+  font-size: clamp(28px, 3.3vw, 58px);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.studio[dir="rtl"] .repair-tour {
+  background: radial-gradient(
+    ellipse 68% 98% at 35% 48%,
+    #241f1c,
+    #101315 51%,
+    #090c0d
+  );
+}
+.studio[dir="rtl"] .tour-info p {
+  line-height: 1.8;
+}
+@media (max-width: 1000px) {
+  .tour-inner {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 57fr);
+    column-gap: 3%;
+  }
+  .tour-picker h3 {
+    font-size: clamp(28px, 3.4vw, 36px);
+  }
+  .tour-track {
+    gap: 8px;
+  }
+  .tour-head {
+    margin-bottom: 24px;
+  }
+  .tour-device .repair-card {
+    font-size: 13px;
+  }
+  .tour-info p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 740px), (max-width: 950px) and (orientation: portrait) {
+  .studio .repair-tour,
+  .studio[dir="rtl"] .repair-tour {
+    padding-block: clamp(24px, 4.1svh, 46px) clamp(36px, 6svh, 76px);
+    background: radial-gradient(
+      ellipse 90% 48% at 57% 34%,
+      #2a211c 0%,
+      #131516 49%,
+      #0a0d0e 100%
+    );
+  }
+  .repair-tour:before {
+    mask-image: radial-gradient(ellipse 74% 48% at 50% 37%, #000b, transparent);
+    background-size: 30px 30px;
+  }
+  .tour-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "heading" "device" "track" "info";
+  }
+  .tour-head {
+    margin-bottom: 12px;
+    gap: 7px;
+  }
+  .studio .tour-head h2.display {
+    font-size: clamp(22px, 7.35vw, 44px);
+  }
+  .tour-count.mono {
+    font-size: 12px;
+    letter-spacing: -0.025em;
+  }
+  .studio[dir="rtl"] .tour-head h2.display {
+    font-size: clamp(20px, 6.2vw, 36px);
+  }
+  .tour-device {
+    margin-inline: -3vw;
+  }
+  .device-camera {
+    height: clamp(285px, min(96vw, 43svh), 534px);
+  }
+  .tour-device .repair-card {
+    width: clamp(158px, 45vw, 212px);
+    font-size: 12px;
+    line-height: 1.38;
+    padding: 9px 11px;
+    border-radius: 13px;
+  }
+  .tour-device .repair-caption {
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .tour-device .repair-caption > svg {
+    width: 15px;
+  }
+  .tour-device .repair-caption strong {
+    font-size: 13px;
+  }
+  .tour-device .repair-caption button {
+    background: transparent;
+  }
+  .tour-device .swipe-tip {
+    padding-top: 0;
+    font-size: 12px;
+  }
+  .tour-track {
+    margin-block: 5px 13px;
+    gap: 16px;
+  }
+  .tour-rail {
+    height: 44px;
+  }
+  .tour-picker h3 {
+    font-size: clamp(24px, 7vw, 35px);
+  }
+  .studio[dir="rtl"] .tour-picker h3 {
+    font-size: clamp(22px, 6.8vw, 32px);
+  }
+  .tour-info p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.46;
+  }
+  .tour-info .primary {
+    margin-top: 20px;
+    min-height: 48px;
+  }
+}
+@media (max-height: 740px) and (max-width: 740px) {
+  .studio .repair-tour,
+  .studio[dir="rtl"] .repair-tour {
+    padding-block: 19px 32px;
+  }
+  .tour-head {
+    margin-bottom: 6px;
+  }
+  .tour-track {
+    margin-block: 2px 7px;
+    gap: 12px;
+  }
+  .device-camera {
+    height: clamp(258px, min(89vw, 41.5svh), 309px);
+  }
+  .tour-picker h3 {
+    font-size: clamp(22px, 6.85vw, 26px);
+  }
+  .tour-info p {
+    font-size: 15px;
+    margin-top: 3px;
+  }
+  .tour-info .primary {
+    margin-top: 14px;
+  }
+}
+
+.device-camera[data-pose="0"] .specimen {
+  top: clamp(34px, 6svh, 59px);
+  height: calc(100% - clamp(34px, 6svh, 59px));
+}
+.device-camera:not([data-pose="0"]) .specimen {
+  mask-image: radial-gradient(
+    ellipse 66% 65% at center,
+    black 61%,
+    transparent 100%
+  );
+}
+.tour-device .mouse-hint {
+  display: none;
+}
+@media (pointer: fine) {
+  .tour-device .finger-hint {
+    display: none;
+  }
+  .tour-device .mouse-hint {
+    display: inline;
+  }
+}
+@media (min-width: 951px) {
+  .tour-picker h3 {
+    font-size: clamp(28px, 2.98vw, 55px);
+  }
+  .tour-info p {
+    min-height: 4.6em;
+  }
+}
+@media (max-width: 740px) {
+  .tour-track {
+    margin-block: 0 8px;
+  }
+  .tour-info p {
+    min-height: 4.38em;
+  }
+  .tour-device .repair-card {
+    width: clamp(166px, 47vw, 202px);
+  }
+  .tour-info .primary {
+    margin-top: 14px;
+  }
+  .device-camera[data-pose="0"] .specimen {
+    top: 54px;
+    height: calc(100% - 54px);
+  }
+  .tour-device .swipe-tip {
+    height: 20px;
+  }
+  .studio[dir="rtl"] .tour-info p {
+    min-height: 4.7em;
+    line-height: 1.58;
+  }
+}
+@media (max-height: 680px) and (max-width: 740px) {
+  .device-camera {
+    height: clamp(229px, 40svh, 276px);
+  }
+  .tour-info p {
+    min-height: 0;
+  }
+  .tour-head {
+    margin-bottom: 7px;
+  }
+  .tour-picker h3 {
+    font-size: 23px;
+  }
+  .tour-track {
+    margin-bottom: 0;
+  }
+  .tour-device .swipe-tip {
+    font-size: 11.5px;
+  }
+  .tour-info .primary {
+    min-height: 44px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .tour-device .repair-card {
+    padding: 7px 10px;
+  }
+  .device-camera[data-pose="0"] .specimen {
+    top: 45px;
+    height: calc(100% - 45px);
+  }
+}
+@media (max-width: 740px) and (max-height: 600px) {
+  .studio .repair-tour,
+  .studio[dir="rtl"] .repair-tour {
+    padding-top: 12px;
+  }
+  .tour-head {
+    margin-bottom: 3px;
+  }
+  .device-camera {
+    height: clamp(211px, 37.5svh, 225px);
+  }
+  .tour-info p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .tour-info .primary {
+    margin-top: 9px;
+  }
+}
+@media (max-width: 519px) and (max-height: 740px) {
+  .studio #services.repair-tour {
+    scroll-margin-top: 61px;
+  }
+}
+.playback-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  color: #faf8f4;
+  border-radius: 50%;
+}
+.time-ring {
+  position: absolute;
+  transform: rotate(-90deg);
+}
+.tour-elapsed {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: tour-progress linear both;
+}
+.playback-dial:active {
+  scale: 0.95;
+}
+@media (hover: hover) {
+  .playback-dial:hover {
+    color: var(--dial-accent, var(--ice));
+  }
+}
+@keyframes tour-progress {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (max-width: 740px) {
+  .tour-track {
+    gap: 8px;
+  }
+}

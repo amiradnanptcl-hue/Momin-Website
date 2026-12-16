@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Momin Ali · iFix Repair</title>
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2");
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+        font-weight: 100 900;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: #080708;
+        color: #fffcf6;
+        font-family: Inter, Arial, sans-serif;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      header {
+        position: absolute;
+        top: 53px;
+        left: 62px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        font-size: 37px;
+        font-weight: 650;
+        letter-spacing: -1.7px;
+      }
+      header:before {
+        content: "";
+        order: 1;
+        width: 2px;
+        height: 53px;
+        background: linear-gradient(
+          transparent,
+          #fff9 22%,
+          #fff9 78%,
+          transparent
+        );
+        transform: skew(-10deg);
+      }
+      header span {
+        order: 2;
+      }
+      .logo {
+        width: 155px;
+      }
+      h1 {
+        margin: 0;
+        position: absolute;
+        left: 54px;
+        top: 176px;
+        font:
+          820 145px/0.92 Archivo,
+          sans-serif;
+        font-variation-settings: "wdth" 94;
+        letter-spacing: -0.042em;
+      }
+      h1 span {
+        display: block;
+        color: #ff763c;
+      }
+      .cta {
+        position: absolute;
+        left: 62px;
+        bottom: 55px;
+        display: flex;
+        gap: 23px;
+        align-items: center;
+        color: #fffaf6;
+        font-size: 35px;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-weight: 570;
+      }
+      .cta svg {
+        border-radius: 50%;
+        background: #ff6c33;
+        padding: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      class="scene"
+      viewBox="0 0 1734 907"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <filter id="edge"><feGaussianBlur stdDeviation="2.5" /></filter>
+        <mask
+          id="photo"
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="1200"
+          height="1600"
+        >
+          <path
+            filter="url(#edge)"
+            fill="white"
+            d="M488 771 L559 722 624 712 680 747 710 806 689 860 657 923 Q627 951 611 953 L571 910 555 895 534 902 528 895 524 835 508 806 493 793Z"
+          />
+        </mask>
+        <linearGradient id="shade">
+          <stop stop-color="#080808" stop-opacity=".45" />
+          <stop offset=".38" stop-color="#0a0909" stop-opacity=".15" />
+          <stop offset=".6" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <image href="../../tools/share/bench.png" width="1734" height="907" />
+      <!-- The eyes, profile, ear and cheek are photographed. Preserve their proportions. -->
+      <image
+        href="../../public/momin/microscope-work-2.jpeg"
+        width="1200"
+        height="1600"
+        transform="translate(542 -821) scale(1.42)"
+        mask="url(#photo)"
+      />
+      <rect width="1734" height="907" fill="url(#shade)" />
+    </svg>
+    <header>
+      <img
+        class="logo"
+        src="../../public/studio/ifix-repair.svg"
+        alt="iFix Repair"
+      /><span>Momin Ali</span>
+    </header>
+    <h1>iPhone<span>Repair</span></h1>
+    <div class="cta">
+      <svg
+        width="62"
+        height="62"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="#100d0a"
+        stroke-width="3.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 26 26 6M7 6h19v19" /></svg
+      >See my work
+    </div>
+  </body>
+</html>

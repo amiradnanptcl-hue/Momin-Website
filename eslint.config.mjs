@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Third-party skills are installed locally by uipro.
+    ".agents/skills/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

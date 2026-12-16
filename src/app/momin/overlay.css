@@ -1,0 +1,94 @@
+.studio .overlay {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 510px);
+  max-width: none;
+  max-height: 92dvh;
+  color: var(--ink);
+  border: 0;
+  background: #fff;
+  padding: 0;
+  border-radius: 25px;
+  overscroll-behavior: contain;
+  box-shadow: 0 40px 150px #03071245;
+}
+.overlay[open] {
+  animation: dialogIn 0.4s var(--ease);
+}
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+}
+.overlay::backdrop {
+  background: rgb(3 7 15/0.67);
+  backdrop-filter: blur(9px);
+}
+.dialog-inner {
+  position: relative;
+}
+.overlay .close {
+  position: absolute;
+  top: 17px;
+  inset-inline-end: 17px;
+  z-index: 4;
+  width: 41px;
+  height: 41px;
+  background: #f3f4f7;
+  border: 0;
+}
+.studio .overlay.film {
+  width: min(94vw, 82dvh, 840px);
+  background: var(--ink);
+  overflow: hidden;
+}
+.film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.studio .overlay.viewer {
+  background: #101014;
+  width: min(94vw, 1030px);
+  color: white;
+}
+.viewer > img {
+  width: 100%;
+  height: min(71dvh, 800px);
+  object-fit: contain;
+  background: #08090c;
+  animation: fade 0.32s var(--ease);
+}
+@keyframes fade {
+  from {
+    opacity: 0.62;
+  }
+}
+.viewer-foot {
+  padding: 16px 24px;
+  gap: 12px;
+  text-align: center;
+}
+.viewer-foot small {
+  color: #bebfc4;
+  white-space: nowrap;
+  display: block;
+}
+@media (max-width: 740px) {
+  .overlay .close {
+    top: 15px;
+    inset-inline-end: 15px;
+    width: 38px;
+    height: 38px;
+  }
+  .viewer > img {
+    height: 65dvh;
+  }
+  .viewer-foot {
+    padding: 15px;
+    font-size: 14px;
+  }
+}

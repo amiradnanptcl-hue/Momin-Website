@@ -1,0 +1,365 @@
+import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { moviePath, changeToLite, limitedDevice } from "./media";
+import { file } from "./Details";
+import { TechnicianBadge } from "./Brand";
+
+// The two end prints peek into frame on either side of the four main photos.
+const trainingPhotos = [
+  ["microscope-setup", "Inspection", "معائنہ", "50%"],
+  ["training-center-pose", "Training center", "تربیتی ادارہ", "49%"],
+  ["team-photo", "In class", "کلاس میں", "58%"],
+  ["lab-relaxed", "Bench practice", "عملی تربیت", "53%"],
+  ["certificate-ceremony-new", "03.02.2026", "۳ فروری ۲۰۲۶", "23%"],
+  ["lab-work", "Board diagrams", "بورڈ کا خاکہ", "50%"],
+] as const;
+
+const scenes = [
+  {
+    label: ["Certified iPhone Technician", "سند یافتہ آئی فون ٹیکنیشن"],
+    title: ["Momin Ali", "مومن علی"],
+    copy: [
+      "I bring iPhones back to life, from cracked screens to the smallest chip on the board.",
+      "اسکرین ٹوٹ گئی ہو یا بورڈ پر کوئی چھوٹی سی چپ خراب ہو، میں آپ کا آئی فون ٹھیک کرتا ہوں۔",
+    ],
+    time: 8,
+  },
+  {
+    label: ["Lahore, Pakistan  /  2026", "لاہور، پاکستان  /  ۲۰۲۶"],
+    title: ["My training", "میری تربیت"],
+    copy: [
+      "I trained at iPhone Fix Training Center in Lahore, earning Level 1 and 2 certification in iPhone repair.",
+      "میں نے لاہور کے آئی فون فکس ٹریننگ سینٹر سے آئی فون کی مرمت سیکھی اور لیول ۱ اور ۲ کی سند حاصل کی۔",
+    ],
+    time: 6.5,
+  },
+  {
+    label: ["Under the microscope", "مائیکروسکوپ سے جانچ"],
+    title: ["Chip work", "چپ کی مرمت"],
+    copy: [
+      "A single broken connection can leave a phone completely silent. I trace the fault and rebuild the connection under a microscope.",
+      "بورڈ کا ایک جوڑ ٹوٹنے سے بھی فون بند ہو سکتا ہے۔ میں مائیکروسکوپ کی مدد سے خراب جوڑ ڈھونڈ کر اسے دوبارہ بناتا ہوں۔",
+    ],
+    time: 6.5,
+  },
+  {
+    label: ["Eight common repairs", "آئی فون کی آٹھ عام خرابیاں"],
+    title: ["Teardown", "فون کے اندر"],
+    copy: [
+      "Every repair starts with a diagnosis. Take the phone apart in 3D and see what I check for eight common faults.",
+      "مرمت سے پہلے میں خرابی کی وجہ معلوم کرتا ہوں۔ فون کے تھری ڈی ماڈل میں دیکھیں کہ ہر مسئلے کے لیے میں کون سا پرزہ چیک کرتا ہوں۔",
+    ],
+    time: 8,
+  },
+];
+export function Story({
+  l,
+  blocked,
+  certificate,
+}: {
+  l: number;
+  blocked: boolean;
+  certificate: () => void;
+}) {
+  const [scene, setScene] = useState(0);
+  const [play, setPlay] = useState(true);
+  const [badgeFocused, holdBadge] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [ended, finish] = useState(false);
+  const [primed, prime] = useState(false);
+  const [cutReady, showCut] = useState(false);
+  const box = useRef<HTMLElement>(null),
+    movie = useRef<HTMLVideoElement>(null);
+  const touch = useRef<[number, number] | null>(null);
+  const clock = useRef({ scene: 0, remaining: scenes[0].time * 1000 });
+  const current = scenes[scene];
+  const running =
+    play && !blocked && inView && !ended && !(scene === 0 && badgeFocused);
+  useEffect(() => {
+    if (!inView || primed || !play || blocked) return;
+    const timer = setTimeout(() => prime(true), 1850);
+    return () => clearTimeout(timer);
+  }, [inView, primed, play, blocked]);
+  useEffect(() => {
+    const node = box.current!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = () => {
+      if (reduce.matches) setPlay(false);
+    };
+    motion();
+    reduce.addEventListener("change", motion);
+    let visible = false;
+    const update = () => setInView(visible && !document.hidden);
+    const ob = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting && e.intersectionRatio >= 0.24;
+        update();
+      },
+      { threshold: 0.25 },
+    );
+    ob.observe(node);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      ob.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      reduce.removeEventListener("change", motion);
+    };
+  }, []);
+  useEffect(() => {
+    // Keep the remaining chapter time while the menu is open or the hero is off screen.
+    if (clock.current.scene !== scene)
+      clock.current = { scene, remaining: current.time * 1000 };
+    if (!running) return;
+    const elapsedFrom = performance.now();
+    const timer = window.setTimeout(() => {
+      if (scene === scenes.length - 1) {
+        finish(true);
+        setPlay(false);
+      } else setScene(scene + 1);
+    }, clock.current.remaining);
+    return () => {
+      window.clearTimeout(timer);
+      clock.current.remaining -= performance.now() - elapsedFrom;
+    };
+  }, [running, scene, current.time]);
+  useEffect(() => {
+    const m = movie.current!;
+    if (scene === 3 && running) {
+      if (!m.getAttribute("src")) m.src = moviePath("turn");
+      m.play().catch(() => {});
+    } else {
+      m.pause();
+      if (
+        scene === 2 &&
+        running &&
+        !limitedDevice() &&
+        !m.getAttribute("src")
+      ) {
+        m.preload = "metadata";
+        m.src = moviePath("turn");
+      }
+    }
+    if (scene !== 3 && m.currentTime) m.currentTime = 0;
+  }, [running, scene]);
+
+  function step(offset: number) {
+    finish(false);
+    setScene((scene + offset + scenes.length) % scenes.length);
+  }
+  function togglePlayback() {
+    if (ended) {
+      finish(false);
+      setScene(0);
+      setPlay(true);
+    } else setPlay((playing) => !playing);
+  }
+  const playLabel = ended
+    ? l
+      ? "دوبارہ دیکھیں"
+      : "Replay story"
+    : play
+      ? l
+        ? "کہانی روکیں"
+        : "Pause story"
+      : l
+        ? "کہانی چلائیں"
+        : "Play story";
+  return (
+    <section
+      ref={box}
+      id="top"
+      aria-label={l ? "مومن علی کی کہانی" : "Momin’s story"}
+      className={"story scene" + scene + (running ? " running" : "")}
+      style={{ "--duration": current.time + "s" } as CSSProperties}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        touch.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
+      }}
+      onTouchCancel={() => {
+        touch.current = null;
+      }}
+      onTouchEnd={(e) => {
+        const origin = touch.current;
+        touch.current = null;
+        if (!origin) return;
+        const dx = origin[0] - e.changedTouches[0].clientX,
+          dy = origin[1] - e.changedTouches[0].clientY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6)
+          step(Math.sign(dx) * (l ? -1 : 1));
+      }}
+    >
+      <h1 className="sr-only">
+        {l
+          ? "مومن علی، آئی فون کی مرمت کے سند یافتہ ٹیکنیشن"
+          : "Momin Ali, certified iPhone repair technician"}
+      </h1>
+      <div className="cinema" aria-hidden="true" dir="ltr">
+        <div className={"frame portrait" + (scene === 0 ? " active" : "")}>
+          <picture>
+            <source
+              media="(max-width:740px)"
+              srcSet="/studio/bench-mobile.webp"
+            />
+            <Image
+              alt=""
+              src={file("microscope-work-2")}
+              width={1200}
+              height={1600}
+              loading="eager"
+              fetchPriority="high"
+            />
+          </picture>
+          {scene === 0 && (
+            <div className="cut-clock">
+              {primed && (
+                <picture className="optical-insert" data-loaded={cutReady}>
+                  <source
+                    media="(max-width:740px)"
+                    srcSet="/lab/optics-sm.webp"
+                  />
+                  <Image
+                    alt=""
+                    width={1200}
+                    height={1200}
+                    src="/lab/optics.webp"
+                    loading="eager"
+                    fetchPriority="low"
+                    onLoad={() => showCut(true)}
+                  />
+                </picture>
+              )}
+              <span className="lens-index" />
+            </div>
+          )}
+        </div>
+        <div className={"frame macro" + (scene === 2 ? " active" : "")}>
+          {(scene === 2 || scene === 1) && (
+            <picture>
+              <source media="(max-width:700px)" srcSet="/lab/macro-1152.webp" />
+              <Image
+                alt=""
+                src="/lab/macro-1672.webp"
+                width={1672}
+                height={941}
+                loading="eager"
+                fetchPriority="low"
+              />
+            </picture>
+          )}
+        </div>
+        <div className={"frame archive" + (scene === 1 ? " active" : "")}>
+          <div className="archive-deck">
+            {(primed || scene === 1) &&
+              trainingPhotos.map(([id, en, ur, focus], i) => (
+                <figure key={id} style={{ "--slot": i - 3 } as CSSProperties}>
+                  <Image
+                    src={"/studio/training/" + id + ".webp"}
+                    alt=""
+                    width={570}
+                    height={760}
+                    style={{ objectPosition: "50% " + focus }}
+                    loading="eager"
+                    fetchPriority="low"
+                    draggable={false}
+                  />
+                  <figcaption className="mono" dir={l ? "rtl" : "ltr"}>
+                    <span dir="auto">{l ? ur : en}</span>
+                    <span>{l ? "لاہور، پاکستان" : "LAHORE / PK"}</span>
+                  </figcaption>
+                </figure>
+              ))}
+          </div>
+        </div>
+        <div className={"frame layers" + (scene === 3 ? " active" : "")}>
+          <video
+            ref={movie}
+            loop
+            muted
+            playsInline
+            poster="/lab/exploded.webp"
+            preload="none"
+            onError={(e) => {
+              const v = e.currentTarget;
+              if (!changeToLite(v, "turn")) {
+                v.hidden = true;
+              }
+            }}
+          />
+        </div>
+        <div className="shade" />
+        {scene === 2 && (
+          <svg
+            className="loupe"
+            viewBox="0 0 280 280"
+            fill="none"
+            stroke="currentColor"
+          >
+            <circle
+              cx="140"
+              cy="140"
+              r="130"
+              strokeDasharray="1 6"
+              strokeWidth="6"
+            />
+            <circle cx="140" cy="140" r="109" opacity=".5" />
+            <path strokeWidth="2" d="M5 140h43m184 0h43M140 5v43m0 184v43" />
+            <path d="M30 140h220" className="scan" />
+          </svg>
+        )}
+      </div>
+      <div className="page-width story-shell" dir="ltr">
+        <div className="script" dir={l ? "rtl" : "ltr"}>
+          <div
+            className="words"
+            key={scene}
+            aria-live={play ? "off" : "polite"}
+          >
+            {scene === 0 ? (
+              <div
+                className="credential"
+                onFocus={(e) => holdBadge(e.target.matches(":focus-visible"))}
+                onBlur={() => holdBadge(false)}
+              >
+                <TechnicianBadge
+                  l={l}
+                  label={current.label[l]}
+                  open={certificate}
+                />
+              </div>
+            ) : (
+              <div className="eyeline mono">
+                <i className="bars" aria-hidden="true">
+                  <b />
+                  <b />
+                  <b />
+                  <b />
+                  <b />
+                </i>
+                {current.label[l]}
+              </div>
+            )}
+            <div className="story-type display">
+              {current.title[l].split(" ").map((word, i) => (
+                <span key={i}>
+                  <strong>{word}</strong>
+                </span>
+              ))}
+            </div>
+            <p>{current.copy[l]}</p>
+          </div>
+        </div>
+      </div>
+      <button
+        type="button"
+        className="story-surface"
+        aria-label={playLabel}
+        onClick={togglePlayback}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          step((event.key === "ArrowRight" ? 1 : -1) * (l ? -1 : 1));
+        }}
+      />
+    </section>
+  );
+}
