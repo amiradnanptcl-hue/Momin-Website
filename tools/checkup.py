@@ -44,6 +44,12 @@ def run(b, width, urdu):
     expect(loc(".studio")).to_have_attribute("dir", "rtl" if urdu else "ltr")
     page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     expect(loc(".symptom-list button")).to_have_count(6)
+    expect(loc("#checkup .find-model")).to_have_count(1)
+    expect(loc(".check-foot .find-model")).to_have_attribute("href", support + "108044")
+    expect(loc(".check-foot .find-model")).to_have_accessible_name("ماڈل پہچانیں" if urdu else "Find my model")
+    assert loc(".check-foot .find-model").bounding_box()["height"] >= 44
+    if mobile:
+        assert abs(loc(".model-trigger").bounding_box()["width"] - loc(".check-heading").bounding_box()["width"]) < 1
     click(".burger")
     expect(loc(".mobile-links nav a")).to_have_count(6)
     target = '.mobile-links a[href="#checkup"]'
@@ -75,6 +81,8 @@ def run(b, width, urdu):
     click(".device-head .sheet-dismiss")
     symptom("power")
     expect(loc(".model-needed")).to_be_visible()
+    expect(loc(".model-needed .find-model")).to_have_count(0)
+    expect(loc(".check-foot .find-model")).to_have_count(1)
     choose("iPhone 7 Plus")
     expect(loc(".press-dot")).to_have_count(2)
     expect(loc(".render-still")).to_have_attribute("src", "/checkup/spatial/502287-front.webp")

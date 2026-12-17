@@ -1,7 +1,4 @@
 /* The model catalogue, expanded plates and picker are local to the guide. */
-.checkup .check-model {
-  min-width: 286px;
-}
 .model-trigger {
   display: flex;
   align-items: center;
@@ -629,15 +626,6 @@
   }
 }
 @media (max-width: 850px) {
-  .checkup .check-model {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    gap: 11px;
-  }
-  .model-trigger {
-    max-width: 320px;
-  }
   .checkup .check-shell {
     gap: 20px;
   }
@@ -707,15 +695,10 @@
     height: 39px;
   }
   .checkup .model-trigger > span {
-    font-size: 14px;
+    font-size: 15px;
   }
   .checkup .model-trigger small {
     font-size: 10px;
-  }
-  .checkup .check-model .find-model {
-    width: 82px;
-    flex: none;
-    font-size: 12px;
   }
   .figure-tabs button {
     font-size: 12px;
@@ -778,9 +761,6 @@
   .device-options .device-row + .device-row:before {
     inset-inline-start: 85px;
   }
-  .checkup .check-model {
-    gap: 10px;
-  }
   .checkup .check-heading {
     width: 100%;
   }
@@ -792,27 +772,6 @@
   }
 }
 @media (max-width: 365px) {
-  .checkup .check-model {
-    gap: 6px;
-  }
-  .checkup .model-trigger img {
-    width: 34px;
-    height: 33px;
-  }
-  .checkup .model-trigger {
-    gap: 5px;
-    padding-inline: 6px;
-  }
-  .checkup .model-trigger > span {
-    font-size: 13px;
-  }
-  .checkup .model-trigger svg {
-    width: 16px;
-  }
-  .checkup .check-model .find-model {
-    width: 76px;
-    font-size: 11px;
-  }
   .figure-tabs button {
     min-width: 84px;
     font-size: 11px;

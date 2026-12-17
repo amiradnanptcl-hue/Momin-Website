@@ -57,6 +57,11 @@ with sync_playwright() as p:
     expect(badge.locator('.training-school')).to_have_text('آئی فون فکس ٹریننگ سینٹر' if rtl else 'iPhone Fix Training Center')
     expect(badge.locator('svg.repair-seal')).to_be_visible()
     assert badge.bounding_box()['height']>=44
+    if w<=740:
+       assert badge.bounding_box()['height'] <= 56
+       expect(badge.locator('.training-location')).to_be_hidden()
+    else:
+       expect(badge.locator('.training-location')).to_be_visible()
     assert badge.evaluate('b => b.scrollWidth <= b.clientWidth && b.getBoundingClientRect().right <= innerWidth && b.getBoundingClientRect().left >= 0')
     click('.technician-badge')
     expect(pg.locator('.cert-scroll img')).to_have_attribute('src','/momin/certificate.jpeg')

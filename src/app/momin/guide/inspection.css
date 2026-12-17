@@ -51,9 +51,7 @@
   font-style: normal;
 }
 #checkup .check-model {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  width: clamp(286px, 24vw, 325px);
 }
 #checkup .model-trigger {
   max-width: 325px;
@@ -68,10 +66,8 @@
 #checkup .model-trigger small {
   color: #c5c4c3;
 }
-#checkup .find-model {
-  color: #d2cfcb;
-  flex: none;
-  font-size: 13px;
+.studio[dir="rtl"] .find-model svg:last-child {
+  scale: -1 1;
 }
 #checkup .check-shell {
   align-items: center;
@@ -759,15 +755,8 @@
     .check-shell:has(.check-more[aria-expanded="true"], .bench-notes[open]) {
     align-items: start;
   }
-  #checkup .check-model {
-    gap: 10px;
-  }
 }
 @media (max-width: 1070px) and (min-width: 851px) {
-  #checkup .check-model {
-    display: grid;
-    gap: 1px;
-  }
   #checkup .symptom-list button {
     font-size: 13px;
     padding: 8px;
@@ -779,12 +768,12 @@
     align-items: stretch;
     margin-bottom: 12px;
   }
-  #checkup .check-model {
-    gap: 12px;
-  }
+  #checkup .check-model,
+  #checkup .model-needed,
   #checkup .model-trigger {
+    width: 100%;
     min-width: 0;
-    max-width: 420px;
+    max-width: none;
   }
   .studio #checkup {
     padding-top: 29px;
@@ -869,7 +858,7 @@
   #checkup .symptom-list button:has(.symptom-visual) > span:last-child {
     padding: 3px 3px 10px;
   }
-  #checkup .check-foot :is(button, summary) {
+  #checkup .check-foot :is(button, summary, .find-model) {
     font-size: 14px;
   }
   #checkup .check-more {

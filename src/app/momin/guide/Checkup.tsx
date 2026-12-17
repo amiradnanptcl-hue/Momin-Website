@@ -7,6 +7,7 @@ import {
   Check,
   ChevronRight,
   ShieldAlert,
+  ScanSearch,
   Grid2X2,
   Activity,
   Power,
@@ -184,17 +185,6 @@ export function Checkup({ l, draft, enquire }: Props) {
       : (result?.[l] ?? step?.text[l]);
   const Icon = symptom ? icons[symptom] : ShieldAlert;
   const deviceMenu = <ModelPicker value={name} l={l} onSelect={changeModel} />;
-  const identify = (
-    <a
-      className="find-model"
-      href={support + "108044"}
-      target="_blank"
-      rel="noreferrer"
-    >
-      {l ? "ماڈل پہچانیں" : "Find my model"}
-      <ArrowUpRight size={15} />
-    </a>
-  );
   return (
     <section id="checkup" className="checkup" aria-labelledby="guide-heading">
       <div className="page-width">
@@ -214,12 +204,7 @@ export function Checkup({ l, draft, enquire }: Props) {
               )}
             </h2>
           </div>
-          {!needsModel && (
-            <div className="check-model">
-              {deviceMenu}
-              {identify}
-            </div>
-          )}
+          {!needsModel && <div className="check-model">{deviceMenu}</div>}
         </div>
         <div className="check-shell" ref={shell} data-home={atHome}>
           <Diagram
@@ -376,10 +361,7 @@ export function Checkup({ l, draft, enquire }: Props) {
                   <p>{description}</p>
                 </div>
                 {needsModel ? (
-                  <div className="model-needed">
-                    {deviceMenu}
-                    {identify}
-                  </div>
+                  <div className="model-needed">{deviceMenu}</div>
                 ) : (
                   <div className="check-actions">
                     {stage === "steps" ? (
@@ -519,6 +501,16 @@ export function Checkup({ l, draft, enquire }: Props) {
               <ChevronRight size={16} />
             </button>
           )}
+          <a
+            className="find-model"
+            href={support + "108044"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ScanSearch size={19} aria-hidden="true" />
+            {l ? "ماڈل پہچانیں" : "Find my model"}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
           <References d={d} l={l} path={path} hazard={danger} />
         </div>
       </div>

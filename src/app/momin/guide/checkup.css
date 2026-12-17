@@ -48,12 +48,6 @@
 .studio .check-heading .kicker {
   margin-bottom: 18px;
 }
-.check-model {
-  min-width: 264px;
-  display: grid;
-  gap: 2px;
-  justify-items: end;
-}
 .check-choose {
   display: flex;
   align-items: center;
@@ -91,7 +85,6 @@
   text-overflow: ellipsis;
   color: var(--ink);
 }
-.find-model,
 .check-source {
   display: inline-flex;
   gap: 4px;
@@ -170,6 +163,7 @@
 }
 .check-more,
 .check-danger,
+.find-model,
 .guide-ref summary,
 .check-again,
 .wet-guide,
@@ -202,7 +196,7 @@
   font-weight: 510;
   color: #424644;
 }
-.guide-ref {
+.find-model {
   margin-inline-start: auto;
 }
 .guide-ref summary {
@@ -446,13 +440,6 @@
     gap: 18px;
     margin-bottom: 15px;
   }
-  .check-model {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-  }
   .check-foot {
     gap: 0;
     border-top: 1px solid var(--guide-line);
@@ -460,6 +447,7 @@
     margin-top: 12px;
   }
   .guide-ref,
+  .find-model,
   .check-danger {
     width: 100%;
   }
@@ -467,6 +455,7 @@
     justify-content: start;
   }
   .check-danger svg:last-child,
+  .find-model svg:last-child,
   .guide-ref summary svg:last-child {
     margin-inline-start: auto;
   }
@@ -522,17 +511,6 @@
     gap: 14px;
     margin-bottom: 13px;
   }
-  .check-model {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-  }
-  .check-model .find-model {
-    width: 88px;
-    font-size: 12px;
-    gap: 1px;
-    min-height: 44px;
-  }
   .check-shell {
     gap: 22px;
   }
@@ -571,8 +549,7 @@
   .checkup .guide-ref summary {
     font-size: 14px;
   }
-  .checkup .check-source,
-  .checkup .model-needed a {
+  .checkup .check-source {
     min-height: 44px;
   }
   .studio[dir="rtl"] .checkup .symptom-list button {

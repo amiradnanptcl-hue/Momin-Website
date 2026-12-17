@@ -157,19 +157,24 @@ export function TechnicianBadge({
           <span className="training-status">{label[0]}</span>{" "}
           <span className="training-role">{label[1]}</span>
         </strong>
-        <span className="training-level">
-          {l ? "لیول ۱ اور ۲" : "Level 1 & 2"}
-        </span>
-        <span className="training-school">
-          {l ? "آئی فون فکس ٹریننگ سینٹر" : "iPhone Fix Training Center"}
+        <span className="training-info">
+          <span className="training-school">
+            {l ? "آئی فون فکس" : "iPhone Fix"}
+            <span className="training-location">
+              {l ? " ٹریننگ سینٹر" : " Training Center"}
+            </span>
+          </span>
+          <span className="training-level">
+            {l ? "لیول ۱ اور ۲" : "Level 1 & 2"}
+          </span>
+          <ArrowUpRight
+            className="seal-arrow"
+            aria-hidden="true"
+            size={16}
+            strokeWidth={2}
+          />
         </span>
       </span>
-      <ArrowUpRight
-        className="seal-arrow"
-        aria-hidden="true"
-        size={18}
-        strokeWidth={1.8}
-      />
     </button>
   );
 }
