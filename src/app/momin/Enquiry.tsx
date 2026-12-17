@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useCallback, useState, useRef, useEffect } from "react";
 import {
   ChevronDown,
   Smartphone,
@@ -24,10 +24,10 @@ export function useRequest() {
   function start(issue: number, explicit = false) {
     if (explicit || !touched) update((d) => ({ ...d, issue }));
   }
-  function edit(field: Partial<Draft>) {
+  const edit = useCallback((field: Partial<Draft>) => {
     update((d) => ({ ...d, ...field }));
     mark(true);
-  }
+  }, []);
   function clear() {
     update(blank);
     mark(false);

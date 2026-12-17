@@ -80,6 +80,24 @@ export default function RootLayout({
   };
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/studio/bench-828.avif"
+          type="image/avif"
+          media="(max-width:740px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/studio/bench-1200.avif"
+          type="image/avif"
+          media="(min-width:741px)"
+          fetchPriority="high"
+        />
+      </head>
       <body>
         <script
           type="application/ld+json"

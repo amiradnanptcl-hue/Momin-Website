@@ -11,6 +11,7 @@ const destinations = {
   services: ["Repair explorer", "مرمت کی خدمات"],
   gallery: ["Workshop", "ورکشاپ"],
   process: ["How it works", "مرمت کا طریقہ"],
+  checkup: ["Troubleshooting guide", "خرابی کی جانچ کا طریقہ"],
   faq: ["Common questions", "عام سوالات"],
 };
 
@@ -59,6 +60,13 @@ function Drawing({ section }: { section: keyof typeof destinations }) {
           <circle cx="6.6" cy="8" r="3.4" />
           <path d="M10 8h12.5a4 4 0 1 1 0 8h-13a4 4 0 1 0 0 8h6.8" />
           <path className="copper" d="m20 24 3.2 3.2 6-7" strokeWidth="2.3" />
+        </>
+      )}
+      {section === "checkup" && (
+        <>
+          <rect x="8" y="2.5" width="16" height="27" rx="4" />
+          <path d="M14 5.5h4M14 26.5h4" />
+          <path className="copper" d="M2 16h9l3-6 4 12 3-6h9" />
         </>
       )}
       {section === "faq" && (

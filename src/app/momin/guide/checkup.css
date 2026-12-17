@@ -1,0 +1,635 @@
+/* Match the condensed display width while Archivo is being downloaded.
+   Otherwise the English heading wraps on the first paint and shifts the guide. */
+@font-face {
+  font-family: "Guide fallback";
+  src:
+    local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"),
+    local("Helvetica Neue Bold"), local("DejaVu Sans Bold");
+  font-weight: 820;
+  size-adjust: 76%;
+}
+.studio[dir="ltr"] .check-heading .display {
+  font-family: "Archivo Variable", "Guide fallback", sans-serif;
+}
+@media (max-width: 570px) {
+  .studio[dir="ltr"] .check-menu > p {
+    max-width: 36ch;
+    text-wrap: balance;
+  }
+}
+.studio #checkup {
+  --guide-line: #10161830;
+  --ember: #b43d0b;
+  scroll-margin-top: 75px;
+  padding-block-start: clamp(42px, 5.7vw, 102px);
+}
+.checkup > .page-width {
+  border-bottom: 1px solid var(--guide-line);
+  padding-bottom: clamp(22px, 3.25vw, 64px);
+}
+.check-heading,
+.check-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr);
+  gap: clamp(30px, 4.6vw, 88px);
+  align-items: center;
+}
+.check-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: clamp(26px, 3vw, 58px);
+  gap: 20px;
+}
+.studio .check-heading .display {
+  font-size: clamp(54px, 6.7vw, 120px);
+}
+.studio .check-heading .kicker {
+  margin-bottom: 18px;
+}
+.check-model {
+  min-width: 264px;
+  display: grid;
+  gap: 2px;
+  justify-items: end;
+}
+.check-choose {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: #fffefa;
+  border: 1px solid #18242540;
+  border-radius: 15px;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+}
+.check-choose svg {
+  position: absolute;
+  pointer-events: none;
+  inset-inline-end: 16px;
+  flex: none;
+}
+.check-choose svg:first-child {
+  inset-inline-start: 16px;
+  inset-inline-end: auto;
+}
+.check-choose select {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border-radius: inherit;
+  appearance: none;
+  background: transparent;
+  line-height: 1.5;
+  font-weight: 620;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  padding-inline: 47px 43px;
+  text-align: start;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+.find-model,
+.check-source {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #484e4c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #a6a9a3;
+}
+.check-shell {
+  scroll-margin-top: 90px;
+}
+.check-panel {
+  min-width: 0;
+}
+.check-menu,
+.check-reading {
+  max-width: 620px;
+}
+.checkup .guide-focus {
+  font-size: clamp(29px, 2.72vw, 50px);
+  font-family: var(--sans);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-weight: 680;
+  outline: none;
+  text-wrap: balance;
+}
+.checkup p {
+  line-height: 1.58;
+  text-wrap: pretty;
+  color: #414745;
+  font-size: clamp(16px, 1.16vw, 21px);
+  margin-top: 12px;
+}
+.symptom-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: clamp(18px, 1.9vw, 35px);
+}
+.symptom-list button {
+  scroll-margin-top: 96px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-align: start;
+  font-size: clamp(15px, 1.05vw, 19px);
+  letter-spacing: -0.028em;
+  font-weight: 575;
+  line-height: 1.28;
+  gap: clamp(8px, 1vw, 17px);
+  padding: 12px clamp(11px, 1.3vw, 23px);
+  background: #fffefa;
+  border-radius: 15px;
+  border: 1px solid #14191924;
+  min-height: clamp(56px, 4.6vw, 81px);
+}
+.checkup button svg,
+.checkup a svg {
+  flex: none;
+}
+.symptom-list svg:first-child,
+.check-more svg:first-child,
+.check-danger svg:first-child,
+.check-stephead span svg {
+  color: var(--ember);
+  stroke-width: 1.85;
+}
+.symptom-list svg:last-child {
+  margin-inline-start: auto;
+  opacity: 0.55;
+}
+.check-more,
+.check-danger,
+.guide-ref summary,
+.check-again,
+.wet-guide,
+.check-stephead span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 580;
+  font-size: 15px;
+  min-height: 46px;
+  line-height: 1.33;
+  text-align: start;
+}
+.check-more {
+  margin-top: 9px;
+}
+.check-more[aria-expanded="true"] svg:last-child,
+.guide-ref[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.check-foot {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.check-danger {
+  font-weight: 510;
+  color: #424644;
+}
+.guide-ref {
+  margin-inline-start: auto;
+}
+.guide-ref summary {
+  cursor: pointer;
+  list-style: none;
+  justify-content: end;
+}
+.guide-ref summary::-webkit-details-marker {
+  display: none;
+}
+.guide-ref[open] {
+  flex: 1 1 100%;
+}
+.guide-ref[open] summary {
+  justify-content: start;
+}
+.ref-body {
+  border-top: 1px solid var(--guide-line);
+  padding-top: 6px;
+}
+.ref-body p {
+  font-size: 15px;
+}
+.ref-list,
+.chapter-browser {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.ref-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 45px;
+  line-height: 1.45;
+  padding: 10px 15px;
+  border: 1px solid var(--guide-line);
+  border-radius: 12px;
+  font-size: 15px;
+  background: #fffefa;
+  font-weight: 580;
+}
+.chapter-browser {
+  width: 100%;
+  margin-top: 6px;
+}
+.chapter-browser p {
+  flex-basis: 100%;
+  margin-bottom: 5px;
+}
+.chapter-browser .check-choose {
+  width: min(100%, 355px);
+  border-radius: 12px;
+}
+.chapter-browser select {
+  padding-inline-start: 16px;
+  height: 45px;
+}
+.chapter-browser a {
+  background: var(--ink);
+  color: white;
+}
+.check-stephead,
+.check-progress,
+.check-actions {
+  display: flex;
+  align-items: center;
+}
+.check-stephead {
+  gap: 14px;
+  margin-bottom: clamp(12px, 1.2vw, 24px);
+}
+.check-stephead span {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+.check-back,
+.check-close {
+  background: #1718150a;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--guide-line);
+}
+.check-close {
+  margin-inline-start: auto;
+}
+.check-progress {
+  gap: 6px;
+  margin-bottom: 15px;
+}
+.check-progress .mono {
+  font-size: 13px;
+  color: #555b58;
+  margin-inline-end: 7px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.check-progress i {
+  flex: 1;
+  height: 4px;
+  border-radius: 10px;
+  background: #10171620;
+}
+.check-progress i[data-passed="true"] {
+  background: var(--hot);
+}
+.check-copy {
+  min-height: clamp(148px, 11vw, 208px);
+}
+.check-actions {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 19px 0 5px;
+}
+.studio .check-actions .pill {
+  gap: 13px;
+  padding-inline: 20px;
+  min-height: 52px;
+  font-size: 16px;
+}
+.check-actions .relief {
+  border: 1px solid var(--guide-line);
+}
+.model-needed {
+  display: flex;
+  flex-wrap: wrap;
+  width: min(100%, 335px);
+  margin-top: 12px;
+}
+.check-again,
+.wet-guide {
+  padding-inline: 9px;
+}
+.checkup [dir="ltr"] text {
+  font-family: var(--sans);
+}
+.checkup .ref-list bdi {
+  font-family: var(--sans);
+}
+.studio[dir="rtl"] .check-heading .display {
+  font-size: clamp(45px, 5.8vw, 100px);
+  line-height: 1.45;
+}
+.studio[dir="rtl"]
+  .checkup
+  :is(
+    .guide-focus,
+    p,
+    button,
+    select,
+    .mono,
+    a,
+    summary,
+    .check-stephead span
+  ) {
+  font-family: var(--urdu);
+  letter-spacing: 0;
+  line-height: 1.78;
+}
+.studio[dir="rtl"] .checkup p {
+  line-height: 1.95;
+}
+.studio[dir="rtl"] .checkup select[dir="ltr"] {
+  font-family: var(--sans);
+  text-align: right;
+  padding-inline: 43px 47px;
+}
+.studio[dir="rtl"] .checkup .symptom-list button {
+  font-size: clamp(16px, 1.2vw, 21px);
+}
+.studio[dir="rtl"]
+  .checkup
+  :is(.check-back, .advance, .symptom-list button, .wet-guide, .check-danger)
+  svg:last-child {
+  transform: scaleX(-1);
+}
+@media (hover: hover) {
+  .checkup
+    :is(
+      .symptom-list button,
+      .check-back,
+      .check-close,
+      .relief,
+      .ref-list a
+    ):hover {
+    color: var(--ink);
+    background-color: #ffe4d4;
+    border-color: #d56837;
+  }
+  .checkup
+    :is(
+      .check-more,
+      .find-model,
+      .check-source,
+      .wet-guide,
+      .check-danger,
+      .check-again
+    ):hover {
+    color: var(--ember);
+  }
+  .checkup .primary:hover {
+    background-color: #ff894e;
+  }
+}
+@media (min-width: 851px) {
+  .check-art {
+    position: sticky;
+    top: 96px;
+  }
+  .check-shell:has(.check-more[aria-expanded="true"]) {
+    align-items: start;
+  }
+}
+@media (max-width: 1050px) {
+  .check-heading,
+  .check-shell {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 24px;
+  }
+  .symptom-list button {
+    gap: 8px;
+  }
+  .symptom-list svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .checkup > .page-width {
+    max-width: 610px;
+  }
+  .check-shell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    scroll-margin-top: 80px;
+  }
+  .check-heading {
+    align-items: start;
+    gap: 18px;
+    margin-bottom: 15px;
+  }
+  .check-model {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+  }
+  .check-foot {
+    gap: 0;
+    border-top: 1px solid var(--guide-line);
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  .guide-ref,
+  .check-danger {
+    width: 100%;
+  }
+  .guide-ref summary {
+    justify-content: start;
+  }
+  .check-danger svg:last-child,
+  .guide-ref summary svg:last-child {
+    margin-inline-start: auto;
+  }
+  .check-danger {
+    font-size: 14px;
+  }
+  .checkup .check-menu p {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .symptom-list {
+    margin-top: 16px;
+  }
+  .symptom-list button {
+    min-height: 55px;
+  }
+  .check-copy {
+    min-height: 0;
+  }
+  .check-stephead {
+    margin: 0 0 12px;
+  }
+  .check-progress {
+    margin-bottom: 12px;
+  }
+  .check-shell[data-home="false"] {
+    gap: 14px;
+  }
+  .checkup .check-copy p {
+    margin-top: 8px;
+  }
+  .checkup .check-reading h3 {
+    font-size: 27px;
+  }
+  .check-actions {
+    margin-top: 16px;
+  }
+  .check-more {
+    margin-top: 4px;
+  }
+  .checkup .check-heading .display {
+    font-size: clamp(36px, 11.25vw, 65px);
+  }
+  .studio[dir="rtl"] .check-heading .display {
+    font-size: clamp(36px, 9.5vw, 54px);
+  }
+  .studio .check-heading .kicker {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 570px) {
+  .check-heading {
+    gap: 14px;
+    margin-bottom: 13px;
+  }
+  .check-model {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .check-model .find-model {
+    width: 88px;
+    font-size: 12px;
+    gap: 1px;
+    min-height: 44px;
+  }
+  .check-shell {
+    gap: 22px;
+  }
+  .checkup .guide-focus {
+    font-size: 26px;
+  }
+  .checkup .check-menu p {
+    line-height: 1.45;
+  }
+  .symptom-list {
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .symptom-list button {
+    font-size: 14px;
+    padding: 10px;
+    gap: 7px;
+    border-radius: 13px;
+    min-height: 53px;
+  }
+  .symptom-list svg:first-child {
+    width: 19px;
+  }
+  .studio .check-actions .pill {
+    padding: 0 16px;
+    min-height: 48px;
+    font-size: 15px;
+    gap: 10px;
+  }
+  .check-actions {
+    gap: 8px;
+  }
+  .check-danger {
+    font-size: 13px;
+  }
+  .checkup .guide-ref summary {
+    font-size: 14px;
+  }
+  .checkup .check-source,
+  .checkup .model-needed a {
+    min-height: 44px;
+  }
+  .studio[dir="rtl"] .checkup .symptom-list button {
+    font-size: 15px;
+  }
+  .studio[dir="rtl"] .checkup .guide-focus {
+    line-height: 1.6;
+  }
+}
+@media (max-width: 365px) {
+  .symptom-list button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 8px;
+  }
+  .studio .check-actions .pill {
+    padding: 0 12px;
+    gap: 7px;
+  }
+}
+@media (max-width: 850px) {
+  .checkup .guide-focus {
+    scroll-margin-top: 100px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1049px) {
+  .check-shell {
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .studio .check-heading .display {
+    font-size: 5.9vw;
+  }
+  .checkup .symptom-list button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+}
+
+.check-internal {
+  margin-inline-end: 18px;
+}
+@media (max-width: 365px) {
+  .studio[dir="rtl"] .checkup .check-heading .display {
+    font-size: 9.3vw;
+  }
+  .studio[dir="rtl"] .checkup .symptom-list button {
+    font-size: 14px;
+  }
+  .checkup .check-reading .check-source {
+    font-size: 13px;
+  }
+  .check-internal {
+    margin-inline-end: 12px;
+  }
+}

@@ -175,11 +175,30 @@ function Illustration({
   plate: RefObject<HTMLDivElement | null>;
   children: ReactNode;
 }) {
+  // The four photos are layered. Native lazy loading treats all four as
+  // visible when opening the link to the troubleshooting section below.
+  const [near, warm] = useState(false);
+  useEffect(() => {
+    const node = plate.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          warm(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "-82px 0px 480px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [plate]);
   return (
     <div className="repair-plate" ref={plate}>
-      {steps.map((_, i) => (
-        <RepairImage key={i} index={i} l={l} current={index === i} />
-      ))}
+      {near &&
+        steps.map((_, i) => (
+          <RepairImage key={i} index={i} l={l} current={index === i} />
+        ))}
       <span className="plate-index mono" aria-hidden="true">
         <bdi dir="ltr">
           <b>{l ? urNumber("0" + (index + 1)) : "0" + (index + 1)}</b> /{" "}

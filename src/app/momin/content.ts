@@ -1,3 +1,4 @@
+import { modelNames } from "./guide/device";
 export const whatsapp = "https://wa.me/923120123816";
 export const tel = "tel:+923120123816";
 export const email = "contact@mominali.tech";
@@ -7,6 +8,7 @@ export const nav = [
   ["services", "Repairs", "مرمت"],
   ["gallery", "Workshop", "ورکشاپ"],
   ["process", "Process", "طریقۂ کار"],
+  ["checkup", "Checkup", "فون کی جانچ"],
   ["faq", "FAQ", "سوالات"],
 ] as const;
 
@@ -167,24 +169,7 @@ export const services = [
     ],
   },
 ];
-export const models = [
-  "iPhone 16 Pro Max",
-  "iPhone 16 Pro",
-  "iPhone 16",
-  "iPhone 15 Pro Max",
-  "iPhone 15 Pro",
-  "iPhone 15",
-  "iPhone 14 Pro Max",
-  "iPhone 14 Pro",
-  "iPhone 14",
-  "iPhone 13 Pro Max",
-  "iPhone 13 Pro",
-  "iPhone 13",
-  "iPhone 12 series",
-  "iPhone 11 series",
-  "iPhone SE",
-  "iPad",
-];
+export const models = [...modelNames, "iPad"];
 export const photos = [
   ["microscope-work-2", "Under the microscope", "مائیکروسکوپ سے بورڈ کی جانچ"],
   ["lab-sitting-relaxed", "My bench in Lahore", "لاہور میں میرے کام کی جگہ"],

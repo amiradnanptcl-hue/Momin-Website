@@ -1,0 +1,113 @@
+// Run with node tools/guide/verify.cjs. Uses the same TypeScript modules as the website.
+const fs = require("node:fs"),
+  assert = require("node:assert/strict"),
+  path = require("node:path"),
+  ts = require("typescript");
+for (const ext of [".ts", ".tsx"])
+  require.extensions[ext] = (module, filename) =>
+    module._compile(
+      ts.transpileModule(fs.readFileSync(filename, "utf8"), {
+        compilerOptions: {
+          module: ts.ModuleKind.CommonJS,
+          target: ts.ScriptTarget.ES2020,
+          esModuleInterop: true,
+          jsx: ts.JsxEmit.ReactJSX,
+        },
+      }).outputText,
+      filename,
+    );
+const base = "../../src/app/momin/guide/";
+const { device, modelNames } = require(base + "device"),
+  { paths } = require(base + "paths"),
+  { partTitle } = require(base + "chapterNames"),
+  { guideFigures } = require(base + "artwork");
+const assets = require("./image-sources.json"),
+  numbers = require(base + "numbers.json"),
+  chapters = require(base + "chapters.json"),
+  diagrams = require(base + "maps.json"),
+  plates = require(base + "plates.json"),
+  translations = require(base + "parts-ur.json");
+const files = fs.readdirSync(path.resolve(__dirname, "../../public/checkup"));
+assert.deepEqual(Object.keys(assets).sort(), files.sort());
+for (const file of files) {
+  if (/^(loc|inside\w*|layers\w*|ref)-.*\.webp$/.test(file)) {
+    assert.equal(assets["thumb-" + file], assets[file], file);
+  }
+}
+const chapterIDs = new Set(
+  Object.values(chapters).flatMap((c) => Object.values(c)),
+);
+for (const id of plates)
+  assert.ok(assets["loc-" + id + ".webp"] && chapterIDs.has(id), String(id));
+for (const map of Object.values(diagrams).flat())
+  for (const part of map.parts) assert.ok(translations[part], part);
+let flows = 0,
+  steps = 0;
+for (const name of modelNames) {
+  const d = device(name);
+  const {
+    docs: [id],
+    manual,
+  } = d.entry;
+  assert.ok(
+    assets["mini-" + id + ".webp"] &&
+      assets["mini-" + id + ".webp"] === assets["pair-" + id + ".webp"] &&
+      numbers[id].length,
+    name,
+  );
+  const pages = chapters[manual];
+  assert.equal(Boolean(manual), Boolean(diagrams[id]?.length), name);
+  function validate(pic, issue) {
+    const gallery = guideFigures(d, pic, issue, partTitle);
+    assert.ok(
+      gallery.some((f) => f.image === "pair-" + id),
+      name,
+    );
+    assert.equal(new Set(gallery.map((f) => f.image)).size, gallery.length);
+    for (const f of gallery) {
+      assert.ok(
+        f.title[0] && f.title[1] && !/undefined/.test(f.source),
+        f.image,
+      );
+      assert.ok(assets[f.image + ".webp"], f.image);
+      if (f.mode === "model") assert.equal(f.image, "pair-" + id);
+      if (f.mode === "part")
+        assert.ok(
+          Object.values(pages).includes(Number(f.image.slice(4))),
+          name,
+        );
+      if (f.mode === "map")
+        assert.ok(
+          f.image.endsWith("-" + id) &&
+            f.source.endsWith(pages["Internal View"]) &&
+            f.parts.length > 0,
+          name,
+        );
+      if (f.mode === "video") {
+        assert.equal(pic, "restart");
+        assert.ok(assets[path.basename(f.video)]);
+        assert.equal(
+          f.video,
+          d.seven ? "/checkup/restart-1.mp4" : "/checkup/restart-0.mp4",
+        );
+        assert.ok(!d.duo && (d.seven || !d.chord));
+      }
+    }
+  }
+  validate();
+  for (const p of paths(d)) {
+    flows++;
+    validate("inspect", p.id);
+    for (const s of p.steps) {
+      validate(s.pic, p.id);
+      steps++;
+    }
+  }
+}
+console.log({
+  models: modelNames.length,
+  flows,
+  steps,
+  files: files.length,
+  manuals: Object.keys(chapters).length,
+});

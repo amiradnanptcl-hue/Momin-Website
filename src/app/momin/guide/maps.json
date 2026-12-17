@@ -1,0 +1,1124 @@
+{
+  "301318": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Outer front camera",
+        "Battery 2",
+        "Outer display connector",
+        "Inner display connector",
+        "Input/output board",
+        "USB-C connector",
+        "Battery 2 connector",
+        "Interposer connector",
+        "USB-C connector"
+      ]
+    },
+    {
+      "key": "insideBack",
+      "parts": [
+        "Camera",
+        "FaceTime camera",
+        "Logic board",
+        "Lower antenna connector",
+        "Interposer connector",
+        "Back glass connector",
+        "Battery 1 connector",
+        "Battery 1",
+        "Taptic Engine",
+        "Main microphone",
+        "Bottom speaker"
+      ]
+    },
+    {
+      "key": "layersBack",
+      "parts": [
+        "Back glass",
+        "Battery connector cowling",
+        "Logic board upper cowling",
+        "FaceTime camera cowling",
+        "FaceTime camera",
+        "Upper antenna 1",
+        "Logic board",
+        "Volume buttons flex cable",
+        "Interposer flex cable",
+        "Enclosure",
+        "Touch ID/Camera control buttons",
+        "Main microphone",
+        "Taptic Engine",
+        "Bottom speaker",
+        "Battery 1",
+        "Camera",
+        "Upper antenna 4",
+        "Camera spacer",
+        "Back glass adhesive"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Outer display",
+        "Ambient light sensor cowling",
+        "Outer front camera",
+        "Top speaker",
+        "Enclosure",
+        "Hinge and interposer flex cables",
+        "USB-C connector",
+        "Input/output board",
+        "Battery 2",
+        "Input/output board cowling",
+        "Outer display adhesive"
+      ]
+    },
+    {
+      "key": "layersInner",
+      "parts": [
+        "Enclosure, outer display, and back glass",
+        "Adhesive strips",
+        "Inner display foam",
+        "Cover layer",
+        "Inner display trim",
+        "Inner display",
+        "Inner display foam",
+        "Inner display adhesive",
+        "Grounding foams"
+      ]
+    }
+  ],
+  "301317": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Front camera",
+        "mmWave antenna (some models only)",
+        "Camera",
+        "Battery connector",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "SIM assembly (some models are eSIM only and won’t have a SIM assembly)",
+        "Logic board",
+        "Ambient light sensor connector",
+        "Display connector"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Display connector cowling",
+        "Battery connector cowling",
+        "Top speaker grille",
+        "Top speaker",
+        "Front camera",
+        "Camera",
+        "Logic board",
+        "Main microphone",
+        "Enclosure",
+        "Back glass connector cowling",
+        "Display",
+        "Display adhesive",
+        "Vapor chamber (attached to battery)",
+        "Battery (attached to vapor chamber)",
+        "Bottom speaker",
+        "Taptic Engine",
+        "USB-C connector",
+        "Back glass adhesive",
+        "Back glass"
+      ]
+    }
+  ],
+  "301316": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Front camera",
+        "mmWave antenna (some models only)",
+        "Camera",
+        "Battery connector",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "SIM assembly (some models are eSIM only and won’t have a SIM assembly)",
+        "Logic board",
+        "Ambient light sensor connector",
+        "Display connector"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Top speaker",
+        "Top speaker grille",
+        "Front camera",
+        "Display connector cowling",
+        "Battery connector cowling",
+        "Camera",
+        "Logic board",
+        "Taptic Engine",
+        "USB-C connector",
+        "Enclosure",
+        "Back glass connector cowling",
+        "Display",
+        "Display adhesive",
+        "Vapor chamber (attached to battery)",
+        "Battery (attached to vapor chamber)",
+        "USB-C flex cable cowling",
+        "Bottom speaker",
+        "Main microphone",
+        "Back glass adhesive",
+        "Back glass"
+      ]
+    }
+  ],
+  "301285": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "Camera spacer",
+        "TrueDepth camera",
+        "Top speaker",
+        "Upper connector cowling",
+        "TrueDepth camera flex cable",
+        "Back glass connector",
+        "Camera flex cable",
+        "Logic board",
+        "Battery flex cable",
+        "USB-C assembly flex cable",
+        "SIM assembly flex cable",
+        "SIM assembly",
+        "Taptic Engine",
+        "Main microphone",
+        "Bottom speaker",
+        "Battery"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Battery",
+        "Bottom speaker",
+        "SIM assembly",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Display adhesive",
+        "Display",
+        "Enclosure",
+        "Logic board",
+        "Top speaker",
+        "Camera",
+        "TrueDepth camera"
+      ]
+    }
+  ],
+  "301246": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Front camera",
+        "Camera",
+        "Camera connector cowling",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "SIM assembly (some models are eSIM only and will not have a SIM assembly)",
+        "Battery connector",
+        "USB-C connectors (2)",
+        "Logic board connector cowling",
+        "Display connector",
+        "Ambient light sensor connector",
+        "Front camera connector cowling"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Display",
+        "Display adhesive",
+        "Display connector cowling",
+        "Battery connector cowling",
+        "Battery",
+        "Top speaker grille",
+        "Top speaker",
+        "Camera connector cowling",
+        "Battery spacer",
+        "Camera",
+        "Front camera connector cowling",
+        "Front camera",
+        "Logic board connector cowling",
+        "Logic board spacer",
+        "Bottom speaker",
+        "Logic board",
+        "Taptic Engine",
+        "mmWave connector cowling",
+        "Main microphone",
+        "USB-C connector",
+        "Enclosure",
+        "Back glass connector cowling",
+        "Back glass adhesive",
+        "Back glass"
+      ]
+    }
+  ],
+  "301245": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Front camera",
+        "Camera",
+        "Camera connector cowling",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "SIM assembly (some models are eSIM only and will not have a SIM assembly)",
+        "Battery connector",
+        "USB-C connectors (2)",
+        "Logic board connector cowling",
+        "Display connector",
+        "Ambient light sensor connector",
+        "Front camera connector cowling"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Display",
+        "Display adhesive",
+        "Display connector cowling",
+        "Battery connector cowling",
+        "Battery",
+        "Top speaker",
+        "Top speaker grille",
+        "Bottom speaker",
+        "Camera connector cowling",
+        "Taptic Engine",
+        "Camera",
+        "Front camera connector cowling",
+        "Main microphone",
+        "Front camera",
+        "Logic board connector cowling",
+        "Logic board",
+        "USB-C connector",
+        "Enclosure",
+        "Back glass adhesive",
+        "Back glass connector cowling",
+        "Back glass"
+      ]
+    }
+  ],
+  "301247": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "Front camera",
+        "Back glass 1 antenna (mmWave antenna models) or shim (non-mmWave antenna models)",
+        "Top speaker",
+        "Logic board upper cowling",
+        "Logic board",
+        "Back glass connector",
+        "Battery flex cable",
+        "SIM assembly flex cable",
+        "USB-C connector flex cables",
+        "SIM assembly",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "Battery"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Logic board upper cowling",
+        "Logic board lower cowling",
+        "Front camera",
+        "Top speaker grille",
+        "Camera",
+        "Back glass 1 antenna",
+        "Top speaker",
+        "Taptic Engine connector cowling",
+        "Bottom speaker",
+        "USB-C connector",
+        "Battery",
+        "Taptic Engine",
+        "Main microphone",
+        "Logic board",
+        "Enclosure",
+        "Ambient light sensor connector cowling",
+        "Display connector cowling",
+        "Display adhesive",
+        "Display",
+        "SIM assembly"
+      ]
+    }
+  ],
+  "301244": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "Front camera connector cowling",
+        "Front camera",
+        "Top speaker",
+        "Battery",
+        "Logic board",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Auxiliary microphone cowling",
+        "Auxiliary microphone"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Logic board cowling",
+        "Taptic Engine chin cowling",
+        "Taptic Engine",
+        "Taptic Engine cowling",
+        "Battery",
+        "Main microphone",
+        "USB-C connector",
+        "Auxiliary microphone",
+        "Enclosure",
+        "Display adhesive",
+        "Front camera connector cowling",
+        "Front camera",
+        "Back glass cowling",
+        "Camera",
+        "Top speaker grille",
+        "Top speaker",
+        "Logic board",
+        "Display connector cowling",
+        "Display"
+      ]
+    }
+  ],
+  "301076": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "Camera spacer",
+        "TrueDepth camera",
+        "Top speaker",
+        "Upper connector cowling",
+        "TrueDepth camera flex cable",
+        "Back glass connector",
+        "Camera flex cable",
+        "Logic board",
+        "Battery flex cable",
+        "USB-C assembly flex cable",
+        "SIM assembly flex cable",
+        "SIM assembly",
+        "Taptic Engine",
+        "Main microphone",
+        "Bottom speaker",
+        "Battery"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Upper connector cowling",
+        "Middle connector cowling",
+        "Camera",
+        "Battery",
+        "Logic board",
+        "TrueDepth camera",
+        "Top speaker",
+        "Enclosure",
+        "Ambient light sensor connector cowling",
+        "Display adhesive",
+        "Display",
+        "Display connector cowling",
+        "USB-C connector",
+        "Main microphone",
+        "SIM assembly",
+        "Bottom speaker",
+        "Taptic Engine",
+        "Lower connector cowling",
+        "Taptic Engine connector cowling"
+      ]
+    }
+  ],
+  "301048": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Back glass 1 antenna (mmWave antenna models), or shim (non-mmWave antenna models)",
+        "Top speaker",
+        "Back glass 1 antenna flex cable",
+        "Top speaker flex cable",
+        "Back glass connector",
+        "Logic board",
+        "Dock flex cable",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "Battery adhesive tabs",
+        "Battery flex cable",
+        "Battery",
+        "Camera flex cables"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Back glass upper cowling",
+        "Back glass lower cowling",
+        "TrueDepth camera",
+        "Top speaker grille",
+        "Camera",
+        "Back glass 1 antenna",
+        "Top speaker",
+        "Taptic Engine cowling",
+        "Bottom speaker",
+        "USB-C connector",
+        "Battery",
+        "Taptic Engine",
+        "Main microphone",
+        "Logic board",
+        "Enclosure",
+        "Ambient light sensor connector cowling",
+        "Display connector cowling",
+        "Display adhesive",
+        "Display"
+      ]
+    }
+  ],
+  "301047": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Back glass 1 antenna (mmWave antenna models), or shim (non-mmWave antenna models)",
+        "Top speaker",
+        "Back glass 1 antenna flex cable",
+        "Top speaker flex cable",
+        "Back glass connector",
+        "Logic board",
+        "Dock flex cable",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "Battery adhesive tabs",
+        "Battery flex cable",
+        "Battery",
+        "Camera flex cables"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Back glass upper cowling",
+        "Back glass lower cowling",
+        "TrueDepth camera",
+        "Top speaker grille",
+        "Camera",
+        "Back glass 1 antenna",
+        "Top speaker",
+        "Taptic Engine connector cowling",
+        "Bottom speaker",
+        "USB-C connector",
+        "Battery",
+        "Taptic Engine",
+        "Main microphone",
+        "Logic board",
+        "Enclosure",
+        "Ambient light sensor connector cowling",
+        "Display connector cowling",
+        "Display adhesive",
+        "Display"
+      ]
+    }
+  ],
+  "301046": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Back glass 1 antenna (mmWave antenna models) or shim (non-mmWave antenna models)",
+        "Top speaker",
+        "TrueDepth camera connector cowling",
+        "Logic board",
+        "Back glass connector",
+        "Battery flex cable",
+        "SIM assembly flex cable",
+        "USB-C connector flex cables",
+        "SIM assembly",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "Battery"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "TrueDepth camera connector cowling",
+        "Back glass cowling",
+        "Camera",
+        "Top speaker grille",
+        "TrueDepth camera",
+        "Back glass 1 antenna",
+        "Top speaker",
+        "Taptic Engine cowling",
+        "Bottom speaker",
+        "USB-C connector",
+        "Battery",
+        "Taptic Engine",
+        "Main microphone",
+        "Logic board",
+        "Enclosure",
+        "Ambient light sensor connector cowling",
+        "Display connector cowling",
+        "Display adhesive",
+        "Display",
+        "SIM assembly"
+      ]
+    }
+  ],
+  "301045": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Back glass 1 antenna (mmWave antenna models) or shim (non-mmWave antenna models)",
+        "Top speaker",
+        "TrueDepth camera connector cowling",
+        "Logic board",
+        "Back glass connector",
+        "Battery flex cable",
+        "SIM assembly flex cable",
+        "USB-C connector flex cables",
+        "SIM assembly",
+        "Taptic Engine",
+        "Main microphone",
+        "USB-C connector",
+        "Bottom speaker",
+        "Battery"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "TrueDepth camera connector cowling",
+        "Back glass cowling",
+        "TrueDepth camera",
+        "Top speaker grille",
+        "Camera",
+        "Back glass 1 antenna",
+        "Top speaker",
+        "Taptic Engine cowling",
+        "Bottom speaker",
+        "USB-C connector",
+        "Battery",
+        "Taptic Engine",
+        "Main microphone",
+        "Logic board",
+        "Enclosure",
+        "Ambient light sensor connector cowling",
+        "Display connector cowling",
+        "Display adhesive",
+        "Display",
+        "SIM assembly"
+      ]
+    }
+  ],
+  "301003": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Top speaker grille",
+        "TrueDepth camera assembly",
+        "Camera",
+        "Camera flex cables",
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Bottom speaker",
+        "USB-C connector",
+        "Taptic Engine",
+        "Battery flex cable",
+        "Display connector",
+        "Dock flex cable",
+        "Ambient light/proximity sensor connector",
+        "TrueDepth camera flex cables"
+      ]
+    }
+  ],
+  "300993": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Top speaker grille",
+        "TrueDepth camera assembly",
+        "Camera",
+        "Camera flex cables",
+        "Top battery adhesive tab",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Bottom speaker",
+        "USB-C connector",
+        "Taptic Engine",
+        "Battery flex cable",
+        "Display connector",
+        "Dock flex cable",
+        "Ambient light sensor connector",
+        "TrueDepth camera flex cables"
+      ]
+    }
+  ],
+  "301004": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Back glass 2 antenna (only in iPhone models with mmWave antenna)/top speaker foam",
+        "Top speaker",
+        "TrueDepth camera connector cowling",
+        "Back glass connector",
+        "mmWave connector (only in iPhone models with mmWave antenna)",
+        "Battery flex cable",
+        "Taptic Engine",
+        "USB-C connector",
+        "Main microphone",
+        "Bottom speaker",
+        "Battery",
+        "Camera flex cables",
+        "Battery adhesive tabs"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Logic board cowling",
+        "Logic board cowling",
+        "TrueDepth camera",
+        "Top speaker grille",
+        "Camera",
+        "Back glass 2 antenna (only in iPhone models with mmWave antenna)",
+        "Top speaker",
+        "Bottom speaker",
+        "Dock flex cable",
+        "Battery",
+        "Taptic Engine",
+        "Main microphone",
+        "Logic board",
+        "Enclosure",
+        "Ambient light/proximity sensor connector cowling",
+        "Display/Multi-Touch connector cowling",
+        "Display adhesive",
+        "Display",
+        "SIM assembly"
+      ]
+    }
+  ],
+  "300991": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Back glass 2 antenna (only in iPhone models with an mmWave antenna)",
+        "Top speaker",
+        "TrueDepth camera connector cowling",
+        "Back glass connector",
+        "mmWave connector (only in iPhone models with an mmWave antenna)",
+        "Battery flex cable",
+        "Taptic Engine",
+        "USB-C connector",
+        "Main microphone",
+        "Bottom speaker",
+        "Battery",
+        "Camera flex cables",
+        "Battery adhesive tabs"
+      ]
+    },
+    {
+      "key": "layers",
+      "parts": [
+        "Back glass",
+        "Back glass adhesive",
+        "Logic board cowling",
+        "Logic board cowling",
+        "TrueDepth camera",
+        "Top speaker grille",
+        "Camera",
+        "Back glass 2 antenna",
+        "Top speaker",
+        "Bottom speaker",
+        "Dock flex cable",
+        "Battery",
+        "Taptic Engine",
+        "Main microphone",
+        "Logic board",
+        "Enclosure",
+        "Ambient light/proximity sensor connector cowling",
+        "Display connector cowling",
+        "Display adhesive",
+        "Display",
+        "SIM assembly"
+      ]
+    }
+  ],
+  "300881": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Top speaker grille",
+        "TrueDepth camera assembly",
+        "Camera",
+        "Camera flex cable",
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Bottom speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "SIM reader (only in iPhone models purchased outside of the United States)",
+        "Battery flex cable",
+        "Display/Multi-Touch connector",
+        "Dock flex cable",
+        "Logic board",
+        "Ambient light/proximity sensor connector",
+        "TrueDepth camera flex cables",
+        "Grounding strap"
+      ]
+    }
+  ],
+  "300880": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "Top speaker grille",
+        "TrueDepth camera assembly",
+        "Camera",
+        "Camera flex cables",
+        "Top battery adhesive tab",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Bottom speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "SIM reader (only in iPhone models purchased outside of the United States)",
+        "Battery flex cable",
+        "Display/Multi-Touch connector",
+        "Dock flex cable",
+        "Logic board",
+        "Ambient light/proximity sensor connector",
+        "TrueDepth camera flex cables",
+        "Grounding strap"
+      ]
+    }
+  ],
+  "300879": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Top speaker",
+        "TrueDepth camera connector cowling",
+        "Back glass connector",
+        "mmWave connector (only in iPhone models with an mmWave antenna)",
+        "Battery connector",
+        "SIM reader (only in iPhone models purchased outside of the United States)",
+        "Taptic Engine",
+        "Lightning connector",
+        "Bottom microphones",
+        "Bottom speaker",
+        "Battery",
+        "Camera connectors",
+        "Battery adhesive tabs"
+      ]
+    }
+  ],
+  "300878": [
+    {
+      "key": "inside",
+      "parts": [
+        "Camera",
+        "TrueDepth camera",
+        "Top speaker",
+        "TrueDepth camera cowling",
+        "Back glass connector",
+        "mmWave connector (only in iPhone models with an mmWave antenna)",
+        "Battery connector",
+        "SIM reader (only in iPhone 14 models purchased outside the United States)",
+        "Taptic Engine",
+        "Bottom microphones",
+        "Lightning connector",
+        "Bottom speaker",
+        "Battery",
+        "Camera connectors",
+        "Battery adhesive tabs"
+      ]
+    }
+  ],
+  "300865": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Taptic Engine",
+        "Bottom microphones",
+        "Lightning connector",
+        "Camera",
+        "FaceTime HD camera/receiver/ambient light sensor connector",
+        "Logic board",
+        "SIM reader",
+        "Battery connector",
+        "Home button/Touch ID sensor connector",
+        "Display/Multi-Touch connector",
+        "Speaker",
+        "Receiver",
+        "FaceTime HD camera/receiver/ambient light sensor flex cable",
+        "Home button/Touch ID sensor flex cable",
+        "Display/Multi-Touch flex cable",
+        "Home button/Touch ID sensor"
+      ]
+    }
+  ],
+  "300430": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "TrueDepth camera assembly",
+        "Cameras",
+        "Camera flex cable",
+        "Battery adhesive tabs",
+        "Battery",
+        "Bottom speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "Battery connector",
+        "SIM reader",
+        "Display/Multi-Touch connector",
+        "Logic board cowling",
+        "Logic board",
+        "Ambient light/proximity sensor connector",
+        "Grounding strap"
+      ]
+    }
+  ],
+  "300429": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "TrueDepth camera assembly",
+        "Cameras",
+        "Camera flex cable",
+        "Top battery adhesive tab",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Bottom speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "SIM reader",
+        "Battery connector",
+        "Display/Multi-Touch connector",
+        "Dock flex cable",
+        "Logic board cowling",
+        "Logic board",
+        "Ambient light/proximity sensor connector",
+        "Grounding strap"
+      ]
+    }
+  ],
+  "300428": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "TrueDepth camera assembly",
+        "Cameras",
+        "Camera flex cable",
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Bottom speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "Taptic Engine connector cowling",
+        "SIM reader",
+        "SIM reader flex cable",
+        "Battery flex cable",
+        "Display/Multi-Touch connector",
+        "Lower antenna flex cable",
+        "Dock flex cable",
+        "Logic board",
+        "Ambient light/proximity sensor connector"
+      ]
+    }
+  ],
+  "300426": [
+    {
+      "key": "inside",
+      "parts": [
+        "Top speaker",
+        "TrueDepth camera assembly",
+        "Cameras",
+        "Top battery adhesive tab",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Bottom speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "Taptic Engine connector cowling",
+        "SIM reader",
+        "Display/Multi-Touch connector",
+        "Lower antenna flex cable",
+        "Battery flex cable",
+        "Dock flex cable",
+        "Logic board",
+        "Ambient light/proximity sensor connector",
+        "Camera flex cable"
+      ]
+    }
+  ],
+  "300240": [
+    {
+      "key": "inside",
+      "parts": [
+        "TrueDepth camera assembly",
+        "Cameras",
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "Taptic Engine cowling",
+        "Display connector",
+        "Battery flex cable",
+        "Receiver/ambient light sensor/proximity sensor connector"
+      ]
+    }
+  ],
+  "300242": [
+    {
+      "key": "inside",
+      "parts": [
+        "TrueDepth camera assembly",
+        "Camera",
+        "Camera flex cable",
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "Taptic Engine connector cowling",
+        "SIM reader",
+        "SIM reader connector cowling",
+        "Multi-Touch connector",
+        "Battery flex cable",
+        "Display connector",
+        "Dock flex cable",
+        "Receiver/ambient light sensor/proximity sensor connector"
+      ]
+    }
+  ],
+  "300241": [
+    {
+      "key": "inside",
+      "parts": [
+        "TrueDepth camera assembly",
+        "Camera",
+        "Camera flex cable",
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "Taptic Engine connector cowling",
+        "SIM reader",
+        "SIM reader connector cowling",
+        "Multi-Touch connector",
+        "Battery flex cable",
+        "Display connector",
+        "Dock flex cable",
+        "Receiver/ambient light sensor/proximity sensor connector"
+      ]
+    }
+  ],
+  "300239": [
+    {
+      "key": "inside",
+      "parts": [
+        "TrueDepth camera assembly",
+        "Cameras",
+        "Top battery adhesive tabs",
+        "Battery",
+        "Bottom battery adhesive tabs",
+        "Speaker",
+        "Lightning connector",
+        "Bottom microphones",
+        "Taptic Engine",
+        "Taptic Engine connector cowling",
+        "Display connector",
+        "Battery flex cable",
+        "Receiver/ambient light sensor/proximity sensor connector"
+      ]
+    }
+  ]
+}

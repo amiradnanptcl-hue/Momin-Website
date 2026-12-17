@@ -197,6 +197,12 @@ export function Story({
         <div className={"frame portrait" + (scene === 0 ? " active" : "")}>
           <picture>
             <source
+              type="image/avif"
+              media="(max-width:740px)"
+              srcSet="/studio/bench-828.avif"
+            />
+            <source type="image/avif" srcSet="/studio/bench-1200.avif" />
+            <source
               media="(max-width:740px)"
               srcSet="/studio/bench-mobile.webp"
             />
@@ -276,7 +282,7 @@ export function Story({
             loop
             muted
             playsInline
-            poster="/lab/exploded.webp"
+            poster={scene >= 2 ? "/lab/exploded.webp" : undefined}
             preload="none"
             onError={(e) => {
               const v = e.currentTarget;

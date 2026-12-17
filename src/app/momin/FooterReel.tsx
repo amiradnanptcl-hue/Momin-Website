@@ -46,6 +46,7 @@ function ReelPortrait() {
       </svg>
       <Image
         src="/studio/momin-gta-frame.webp"
+        fetchPriority="low"
         width={720}
         height={616}
         alt=""
@@ -133,6 +134,7 @@ export function ReelCard({
     >
       <Image
         src="/studio/vice-sunset.webp"
+        fetchPriority="low"
         className="reel-sky"
         width={1200}
         height={500}

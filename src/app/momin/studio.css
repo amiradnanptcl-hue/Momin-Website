@@ -17,6 +17,13 @@
   letter-spacing: -0.022em;
   overflow: clip;
 }
+.studio[dir="ltr"] {
+  --sans: "Inter Variable", sans-serif;
+  --title: "Archivo Variable", sans-serif;
+}
+.studio[dir="ltr"] .mono {
+  font-family: "IBM Plex Mono", monospace;
+}
 .studio * {
   box-sizing: border-box;
 }

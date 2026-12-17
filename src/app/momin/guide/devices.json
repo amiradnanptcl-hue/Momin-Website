@@ -1,0 +1,277 @@
+{
+  "iPhone Duo": {
+    "year": 2026,
+    "docs": [301318],
+    "manual": 127682
+  },
+  "iPhone 18 Pro Max": {
+    "year": 2026,
+    "docs": [301317],
+    "manual": 127626
+  },
+  "iPhone 18 Pro": {
+    "year": 2026,
+    "docs": [301316],
+    "manual": 127388
+  },
+  "iPhone 17e": {
+    "year": 2026,
+    "docs": [301285],
+    "manual": 125956
+  },
+  "iPhone 17 Pro Max": {
+    "year": 2025,
+    "docs": [301246],
+    "manual": 124278
+  },
+  "iPhone 17 Pro": {
+    "year": 2025,
+    "docs": [301245],
+    "manual": 124262
+  },
+  "iPhone 17": {
+    "year": 2025,
+    "docs": [301247],
+    "manual": 123029
+  },
+  "iPhone Air": {
+    "year": 2025,
+    "docs": [301244],
+    "manual": 123052
+  },
+  "iPhone 16e": {
+    "year": 2025,
+    "docs": [301076],
+    "manual": 121720
+  },
+  "iPhone 16 Pro Max": {
+    "year": 2024,
+    "docs": [301048],
+    "manual": 120819
+  },
+  "iPhone 16 Pro": {
+    "year": 2024,
+    "docs": [301047],
+    "manual": 120803
+  },
+  "iPhone 16 Plus": {
+    "year": 2024,
+    "docs": [301046],
+    "manual": 120662
+  },
+  "iPhone 16": {
+    "year": 2024,
+    "docs": [301045],
+    "manual": 120652
+  },
+  "iPhone 15 Pro Max": {
+    "year": 2023,
+    "docs": [301003],
+    "manual": 104917
+  },
+  "iPhone 15 Pro": {
+    "year": 2023,
+    "docs": [300993],
+    "manual": 104872
+  },
+  "iPhone 15 Plus": {
+    "year": 2023,
+    "docs": [301004],
+    "manual": 104858
+  },
+  "iPhone 15": {
+    "year": 2023,
+    "docs": [300991],
+    "manual": 104900
+  },
+  "iPhone 14 Pro Max": {
+    "year": 2022,
+    "docs": [300881],
+    "manual": 100357
+  },
+  "iPhone 14 Pro": {
+    "year": 2022,
+    "docs": [300880],
+    "manual": 100370
+  },
+  "iPhone 14 Plus": {
+    "year": 2022,
+    "docs": [300879],
+    "manual": 100322
+  },
+  "iPhone 14": {
+    "year": 2022,
+    "docs": [300878],
+    "manual": 100308
+  },
+  "iPhone SE (3rd)": {
+    "year": 2022,
+    "docs": [300865],
+    "manual": 101527
+  },
+  "iPhone 13 Pro Max": {
+    "year": 2021,
+    "docs": [300430],
+    "manual": 100430
+  },
+  "iPhone 13 Pro": {
+    "year": 2021,
+    "docs": [300429],
+    "manual": 100416
+  },
+  "iPhone 13": {
+    "year": 2021,
+    "docs": [300428],
+    "manual": 100402
+  },
+  "iPhone 13 mini": {
+    "year": 2021,
+    "docs": [300426],
+    "manual": 100384
+  },
+  "iPhone 12 Pro Max": {
+    "year": 2020,
+    "docs": [300240],
+    "manual": 101538
+  },
+  "iPhone 12 Pro": {
+    "year": 2020,
+    "docs": [300242],
+    "manual": 100476
+  },
+  "iPhone 12": {
+    "year": 2020,
+    "docs": [300241],
+    "manual": 100464
+  },
+  "iPhone 12 mini": {
+    "year": 2020,
+    "docs": [300239],
+    "manual": 100452
+  },
+  "iPhone SE (2nd)": {
+    "year": 2020,
+    "docs": [509370],
+    "manual": null
+  },
+  "iPhone 11 Pro": {
+    "year": 2019,
+    "docs": [507808],
+    "manual": null
+  },
+  "iPhone 11 Pro Max": {
+    "year": 2019,
+    "docs": [507845],
+    "manual": null
+  },
+  "iPhone 11": {
+    "year": 2019,
+    "docs": [507882],
+    "manual": null
+  },
+  "iPhone XS": {
+    "year": 2018,
+    "docs": [505753],
+    "manual": null
+  },
+  "iPhone XS Max": {
+    "year": 2018,
+    "docs": [505716],
+    "manual": null
+  },
+  "iPhone XR": {
+    "year": 2018,
+    "docs": [505602],
+    "manual": null
+  },
+  "iPhone X": {
+    "year": 2017,
+    "docs": [504268],
+    "manual": null
+  },
+  "iPhone 8": {
+    "year": 2017,
+    "docs": [504266],
+    "manual": null
+  },
+  "iPhone 8 Plus": {
+    "year": 2017,
+    "docs": [504267],
+    "manual": null
+  },
+  "iPhone 7": {
+    "year": 2016,
+    "docs": [502272],
+    "manual": null
+  },
+  "iPhone 7 Plus": {
+    "year": 2016,
+    "docs": [502287],
+    "manual": null
+  },
+  "iPhone SE (1st)": {
+    "year": 2016,
+    "docs": [501343],
+    "manual": null
+  },
+  "iPhone 6s": {
+    "year": 2015,
+    "docs": [500016],
+    "manual": null
+  },
+  "iPhone 6s Plus": {
+    "year": 2015,
+    "docs": [500040],
+    "manual": null
+  },
+  "iPhone 6": {
+    "year": 2014,
+    "docs": [134711],
+    "manual": null
+  },
+  "iPhone 6 Plus": {
+    "year": 2014,
+    "docs": [134710],
+    "manual": null
+  },
+  "iPhone 5s": {
+    "year": 2013,
+    "docs": [134096, 134097],
+    "manual": null
+  },
+  "iPhone 5c": {
+    "year": 2013,
+    "docs": [134094, 134505, 134095],
+    "manual": null
+  },
+  "iPhone 5": {
+    "year": 2012,
+    "docs": [133778, 133779],
+    "manual": null
+  },
+  "iPhone 4s": {
+    "year": 2011,
+    "docs": [133476, 134093],
+    "manual": null
+  },
+  "iPhone 4": {
+    "year": 2010,
+    "docs": [132927, 133477, 133466, 133177],
+    "manual": null
+  },
+  "iPhone 3GS": {
+    "year": 2009,
+    "docs": [132537, 132932, 132740],
+    "manual": null
+  },
+  "iPhone 3G": {
+    "year": 2008,
+    "docs": [132035],
+    "manual": null
+  },
+  "iPhone (original)": {
+    "year": 2007,
+    "docs": [131510],
+    "manual": null
+  }
+}

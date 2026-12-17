@@ -583,3 +583,14 @@
     fill: #ff9d66;
   }
 }
+
+/* A native player covers the page. Stop background logo effects during playback. */
+.studio:has(> .overlay[open]) .brand-art::before,
+.studio:has(> .overlay[open]) .brand-shine::after {
+  animation-play-state: paused;
+}
+.studio .overlay.film::backdrop,
+.studio .overlay.reel::backdrop {
+  background: #050708;
+  backdrop-filter: none;
+}

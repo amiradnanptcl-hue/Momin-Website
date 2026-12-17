@@ -1,5 +1,6 @@
 "use client";
 import {
+  memo,
   useState,
   useEffect,
   useSyncExternalStore,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { nav, photos, urNumber, faq, tel, email, whatsapp } from "./content";
 import { Certificate, Viewer, Overlay, file, WhatsAppIcon } from "./Details";
+import { Checkup } from "./guide/Checkup";
 import { Procedure } from "./Procedure";
 import { Brand } from "./Brand";
 import { ReelCard, ReelPlayer, reelTitle } from "./FooterReel";
@@ -222,6 +224,9 @@ function Workshop({
     </section>
   );
 }
+// Scroll and overlay updates should leave the guide and photo strip intact.
+const Guide = memo(Checkup);
+const Archive = memo(Workshop);
 const networks = [
   ["Instagram", "https://www.instagram.com/momin__512", "انسٹاگرام"],
   ["TikTok", "https://www.tiktok.com/@momin_ali_512", "ٹک ٹاک"],
@@ -330,7 +335,16 @@ export default function MominLanding() {
       ))}
     </nav>
   );
-  const certificate = () => setModal("certificate");
+  const certificate = useCallback(() => setModal("certificate"), []);
+  const { touched, edit } = requestState;
+  const enquire = useCallback(
+    (model: string, issue: number, note: string) => {
+      // Keep a visitor’s existing draft intact.
+      if (!touched) edit({ model, issue, notes: { [issue]: note } });
+      setModal("enquiry");
+    },
+    [edit, touched],
+  );
   const request = (
     <button
       type="button"
@@ -413,8 +427,9 @@ export default function MominLanding() {
       <main>
         <Story l={l} blocked={!!modal} certificate={certificate} />
         <Phone l={l} open={open} blocked={!!modal} {...explorer} />
-        <Workshop l={l} show={show} certificate={certificate} />
+        <Archive l={l} show={show} certificate={certificate} />
         <Procedure l={l} blocked={!!modal} open={() => open()} />
+        <Guide l={l} draft={touched} enquire={enquire} />
         <section className="paper faq" id="faq">
           <div className="page-width">
             <div>
@@ -458,7 +473,7 @@ export default function MominLanding() {
               <p>
                 {l
                   ? "اسلام آباد، راولپنڈی اور لاہور میں مرمت۔ فون کوریئر سے بھی بھیج سکتے ہیں۔"
-                  : "Islamabad, Rawalpindi & Lahore · Mail‑in available"}
+                  : "Islamabad, Rawalpindi & Lahore · Mail-in available"}
               </p>
               <div className="foot-actions">
                 <button className="pill" onClick={() => open()}>
@@ -549,6 +564,12 @@ export default function MominLanding() {
 
 function Film({ l }: { l: number }) {
   const [src, setSrc] = useState(() => moviePath("story"));
+  // The film is opened by a tap. Reuse the exact hero asset the browser chose.
+  const [poster] = useState(
+    () =>
+      document.querySelector<HTMLImageElement>(".story .portrait picture img")
+        ?.currentSrc || "/studio/bench-mobile.webp",
+  );
   const [failed, fail] = useState(false);
   const [waiting, buffer] = useState(true);
   return (
@@ -580,7 +601,7 @@ function Film({ l }: { l: number }) {
           onError={(e) => {
             if (!changeToLite(e.currentTarget, "story")) fail(true);
           }}
-          poster="/studio/bench-mobile.webp"
+          poster={poster}
           aria-label={
             l
               ? "مومن علی کی تربیت اور ورکشاپ کی اصل تصاویر پر مبنی ویڈیو، پس منظر میں صرف موسیقی"
