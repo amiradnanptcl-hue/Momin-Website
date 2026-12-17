@@ -11,6 +11,7 @@ import { ChevronDown, MoveHorizontal } from "lucide-react";
 import { services, urNumber } from "./content";
 import { WhatsAppIcon } from "./Details";
 import { PlaybackDial, usePlaybackArea } from "./Playback";
+import { ServicePicker } from "./ServicePicker";
 import { RepairNote } from "./RepairNote";
 import { limitedDevice } from "./media";
 import type { createStage } from "./stage";
@@ -270,7 +271,8 @@ export function Phone({
   const { active, reduced } = usePlaybackArea(camera);
   const [mode, setMode] = useState<"auto" | "play" | "pause">("auto");
   const enabled = mode === "play" || (mode === "auto" && !reduced && pose < 0);
-  const playing = enabled && active && !blocked && !dragging;
+  const [picking, setPicking] = useState(false);
+  const playing = enabled && active && !blocked && !dragging && !picking;
   useEffect(() => {
     if (!playing) return;
     // Keep time independently of image decoding and the duration of the
@@ -371,11 +373,7 @@ export function Phone({
       }}
       style={{ "--step-dir": step * dir, "--position": index } as CSSProperties}
       onKeyDown={(e) => {
-        if (
-          e.target instanceof HTMLSelectElement ||
-          e.target instanceof HTMLInputElement
-        )
-          return;
+        if (e.target instanceof HTMLInputElement) return;
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
           e.preventDefault();
           select(index + (e.key === "ArrowRight" ? dir : -dir));
@@ -471,19 +469,33 @@ export function Phone({
                 <ChevronDown size={20} />
               </h3>
             ))}
-            <select
-              value={index}
-              onPointerDown={pause}
-              aria-label={l ? "تمام خدمات" : "All services"}
-              onChange={(e) => select(+e.currentTarget.value)}
-            >
-              {services.map((s, i) => (
-                <option key={s.slug} value={i}>
-                  {s.title[l]}
-                </option>
-              ))}
-            </select>
+            <button
+              className="service-trigger"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={picking}
+              aria-label={
+                l
+                  ? service.title[l] + "، مرمت کی قسم تبدیل کریں"
+                  : service.title[l] + ", choose a repair"
+              }
+              onClick={(e) => {
+                e.currentTarget.focus({ preventScroll: true });
+                setPicking(true);
+              }}
+            />
           </div>
+          {picking && (
+            <ServicePicker
+              l={l}
+              index={index}
+              close={() => setPicking(false)}
+              select={(i) => {
+                select(i);
+                setPicking(false);
+              }}
+            />
+          )}
           <div
             className="tour-descriptions"
             aria-live={playing ? "off" : "polite"}

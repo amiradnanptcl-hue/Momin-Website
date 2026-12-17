@@ -5,13 +5,14 @@ base=os.getenv('URL','http://127.0.0.1:'+os.getenv('PORT','3280')+'/')
 wk="WK" in os.environ
 model="RIG" in os.environ
 with sync_playwright() as p:
- b=p.webkit.launch(executable_path=p.webkit.executable_path) if wk else p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader' if model else '--disable-webgl'])
+ b=p.firefox.launch() if 'FF' in os.environ else p.webkit.launch(executable_path=p.webkit.executable_path) if wk else p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader' if model else '--disable-webgl'])
  for w,h,rtl in [(390,844,0),(1366,768,0),(375,760,1),(1280,800,1),(320,640,0)]:
+    if "FF" in os.environ and w<740:continue
     if len(sys.argv)>1 and str(w) not in sys.argv[1:]:continue
     print('Starting',w,h,rtl,flush=True)
-    pg=b.new_page(viewport={'width':w,'height':h},has_touch=w<740,is_mobile=w<740,reduced_motion='reduce')
+    pg=b.new_page(viewport={'width':w,'height':h},has_touch=w<740,**({} if 'FF' in os.environ else {'is_mobile':w<740}),reduced_motion='reduce')
     pg.set_default_timeout(13000)
-    name=('wk' if wk else 'cr')+str(w)+('ur' if rtl else 'en')
+    name=('ff' if 'FF' in os.environ else 'wk' if wk else 'cr')+str(w)+('ur' if rtl else 'en')
     def log(*a):print(name,*a,flush=True)
     errors=[]
     pg.on("pageerror",lambda e:errors.append(str(e)))
@@ -133,7 +134,13 @@ with sync_playwright() as p:
     expect(slider).to_have_value('0')
     notes=set()
     for i in range(8):
-       pg.locator('.tour-picker select').select_option(str(i))
+       click('.service-trigger')
+       expect(pg.locator('.service-sheet')).to_be_visible()
+       expect(pg.locator('.service-options button')).to_have_count(8)
+       expect(pg.locator('.service-art img')).to_have_count(8)
+       expect(pg.locator('.service-options [aria-current=true]')).to_have_count(1)
+       click('.service-options button',i)
+       expect(pg.locator('dialog')).to_have_count(0)
        expect(slider).to_have_value(str(i))
        note=pg.locator('.repair-note')
        expect(note).to_have_attribute('data-view',str(i))
@@ -237,7 +244,7 @@ with sync_playwright() as p:
     expect(pg.locator('dialog.reel video')).to_have_attribute('src','/studio/momin-gta-reel.mp4')
     expect(pg.locator('.reel-source')).to_have_attribute('href','https://www.instagram.com/reel/DgmyBDsIiLP/')
     pg.wait_for_function("document.querySelector('.reel-view video')?.currentTime > 0.1")
-    assert pg.locator('.reel-view video').evaluate("el=>el.duration>90 && el.duration<91 && el.controls && el.playsInline")
+    assert pg.locator('.reel-view video').evaluate("el=>el.duration>90 && el.duration<91 && el.controls && el.hasAttribute('playsinline')")
     close()
     expect(pg.locator('.reel-view video')).to_have_count(0)
     click('.foot-actions button')

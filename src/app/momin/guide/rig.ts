@@ -1,3 +1,4 @@
+import { projection } from "./projection";
 import { studioLights } from "../lighting";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -21,8 +22,7 @@ export type Spot =
 export type Points = Partial<Record<Spot, number[]>>;
 type Mat = T.Material;
 
-// Only a user gesture loads this module in the browser. The static renders
-// are made from these same meshes and projected points, at the same aspect.
+// The stills, turntable textures and live scene all share these meshes.
 function surface(
   w: number,
   h: number,
@@ -88,7 +88,7 @@ function display(hue: number) {
     c.fillRect(0, 0, 512, 1080);
   });
 }
-function hardware(name: string) {
+export function hardware(name: string) {
   const d = device(name),
     { w, h, z, layout, finish, hue } = profile(name);
   const a = w / 2,
@@ -778,14 +778,7 @@ function hardware(name: string) {
     z,
   };
 }
-const views: Record<Pose, number[]> = {
-  front: [0.09, Math.PI + 0.34, -0.115, 1.125],
-  back: [-0.26, 0.52, -0.29, 1.2],
-  inside: [-0.03, 0.21, -0.12, 1.11],
-  exploded: [-0.265, 0.79, -0.243, 1.34],
-  port: [-1.28, 0.08, -0.23, 0.49],
-};
-export function makeRig(canvas: HTMLCanvasElement, name: string) {
+export function createStudio(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
@@ -815,16 +808,22 @@ export function makeRig(canvas: HTMLCanvasElement, name: string) {
   light(0xff6324, 3.32, -5, 1, -4);
   light(0xafc9ff, 1.34, -4, 3, 2);
   light(0xffc995, 1, 1, -4, 1);
+  return { renderer, camera, scene, environment };
+}
+export function makeRig(canvas: HTMLCanvasElement, name: string) {
+  const { renderer, camera, scene, environment } = createStudio(canvas);
   const rig = hardware(name);
   const { group, glass, panel, battery, board, coil, eye, base, w, h, z } = rig;
   scene.add(group);
   // Keep the projection shared by photo fallbacks, tap targets and the 3D canvas.
   function render(pose: Pose, yaw = 0, pitch = 0) {
-    const [rx, ry, rz, size] = views[pose],
-      open = pose === "exploded",
-      inside = pose === "inside";
-    const sy = h * size * (open ? Math.max(1, (w / h) * 1.83) : 1),
-      sx = sy * 1.56;
+    const { rx, ry, rz, sy, sx, open, inside } = projection(
+      pose,
+      w,
+      h,
+      yaw,
+      pitch,
+    );
     Object.assign(camera, {
       top: sy / 2,
       bottom: -sy / 2,
@@ -832,7 +831,7 @@ export function makeRig(canvas: HTMLCanvasElement, name: string) {
       right: sx / 2,
     });
     camera.updateProjectionMatrix();
-    group.rotation.set(rx + pitch, ry + yaw, rz, "ZXY");
+    group.rotation.set(rx, ry, rz, "ZXY");
     glass.visible = !inside;
     rig.cover.visible = !(inside || open);
     rig.tray.visible = inside || open;

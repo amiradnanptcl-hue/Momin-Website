@@ -227,6 +227,8 @@
   height: 44px;
   width: 44px;
   position: absolute;
+  z-index: 2;
+  touch-action: manipulation;
   right: 2.6%;
   bottom: calc(56px + 2%);
   border-radius: 50%;
@@ -234,6 +236,12 @@
   color: white;
   border: 1px solid #ffffff40;
   box-shadow: 0 5px 15px #0003;
+}
+.orbit-switch svg {
+  pointer-events: none;
+}
+.spatial-view[data-motion="turning"] .orbit-switch {
+  color: #ff9b6b;
 }
 .orbit-switch[aria-busy="true"] svg {
   animation: rotate-request 1.25s linear infinite;
@@ -498,22 +506,17 @@
   max-width: none;
 }
 #checkup .symptom-list {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(8px, 0.84vw, 16px);
   margin-top: clamp(16px, 1.6vw, 26px);
 }
 #checkup .symptom-list button {
-  gap: 8px;
-  padding: 12px;
+  position: relative;
+  scroll-margin-top: 96px;
   font-size: clamp(14px, 1.09vw, 19px);
-  letter-spacing: -0.026em;
-  min-height: 64px;
-  font-weight: 570;
-  background: #ffffff08;
   border: 1px solid var(--guide-line);
   border-radius: 17px;
-}
-#checkup .symptom-list button:has(.symptom-visual) {
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -530,7 +533,7 @@
     border-color 0.18s,
     background-color 0.18s;
 }
-#checkup .symptom-list button:has(.symptom-visual) > span:last-child {
+#checkup .symptom-list button > span:last-child {
   display: grid;
   flex: auto;
   place-items: center;
@@ -561,8 +564,17 @@
   object-fit: contain;
   transform: none;
   transition: scale 0.46s var(--ease);
-  filter: drop-shadow(0 6px 7px #0008);
   user-select: none;
+}
+#checkup
+  :where(
+    [data-path="charge"],
+    [data-path="screen"],
+    [data-path="camera"],
+    [data-path="battery"]
+  )
+  img {
+  filter: drop-shadow(0 6px 7px #0008);
 }
 #checkup [data-path="charge"] img,
 #checkup [data-path="water"] img {
@@ -627,6 +639,154 @@
 }
 #checkup [data-path="water"] .symptom-visual {
   background: radial-gradient(ellipse at bottom, #165477, transparent 72%);
+}
+#checkup .symptom-visual .fault-detail {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  stroke-width: 1.2;
+}
+#checkup [data-path="mic"] .fault-detail {
+  stroke-width: 4;
+  background: linear-gradient(#130f0d00, #11090799, transparent);
+}
+
+#checkup [data-path="heat"] .symptom-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 53% 71% at 45% 50%,
+    #ff6111c9,
+    #ed360674 50%,
+    transparent
+  );
+}
+#checkup [data-path="heat"] svg {
+  z-index: 1;
+  color: #fff0d1;
+  fill: #f53913;
+  height: 55%;
+  width: 36%;
+}
+#checkup
+  :is(
+    [data-path="speaker"],
+    [data-path="alert"],
+    [data-path="haptic"],
+    [data-path="touch"]
+  )
+  svg {
+  background: #181919ed;
+  border-radius: 50%;
+  padding: 5%;
+  box-sizing: content-box;
+}
+#checkup [data-path="sim"] svg {
+  fill: #f7c561;
+  color: #6d400c;
+  width: 39%;
+  height: 60%;
+  stroke-width: 1.35;
+  transform: translate(-50%, -50%) rotate(-15deg);
+}
+#checkup
+  :is(
+    [data-path="loop"],
+    [data-path="wifi"],
+    [data-path="bluetooth"],
+    [data-path="sensor"],
+    [data-path="pencil"]
+  )
+  svg {
+  color: white;
+}
+#checkup
+  :is([data-path="wifi"], [data-path="bluetooth"], [data-path="sensor"])
+  svg {
+  border-radius: 50%;
+  padding: 5%;
+  box-sizing: content-box;
+  background: linear-gradient(#34bdff, #0574ff);
+  width: 22%;
+  height: 34%;
+  top: 59%;
+}
+#checkup [data-path="sensor"] svg {
+  background: linear-gradient(#48df7e, #079849);
+  width: 18%;
+  height: 28%;
+  top: 63%;
+}
+#checkup [data-path="face"] svg {
+  color: #7efee6;
+  top: 60%;
+}
+#checkup [data-path="wireless"] svg {
+  color: white;
+  fill: white;
+  border-radius: 50%;
+  padding: 6%;
+  box-sizing: content-box;
+  border: 3px solid #7affad;
+  background: #17251dc9;
+  box-shadow: 0 0 13px #40ff8299;
+  width: 20%;
+  height: 31%;
+  top: 50%;
+}
+#checkup [data-path="alert"] svg {
+  top: 41%;
+  color: #ffae50;
+}
+#checkup .button-target {
+  position: absolute;
+  left: 36%;
+  top: 50%;
+  width: 23%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #ff763c;
+  box-shadow:
+    0 0 0 5px #ff692b42,
+    inset 0 0 12px #ff511866;
+}
+#checkup .pixel-lines {
+  position: absolute;
+  width: 30%;
+  height: 140%;
+  top: -20%;
+  left: 40%;
+  transform: rotate(13deg);
+  background: linear-gradient(
+    90deg,
+    #63f5ff 3%,
+    transparent 3% 17%,
+    #4cd2ff 17% 22%,
+    #007dd785 22% 38%,
+    #44fd57 38% 45%,
+    transparent 45% 66%,
+    #fb52db 66% 70%,
+    #ff027e3b 70% 91%,
+    #ff85e0 91% 95%,
+    transparent 95%
+  );
+}
+#checkup .flash-flare {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 2% at 63% 37%, #fff, transparent),
+    radial-gradient(ellipse 2% 50% at 63% 37%, #fff, transparent),
+    radial-gradient(
+      circle at 63% 37%,
+      #fff 7%,
+      #fff9bfda 11%,
+      #ffb65a47 26%,
+      transparent 44%
+    );
 }
 #checkup .check-more {
   margin-top: 14px;
@@ -759,7 +919,6 @@
 @media (max-width: 1070px) and (min-width: 851px) {
   #checkup .symptom-list button {
     font-size: 13px;
-    padding: 8px;
   }
 }
 @media (max-width: 850px) {
@@ -805,19 +964,8 @@
     line-height: 1.46;
     margin-top: 5px;
   }
-  #checkup .symptom-list button:has(.symptom-visual) > span:last-child {
+  #checkup .symptom-list button > span:last-child {
     padding-bottom: 11px;
-  }
-  #checkup .symptom-list button:not(:has(.symptom-visual)) {
-    flex-direction: column;
-    text-align: center;
-    justify-content: center;
-    min-height: 80px;
-    padding: 8px 4px;
-    font-size: 13px;
-  }
-  #checkup .symptom-list button > svg:last-child {
-    display: none;
   }
   #checkup .check-actions {
     margin-top: 12px;
@@ -855,7 +1003,7 @@
     font-size: clamp(12px, 3.24vw, 15px);
     border-radius: 13px;
   }
-  #checkup .symptom-list button:has(.symptom-visual) > span:last-child {
+  #checkup .symptom-list button > span:last-child {
     padding: 3px 3px 10px;
   }
   #checkup .check-foot :is(button, summary, .find-model) {
@@ -878,7 +1026,7 @@
     .part-jump,
     .pose-tabs button,
     .symptom-list button,
-    .symptom-list button:has(.symptom-visual) > span:last-child,
+    .symptom-list button > span:last-child,
     .focus-cue div,
     .inspect-top .expand-figure,
     .inspect-note

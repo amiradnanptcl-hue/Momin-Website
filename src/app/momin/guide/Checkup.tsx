@@ -10,10 +10,6 @@ import {
   ScanSearch,
   Grid2X2,
   Activity,
-  Power,
-  Droplets,
-  Fingerprint,
-  BatteryLow,
   RotateCcw,
   X,
 } from "lucide-react";
@@ -22,35 +18,19 @@ import { device, support } from "./device";
 import { Diagram } from "./Diagram";
 import { paths, icons, type Picture } from "./paths";
 import { References, internalDiagram } from "./References";
-import Image from "next/image";
+import { SymptomVisual } from "./SymptomVisual";
 import { ModelPicker } from "./ModelPicker";
 import { BenchNotes } from "./BenchNotes";
 import "./checkup.css";
 import "./atlas.css";
 
 import { defaultPhone } from "./artwork";
-import { renderPath } from "./Spatial";
-import type { Pose } from "./rig";
 import "./inspection.css";
 
 type Props = {
   l: number;
   draft: boolean;
   enquire: (model: string, category: number, note: string) => void;
-};
-const thumbnails: Partial<Record<Picture, Pose>> = {
-  charge: "port",
-  power: "front",
-  screen: "front",
-  battery: "inside",
-  camera: "back",
-  water: "port",
-};
-const signals = {
-  power: Power,
-  screen: Fingerprint,
-  battery: BatteryLow,
-  water: Droplets,
 };
 type Stage = "choose" | "steps" | "resolved" | "service" | "danger";
 export function Checkup({ l, draft, enquire }: Props) {
@@ -88,6 +68,7 @@ export function Checkup({ l, draft, enquire }: Props) {
     };
   }, []);
   const d = useMemo(() => device(name), [name]);
+  const code = (d.entry ?? defaultPhone.entry)!.docs[0];
   const menu = useMemo(() => paths(d), [d]);
   const path = menu.find((p) => p.id === symptom);
   const step = path?.steps[index];
@@ -227,37 +208,17 @@ export function Checkup({ l, draft, enquire }: Props) {
                     : "Tap a part on the phone or choose a symptom."}
                 </p>
                 <div className="symptom-list">
-                  {menu.slice(0, all ? undefined : 6).map((m) => {
-                    const Glyph = icons[m.id];
-                    const thumb = thumbnails[m.id];
-                    const Signal = signals[m.id as keyof typeof signals];
-                    const code = (d.entry ?? defaultPhone.entry)!.docs[0];
-                    return (
-                      <button
-                        type="button"
-                        key={m.id}
-                        data-path={m.id}
-                        onClick={() => begin(m.id)}
-                      >
-                        {thumb ? (
-                          <span className="symptom-visual" aria-hidden="true">
-                            <Image
-                              unoptimized
-                              width={1092}
-                              height={700}
-                              src={renderPath(code, thumb)}
-                              alt=""
-                            />
-                            {Signal && <Signal />}
-                          </span>
-                        ) : (
-                          <Glyph size={21} />
-                        )}
-                        <span>{m.name[l]}</span>
-                        {!thumb && <ChevronRight size={15} />}
-                      </button>
-                    );
-                  })}
+                  {menu.slice(0, all ? undefined : 6).map((m) => (
+                    <button
+                      type="button"
+                      key={m.id}
+                      data-path={m.id}
+                      onClick={() => begin(m.id)}
+                    >
+                      <SymptomVisual code={code} fault={m.id} />
+                      <span>{m.name[l]}</span>
+                    </button>
+                  ))}
                 </div>
                 <button
                   className="check-more"

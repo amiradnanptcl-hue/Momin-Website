@@ -20,6 +20,7 @@ for (const ext of [".ts", ".tsx"])
 const base = "../../src/app/momin/guide/";
 const { device, modelNames } = require(base + "device"),
   { paths } = require(base + "paths"),
+  { symptomFrame } = require(base + "framing"),
   { partTitle } = require(base + "chapterNames"),
   { guideFigures } = require(base + "artwork");
 const assets = require("./image-sources.json"),
@@ -29,7 +30,10 @@ const assets = require("./image-sources.json"),
   plates = require(base + "plates.json"),
   translations = require(base + "parts-ur.json");
 const root = path.resolve(__dirname, "../../public/checkup");
-const files = fs.readdirSync(root).filter((file) => file !== "spatial");
+const files = fs
+  .readdirSync(root)
+  .filter((file) => file !== "spatial" && file !== "turn");
+assert.equal(fs.readdirSync(path.join(root, "turn")).length, modelNames.length);
 const { profile } = require(base + "profiles"),
   points = require(base + "points.json");
 assert.equal(Object.keys(points).length, modelNames.length);
@@ -37,6 +41,11 @@ for (const name of modelNames) {
   const d = device(name),
     id = d.entry.docs[0],
     geometry = profile(name);
+  const sheet = fs.readFileSync(path.join(root, "turn", id + ".webp"));
+  assert.equal(sheet.toString("ascii", 8, 12), "WEBP", name);
+  assert.equal(sheet.toString("ascii", 12, 16), "VP8X", name);
+  assert.equal(sheet.readUIntLE(24, 3) + 1, 1152, name);
+  assert.equal(sheet.readUIntLE(27, 3) + 1, 1536, name);
   assert.ok(geometry.h > geometry.w && geometry.z > 4, name);
   for (const pose of ["front", "back", "inside", "exploded", "port"]) {
     const bytes = fs.readFileSync(
@@ -124,6 +133,8 @@ for (const name of modelNames) {
   }
   validate();
   for (const p of paths(d)) {
+    const frame = symptomFrame(id, p.id);
+    assert.ok(frame, "Missing symptom image or part for " + name + " " + p.id);
     flows++;
     validate("inspect", p.id);
     for (const s of p.steps) {

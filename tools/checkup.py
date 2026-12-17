@@ -140,6 +140,12 @@ def run(b, width, urdu):
     expect(loc(".check-actions .advance, .ask-bench")).to_have_count(0)
     click(".check-close")
     click(".check-more")
+    images = loc(".symptom-list .symptom-visual img")
+    expect(images).to_have_count(loc(".symptom-list button").count())
+    assert images.evaluate_all("""async imgs => {
+        await Promise.all(imgs.map(img => { img.loading = 'eager'; return img.decode() }))
+        return imgs.every(img => img.naturalWidth && img.alt === '')
+    }""")
     expect(loc('[data-path="face"]')).to_have_count(1)
     expect(loc('[data-path="touch"]')).to_have_count(0)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

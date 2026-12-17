@@ -123,43 +123,15 @@
   font-size: clamp(16px, 1.16vw, 21px);
   margin-top: 12px;
 }
-.symptom-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-  margin-top: clamp(18px, 1.9vw, 35px);
-}
-.symptom-list button {
-  scroll-margin-top: 96px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  text-align: start;
-  font-size: clamp(15px, 1.05vw, 19px);
-  letter-spacing: -0.028em;
-  font-weight: 575;
-  line-height: 1.28;
-  gap: clamp(8px, 1vw, 17px);
-  padding: 12px clamp(11px, 1.3vw, 23px);
-  background: #fffefa;
-  border-radius: 15px;
-  border: 1px solid #14191924;
-  min-height: clamp(56px, 4.6vw, 81px);
-}
 .checkup button svg,
 .checkup a svg {
   flex: none;
 }
-.symptom-list svg:first-child,
 .check-more svg:first-child,
 .check-danger svg:first-child,
 .check-stephead span svg {
   color: var(--ember);
   stroke-width: 1.85;
-}
-.symptom-list svg:last-child {
-  margin-inline-start: auto;
-  opacity: 0.55;
 }
 .check-more,
 .check-danger,
@@ -369,24 +341,14 @@
   text-align: right;
   padding-inline: 43px 47px;
 }
-.studio[dir="rtl"] .checkup .symptom-list button {
-  font-size: clamp(16px, 1.2vw, 21px);
-}
 .studio[dir="rtl"]
   .checkup
-  :is(.check-back, .advance, .symptom-list button, .wet-guide, .check-danger)
+  :is(.check-back, .advance, .wet-guide, .check-danger)
   svg:last-child {
   transform: scaleX(-1);
 }
 @media (hover: hover) {
-  .checkup
-    :is(
-      .symptom-list button,
-      .check-back,
-      .check-close,
-      .relief,
-      .ref-list a
-    ):hover {
+  .checkup :is(.check-back, .check-close, .relief, .ref-list a):hover {
     color: var(--ink);
     background-color: #ffe4d4;
     border-color: #d56837;
@@ -416,12 +378,6 @@
   .check-shell {
     grid-template-columns: 1fr 1.1fr;
     gap: 24px;
-  }
-  .symptom-list button {
-    gap: 8px;
-  }
-  .symptom-list svg:last-child {
-    display: none;
   }
 }
 @media (max-width: 850px) {
@@ -465,12 +421,6 @@
   .checkup .check-menu p {
     font-size: 15px;
     margin-top: 5px;
-  }
-  .symptom-list {
-    margin-top: 16px;
-  }
-  .symptom-list button {
-    min-height: 55px;
   }
   .check-copy {
     min-height: 0;
@@ -520,20 +470,6 @@
   .checkup .check-menu p {
     line-height: 1.45;
   }
-  .symptom-list {
-    gap: 7px;
-    margin-top: 14px;
-  }
-  .symptom-list button {
-    font-size: 14px;
-    padding: 10px;
-    gap: 7px;
-    border-radius: 13px;
-    min-height: 53px;
-  }
-  .symptom-list svg:first-child {
-    width: 19px;
-  }
   .studio .check-actions .pill {
     padding: 0 16px;
     min-height: 48px;
@@ -552,19 +488,11 @@
   .checkup .check-source {
     min-height: 44px;
   }
-  .studio[dir="rtl"] .checkup .symptom-list button {
-    font-size: 15px;
-  }
   .studio[dir="rtl"] .checkup .guide-focus {
     line-height: 1.6;
   }
 }
 @media (max-width: 365px) {
-  .symptom-list button {
-    font-size: 13px;
-    gap: 5px;
-    padding: 8px;
-  }
   .studio .check-actions .pill {
     padding: 0 12px;
     gap: 7px;
@@ -583,10 +511,6 @@
   .studio .check-heading .display {
     font-size: 5.9vw;
   }
-  .checkup .symptom-list button {
-    padding-inline: 9px;
-    font-size: 14px;
-  }
 }
 
 .check-internal {
@@ -595,9 +519,6 @@
 @media (max-width: 365px) {
   .studio[dir="rtl"] .checkup .check-heading .display {
     font-size: 9.3vw;
-  }
-  .studio[dir="rtl"] .checkup .symptom-list button {
-    font-size: 14px;
   }
   .checkup .check-reading .check-source {
     font-size: 13px;

@@ -524,21 +524,26 @@
 .tour-picker svg {
   flex: none;
   color: var(--ice);
+  background: #ff78331a;
+  border: 1px solid #ff905c52;
+  border-radius: 50%;
+  padding: 5px;
+  width: clamp(31px, 2.75vw, 42px);
+  height: auto;
   transition: transform 0.25s;
 }
 .tour-picker:hover svg {
   transform: translateY(3px);
 }
-.tour-picker select {
+.tour-picker .service-trigger {
   position: absolute;
   inset: 0;
   opacity: 0;
   width: 100%;
   height: 100%;
   cursor: pointer;
-  font-size: 16px;
 }
-.tour-picker:focus-within {
+.tour-picker:has(:focus-visible) {
   outline: 2px solid var(--ice);
   outline-offset: 6px;
   border-radius: 4px;
@@ -856,5 +861,249 @@
 @media (max-width: 740px) {
   .tour-track {
     gap: 8px;
+  }
+}
+
+/* The service list opens in the top layer, outside the clipped 3D stage. */
+.studio .service-sheet {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(820px, 94vw);
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid #ffffff25;
+  border-radius: 28px;
+  color: #fffaf6;
+  background:
+    radial-gradient(ellipse at 18% -8%, #ff853524, transparent 45%), #141517f7;
+  box-shadow:
+    inset 0 1px #ffffff0e,
+    0 18px 80px #0009;
+}
+.service-sheet::backdrop {
+  background: #020406ac;
+  backdrop-filter: blur(7px);
+}
+.service-sheet-body {
+  display: flex;
+  flex-direction: column;
+  max-height: 91vh;
+  max-height: 91dvh;
+}
+.service-sheet-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 24px 24px 19px;
+  isolation: isolate;
+}
+.service-traces {
+  position: absolute;
+  inset-inline-end: 33px;
+  top: 0;
+  height: 100%;
+  width: 37%;
+  z-index: -1;
+  stroke: #fc905f6b;
+  mask-image: linear-gradient(90deg, transparent, #000 60%, transparent);
+}
+.service-traces circle {
+  fill: var(--ice);
+}
+.service-sheet[dir="rtl"] .service-traces {
+  transform: scaleX(-1);
+}
+.studio .service-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ice);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin: 0 0 3px;
+}
+.service-kicker::before {
+  content: "";
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+}
+.service-sheet-heading h2 {
+  font-size: clamp(24px, 4.3vw, 34px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+.service-dismiss,
+.service-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+}
+.studio .service-dismiss {
+  background: #ffffff0d;
+  border: 1px solid #ffffff26;
+  width: 44px;
+  height: 44px;
+}
+.service-options {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff36 transparent;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 3px 19px 20px;
+}
+.studio .service-options button {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: start;
+  border: 1px solid #ffffff14;
+  border-radius: 17px;
+  background: linear-gradient(130deg, #ffffff0d, #ffffff05);
+  padding: 10px;
+  transition:
+    background-color 0.17s,
+    border-color 0.17s;
+  scroll-margin-block: 5px;
+}
+.service-art {
+  width: 74px;
+  aspect-ratio: 1;
+  padding: 3px;
+  background: linear-gradient(140deg, #fffdf8, #d3cfc9);
+  overflow: hidden;
+  border-radius: 11px;
+  flex: none;
+}
+.service-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+.service-name {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+  color: #b9bbbd;
+}
+.service-name strong {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fffaf7;
+  letter-spacing: -0.032em;
+}
+.service-mark {
+  width: 24px;
+  height: 24px;
+  margin-inline-start: auto;
+  color: #a7a6a4;
+}
+.studio .service-options button[aria-current="true"] {
+  background: linear-gradient(105deg, #ff73301c, #ff82400a), #261c18;
+  border-color: #ff8349;
+}
+.service-options [aria-current="true"] .service-art {
+  background: #fff0dc;
+}
+.service-options [aria-current="true"] .service-mark {
+  color: #180b06;
+  background: #ff8043;
+}
+.service-options [aria-current="true"] .service-name span {
+  color: #ffc09c;
+}
+.service-sheet[dir="rtl"]
+  :is(.service-kicker, h2, .service-name, .service-name strong) {
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+.service-sheet[dir="rtl"] .service-kicker {
+  font-size: 14px;
+}
+.service-sheet[dir="rtl"]
+  .service-options
+  [aria-current="false"]
+  .service-mark {
+  transform: scaleX(-1);
+}
+.studio .service-sheet button:focus-visible {
+  outline: 2px solid #ffb487;
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .studio .service-options button:hover,
+  .studio .service-dismiss:hover {
+    border-color: #ff93617a;
+    background-color: #ff803615;
+  }
+  .service-art img {
+    transition: transform 0.25s var(--ease);
+  }
+  .service-options button:hover img {
+    transform: scale(1.07);
+  }
+}
+@media (max-width: 759px) {
+  .studio .service-sheet {
+    margin: auto auto 0;
+    border-radius: 26px 26px 0 0;
+    border-bottom: 0;
+    width: min(100%, 540px);
+  }
+  .service-sheet-heading {
+    padding: 18px 19px 14px;
+  }
+  .service-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 2px 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  .studio .service-options button {
+    padding: 7px 10px;
+    gap: 12px;
+    border-radius: 15px;
+  }
+  .service-name {
+    font-size: 13px;
+    gap: 1px;
+  }
+  .service-name strong {
+    font-size: 16px;
+  }
+  .service-art {
+    width: clamp(44px, 6.2svh, 57px);
+    padding: 2px;
+    border-radius: 9px;
+  }
+  .service-traces {
+    width: 31%;
+  }
+  .service-sheet[dir="rtl"] .service-sheet-heading h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 430px) {
+  .service-sheet[dir="rtl"] .service-traces {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-sheet[open] {
+    animation: dialogIn 0.31s var(--ease);
   }
 }

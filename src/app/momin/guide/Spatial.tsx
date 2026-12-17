@@ -1,11 +1,5 @@
 import Image from "next/image";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent,
-  type CSSProperties,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Rotate3D,
   Plus,
@@ -27,14 +21,14 @@ import {
   Thermometer,
   AudioLines,
 } from "lucide-react";
-import { limitedDevice } from "../media";
+import { createOrbit, type OrbitState } from "./orbit";
 import { urNumber } from "../content";
 import { defaultPhone } from "./artwork";
 import { type Device } from "./device";
 import { type Picture } from "./paths";
-import type { Pose, Spot, Points, makeRig } from "./rig";
+import type { Pose, Spot, Points } from "./rig";
 import { ActionOverlay, cueFor } from "./Actions";
-import anchors from "./points.json";
+import { partPositions, renderPath } from "./framing";
 
 const planes = {
   front: ["Front", "سامنے", Smartphone],
@@ -137,20 +131,10 @@ function target(pic?: Picture, issue?: Picture): Cue {
       return ["exploded", "battery"];
   }
 }
-export const renderPath = (id: number, pose: Pose) =>
-  "/checkup/spatial/" + id + "-" + pose + ".webp";
 const pos = (point: number[]): CSSProperties => ({
   left: point[0] + "%",
   top: point[1] + "%",
 });
-type Rig = ReturnType<typeof makeRig>;
-type Orbit = {
-  x: number;
-  y: number;
-  yaw: number;
-  pitch: number;
-  pointer: number;
-};
 type Props = {
   d: Device;
   l: number;
@@ -300,165 +284,37 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
       ? ["port", "front", "inside", "exploded"]
       : ["front", "back", "inside", "exploded"]
   ) as Pose[];
-  const coords =
-    (anchors as Record<string, Partial<Record<Pose, Points>>>)[String(id)]?.[
-      pose
-    ] ?? {};
-  const [live, show] = useState(false);
-  const [busy, working] = useState(false);
-  const spinning = useRef(false);
-  const [fallback, lite] = useState(false);
-  const canvas = useRef<HTMLCanvasElement>(null),
-    rig = useRef<Rig | null>(null),
-    frame = useRef(0);
-  const angles = useRef([0, 0]),
-    drag = useRef<Orbit | null>(null);
-  const alive = useRef(false),
-    wanted = useRef(false),
-    loading = useRef(false);
-  const view = useRef(pose);
+  const coords = partPositions(id, pose);
+  const [motion, setMotion] = useState<OrbitState>("ready");
+  const live = motion === "turning" || motion === "angled";
+  const busy = motion === "loading";
+  const field = useRef<HTMLDivElement>(null);
+  const orbit = useRef<ReturnType<typeof createOrbit> | null>(null);
+  const overview = !pic;
   useEffect(() => {
-    alive.current = true;
-    const el = canvas.current;
-    const lost = () => {
-      lite(true);
-      show(false);
-      wanted.current = false;
-    };
-    el?.addEventListener("webglcontextlost", lost);
+    const controller = createOrbit(
+      field.current!,
+      unit.name,
+      id,
+      unit.home,
+      first,
+      overview,
+      setMotion,
+    );
+    orbit.current = controller;
     return () => {
-      el?.removeEventListener("webglcontextlost", lost);
-      alive.current = false;
-      cancelAnimationFrame(frame.current);
-      rig.current?.dispose();
-      rig.current = null;
+      controller.dispose();
+      orbit.current = null;
     };
-  }, []);
-  function reset(p = pose) {
-    spinning.current = false;
-    wanted.current = false;
-    cancelAnimationFrame(frame.current);
-    frame.current = 0;
-    angles.current = [0, 0];
-    drag.current = null;
-    view.current = p;
-    show(false);
+  }, [unit.name, id, unit.home, first, overview]);
+  function reset(p: Pose) {
+    orbit.current?.reset(p);
     set(p);
     inspect(undefined);
   }
-  function cycle(step: number) {
-    reset(
-      views[(views.indexOf(view.current) + step + views.length) % views.length],
-    );
-  }
   function spin() {
-    if (live || busy) {
-      reset();
-      return;
-    }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      void rotate(0.78);
-      return;
-    }
-    spinning.current = true;
-    void rotate(0.015);
-  }
-  function paint() {
-    if (frame.current) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0;
-      if (!rig.current || !wanted.current) return;
-      rig.current.render(view.current, angles.current[0], angles.current[1]);
-      show(true);
-      if (spinning.current) {
-        const start = performance.now();
-        const run = (time: number) => {
-          frame.current = 0;
-          if (!rig.current || !wanted.current || !spinning.current) return;
-          const f = Math.min(1, (time - start) / 4600);
-          if (f >= 1 || document.hidden) {
-            reset(view.current);
-            return;
-          }
-          angles.current = [
-            2 * Math.PI * (f - Math.sin(f * 2 * Math.PI) * 0.12),
-            Math.sin(f * 2 * Math.PI) * 0.11,
-          ];
-          rig.current.render(
-            view.current,
-            ...(angles.current as [number, number]),
-          );
-          frame.current = requestAnimationFrame(run);
-        };
-        frame.current = requestAnimationFrame(run);
-      }
-    });
-  }
-  async function rotate(delta: number, pitch = 0) {
     inspect(undefined);
-    if (fallback || limitedDevice()) {
-      lite(true);
-      cycle(delta > 0 ? 1 : -1);
-      return;
-    }
-    angles.current = [delta, pitch];
-    wanted.current = true;
-    if (rig.current) {
-      paint();
-      return;
-    }
-    if (loading.current) return;
-    loading.current = true;
-    working(true);
-    try {
-      const el = canvas.current!;
-      const gl = el.getContext("webgl2", {
-        alpha: true,
-        antialias: true,
-        powerPreference: "low-power",
-      });
-      if (!gl) throw Error();
-      const ext = gl.getExtension("WEBGL_debug_renderer_info");
-      if (
-        ext &&
-        /llvmpipe|swiftshader|software rasterizer/i.test(
-          gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
-        )
-      )
-        throw Error();
-      const renderModule = await import("./rig");
-      if (!alive.current || !wanted.current) return;
-      rig.current = renderModule.makeRig(el, unit.name);
-      paint();
-    } catch {
-      if (alive.current && wanted.current) {
-        lite(true);
-        cycle(delta > 0 ? 1 : -1);
-      }
-    } finally {
-      loading.current = false;
-      if (alive.current) working(false);
-    }
-  }
-  function move(e: PointerEvent<HTMLDivElement>) {
-    const start = drag.current;
-    if (!start || e.pointerId !== start.pointer) return;
-    const dx = e.clientX - start.x;
-    if (Math.abs(dx) < 7) return;
-    if (fallback || limitedDevice()) {
-      if (Math.abs(dx) > 38) {
-        lite(true);
-        cycle(dx < 0 ? 1 : -1);
-      }
-      return;
-    }
-    void rotate(
-      start.yaw + (dx / e.currentTarget.clientWidth) * Math.PI * 2,
-      Math.max(
-        -0.52,
-        Math.min(0.52, start.pitch + (e.clientY - start.y) * 0.005),
-      ),
-    );
+    orbit.current?.toggle();
   }
   const tip = (key: Spot) =>
     key === "side" && unit.top
@@ -477,36 +333,10 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
       className="spatial-view"
       data-pose={pose}
       data-live={live}
+      data-motion={motion}
       data-check={!!pic}
     >
-      <div
-        dir="ltr"
-        className="orbit-field"
-        onPointerDown={(e) => {
-          if (
-            e.button !== 0 ||
-            !e.isPrimary ||
-            (e.target as Element).closest("button")
-          )
-            return;
-          if (spinning.current) {
-            spinning.current = false;
-            cancelAnimationFrame(frame.current);
-            frame.current = 0;
-          }
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drag.current = {
-            x: e.clientX,
-            y: e.clientY,
-            yaw: angles.current[0],
-            pitch: angles.current[1],
-            pointer: e.pointerId,
-          };
-        }}
-        onPointerMove={move}
-        onPointerCancel={() => (drag.current = null)}
-        onPointerUp={() => (drag.current = null)}
-      >
+      <div dir="ltr" className="orbit-field" ref={field}>
         <Image
           unoptimized
           key={pose}
@@ -517,7 +347,6 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
           alt={unit.name + " · " + planes[pose][l]}
           draggable={false}
         />
-        <canvas width={936} height={600} ref={canvas} aria-hidden="true" />
         {!live &&
           !pic &&
           spots[pose].map(
@@ -528,7 +357,10 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
                   className="part-pin"
                   data-part={s}
                   style={pos(coords[s]!)}
-                  onClick={() => inspect(part === s ? undefined : s)}
+                  onClick={() => {
+                    orbit.current?.reset();
+                    inspect(part === s ? undefined : s);
+                  }}
                   aria-label={tip(s)}
                   aria-pressed={part === s}
                 >
@@ -570,27 +402,21 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
         className="orbit-switch"
         aria-busy={busy}
         aria-label={
-          live
+          live || busy
             ? l
-              ? "اصل زاویہ"
+              ? "اصل زاویہ دکھائیں"
               : "Reset angle"
-            : fallback
+            : motion === "error"
               ? l
-                ? "اگلا منظر"
-                : "Next view"
+                ? "دوبارہ گھمائیں"
+                : "Retry rotation"
               : l
-                ? "فون گھمائیں"
-                : "Rotate phone"
+                ? "فون ۳۶۰ درجے گھمائیں"
+                : "Rotate phone 360°"
         }
         onClick={spin}
       >
-        {live ? (
-          <RotateCcw size={19} />
-        ) : fallback ? (
-          <ChevronRight size={20} />
-        ) : (
-          <Rotate3D size={21} />
-        )}
+        {live ? <RotateCcw size={20} /> : <Rotate3D size={21} />}
       </button>
       <div
         className="pose-tabs"
