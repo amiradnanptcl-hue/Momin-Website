@@ -52,3 +52,14 @@ next-env.d.ts
 /qa/
 __pycache__/
 *.py[cod]
+
+# Local recovery media, private key material and staged exports
+*.bundle
+/Momin-*.zip
+/source.zip
+*.key
+*.p12
+*.pfx
+*.jks
+.netrc
+/dist/

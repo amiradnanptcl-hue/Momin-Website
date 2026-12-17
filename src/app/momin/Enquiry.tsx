@@ -228,6 +228,8 @@ export function Enquiry({
           <textarea
             rows={2}
             maxLength={350}
+            autoComplete="off"
+            spellCheck={false}
             value={details}
             dir={details ? "auto" : l ? "rtl" : "ltr"}
             onChange={(e) =>
@@ -311,8 +313,8 @@ export function Enquiry({
           <small>
             <LockKeyhole size={13} />
             {l
-              ? "پیغام آپ خود بھیجیں گے۔ پاس کوڈ نہ لکھیں۔"
-              : "You send the message. Keep passcodes private."}
+              ? "پاس ورڈ، پاس کوڈ یا تصدیقی کوڈ ہرگز نہ لکھیں۔"
+              : "Never include passwords, passcodes or verification codes."}
           </small>
         </div>
       </div>

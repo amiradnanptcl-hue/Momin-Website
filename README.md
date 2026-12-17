@@ -42,6 +42,8 @@ Next.js exports static files to `out/`. Use a server at the domain root with cle
 
 ## Sharing and hosting
 
+Use the [release and recovery guide](SECURITY.md) for production. The host-specific release scripts stage the approved site and generate security headers for that exact build. Keep source archives outside all served directories.
+
 The Open Graph and Twitter cards use a local 1200 × 630 JPEG with Momin’s photo and the iFix logo. Hosts use the public Vercel domain or the Netlify production domain for absolute links. Set `NEXT_PUBLIC_SITE_URL` to override the origin at build time. For a new card, render `tools/share/card.html` with `python3 tools/share/render.py` and commit the resulting JPEG alongside the template.
 
 ## Optional browser checks

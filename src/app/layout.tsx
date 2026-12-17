@@ -6,12 +6,26 @@ import "@fontsource-variable/noto-sans-arabic";
 import "./globals.css";
 
 // Link crawlers need an absolute, public image URL in the initial HTML.
-const site = new URL(
+const configuredSite =
   process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.NETLIFY === "true"
-      ? "https://mominali.tech"
-      : "https://momin-ali-ifix.vercel.app"),
-);
+  (process.env.NETLIFY === "true"
+    ? "https://mominali.tech"
+    : "https://momin-ali-ifix.vercel.app");
+// This value is embedded in the exported HTML. Accept a public origin only.
+if (!URL.canParse(configuredSite)) {
+  throw new Error("Invalid public site origin");
+}
+const site = new URL(configuredSite);
+if (
+  site.protocol !== "https:" ||
+  site.username ||
+  site.password ||
+  site.pathname !== "/" ||
+  site.search ||
+  site.hash
+) {
+  throw new Error("NEXT_PUBLIC_SITE_URL must be a plain HTTPS origin");
+}
 const title = "Momin Ali | iFix Repair · iPhone Repair Specialist";
 const description =
   "Momin Ali repairs iPhones in Rawalpindi and Islamabad. Explore eight services and get a quote. Also serving Lahore, with mail-in repair available.";
@@ -101,7 +115,9 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(profile).replace(/</g, "\\u003c"),
+          }}
         />
         {children}
       </body>
