@@ -18,6 +18,7 @@ if (!["netlify", "vercel"].includes(target))
   throw new Error("Choose netlify or vercel");
 const stage = join("dist", target);
 const root = target === "vercel" ? join(stage, "public") : stage;
+const videos = [];
 const pages = ["index.html", "momin.html", "404.html"];
 const photos = new Set([
   "certificate-ceremony-new.jpeg",
@@ -62,6 +63,7 @@ function copy(dir = "") {
     } else if (entry.isFile() && approved(file)) {
       mkdirSync(dirname(join(root, file)), { recursive: true });
       copyFileSync(join("out", file), join(root, file));
+      if (file.endsWith(".mp4")) videos.push("/" + file);
     }
   }
 }
@@ -135,6 +137,15 @@ const rules = [
   ],
 ];
 if (target === "netlify") {
+  if (process.env.CF_PAGES === "1") {
+    // Keep Netlify and Vercel exports unchanged. Match Netlify's HTTPS policy.
+    security["Strict-Transport-Security"] = "max-age=31536000";
+    if (!videos.length) throw new Error("No approved video assets");
+    writeFileSync(
+      join(root, "_routes.json"),
+      JSON.stringify({ version: 1, include: videos.sort(), exclude: [] }) + "\n",
+    );
+  }
   const headers = rules.flatMap(([path, fields]) => [
     path + "/*",
     ...Object.entries(fields).map(([k, v]) => "  " + k + ": " + v),
