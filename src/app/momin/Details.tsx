@@ -35,9 +35,9 @@ export function Part({ index }: { index: number }) {
   const s = services[index];
   return (
     <Image
-      src={"/studio/part-" + s.art + ".webp"}
-      width={512}
-      height={512}
+      src={"/studio/parts/" + s.art + ".webp"}
+      width={176}
+      height={176}
       alt=""
     />
   );

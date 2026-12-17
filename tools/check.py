@@ -137,7 +137,12 @@ with sync_playwright() as p:
        click('.service-trigger')
        expect(pg.locator('.service-sheet')).to_be_visible()
        expect(pg.locator('.service-options button')).to_have_count(8)
-       expect(pg.locator('.service-art img')).to_have_count(8)
+       artwork=pg.locator('.service-art img')
+       expect(artwork).to_have_count(8)
+       assert artwork.evaluate_all("""async imgs=>{
+          await Promise.all(imgs.map(el=>el.decode()))
+          return imgs.every(el=>el.naturalWidth===176) && new Set(imgs.map(el=>el.src)).size===8
+       }""")
        expect(pg.locator('.service-options [aria-current=true]')).to_have_count(1)
        click('.service-options button',i)
        expect(pg.locator('dialog')).to_have_count(0)
