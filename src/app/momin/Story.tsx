@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { moviePath, changeToLite, limitedDevice } from "./media";
+import { moviePath, changeToLite, canPreloadVideo } from "./media";
 import { file } from "./Details";
 import { TechnicianBadge } from "./Brand";
 
@@ -140,10 +140,11 @@ export function Story({
       if (
         scene === 2 &&
         running &&
-        !limitedDevice() &&
+        canPreloadVideo() &&
         !m.getAttribute("src")
       ) {
-        m.preload = "metadata";
+        // The preceding chapter gives the native player 6.5s to buffer.
+        m.preload = "auto";
         m.src = moviePath("turn");
       }
     }

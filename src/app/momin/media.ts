@@ -3,6 +3,12 @@ type Hints = Navigator & {
   connection?: { saveData?: boolean; effectiveType?: string };
 };
 
+// Keep video resolution choices separate from data-saving preferences.
+export function canPreloadVideo() {
+  const { connection } = navigator as Hints;
+  return !connection?.saveData && !/2g/.test(connection?.effectiveType || "");
+}
+
 export function limitedDevice() {
   const n = navigator as Hints;
   return Boolean(
