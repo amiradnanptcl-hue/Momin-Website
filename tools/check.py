@@ -44,6 +44,8 @@ with sync_playwright() as p:
        assert not heading.strip().endswith(('.', '۔')),heading
     expect(pg.locator('.story .hero-actions, .story .transport, .story .chapter, .story .watch, .story audio')).to_have_count(0)
     expect(pg.locator('.story .frame')).to_have_count(4)
+    cities='راولپنڈی–اسلام آباد' if rtl else 'Rawalpindi–Islamabad'
+    expect(pg.locator('.head .brand-location')).to_have_text(cities)
     request=pg.locator('.head .request')
     expect(request).to_have_accessible_name('تخمینہ لیں' if rtl else 'Get a Quote')
     expect(request).to_have_attribute('aria-haspopup','dialog')
@@ -91,6 +93,7 @@ with sync_playwright() as p:
     expect(pg.locator('.story.scene0')).to_be_visible()
     click('.burger')
     expect(pg.locator('.menu-panel')).to_be_visible()
+    expect(pg.locator('.drawer-top .brand-location')).to_have_text(cities)
     expect(pg.locator('.menu-panel nav a')).to_have_count(6)
     expect(pg.locator('.menu-panel a[href="#checkup"]')).to_be_visible()
     expect(pg.locator('.drawer-close')).to_be_focused()
@@ -98,7 +101,7 @@ with sync_playwright() as p:
     assert pg.locator('.drawer-phone').get_attribute('href').startswith('tel:')
     if not rtl:
        expect(pg.locator('.menu-panel nav a')).to_have_text([
-           'My Story', 'Repair Explorer', 'Workshop', 'Troubleshooting Guide',
+           'My Story', 'My Services', 'Workshop', 'Troubleshooting Guide',
            'How It Works', 'Common Questions'
        ])
        expect(pg.locator('.drawer-film-title')).to_have_css('text-transform', 'none')
@@ -124,8 +127,11 @@ with sync_playwright() as p:
     assert pg.locator('.tour-head').bounding_box()['y'] >= pg.locator('header').bounding_box()['height']
     # Reduced motion keeps the explorer paused until the visitor requests playback.
     expect(pg.locator('#services')).to_have_attribute('data-playing','false')
-    expect(pg.locator('.tour-play')).to_have_accessible_name('مرمت کی جھلکیاں چلائیں' if rtl else 'Play repair tour')
+    expect(pg.locator('.tour-play')).to_have_accessible_name('خدمات کی جھلکیاں چلائیں' if rtl else 'Play service tour')
     shot('desk')
+    heading='میری خدمات' if rtl else 'My Services'
+    expect(pg.locator('#repair-title')).to_have_text(heading)
+    expect(pg.locator('.head nav a[href="#services"]')).to_have_text(heading)
     slider=pg.locator('.tour-rail input')
     slider.focus()
     pg.keyboard.press('End')
@@ -137,6 +143,7 @@ with sync_playwright() as p:
        click('.service-trigger')
        expect(pg.locator('.service-sheet')).to_be_visible()
        expect(pg.locator('.service-options button')).to_have_count(8)
+       expect(pg.locator('.service-kicker')).to_have_text(heading)
        artwork=pg.locator('.service-art img')
        expect(artwork).to_have_count(8)
        assert artwork.evaluate_all("""async imgs=>{
@@ -222,6 +229,10 @@ with sync_playwright() as p:
        expect(pg.locator('.plate-content').nth(i)).to_have_attribute('data-current','true')
        expect(pg.locator('.step-body > div:visible')).to_have_count(1)
        descriptions.add(pg.locator('#process-description').text_content())
+       if i < 3:
+          expect(pg.locator('.next-copy .mono')).to_contain_text(steps.nth(i+1).inner_text())
+       else:
+          expect(pg.locator('.next-symbol .whatsapp-icon')).to_be_visible()
        shot('process'+str(i))
        click('.process-next')
     assert len(descriptions)==4

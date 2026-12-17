@@ -382,7 +382,7 @@ export default function MominLanding() {
   return (
     <div className="studio" dir={l ? "rtl" : "ltr"} lang={l ? "ur" : "en"}>
       <a href="#services" className="skip">
-        {l ? "مرمت کی خدمات دیکھیں" : "Skip to repairs"}
+        {l ? "میری خدمات دیکھیں" : "Skip to My Services"}
       </a>
       <header>
         <div className="page-width head">

@@ -4,7 +4,7 @@ An English and Urdu portfolio for an independent iPhone repair technician. It in
 
 ## Try the redesign
 
-Use the glass menu to view the film or jump to a section. The four chapters run for 29 seconds. Tap or click the hero photo to pause, resume or replay. Swipe across the hero to change chapters. With a keyboard, focus the image and use Space or the arrow keys. Repair Explorer advances every two seconds while visible. Use the play/pause control, swipe across the phone, move the slider or select a service by name. The tour pauses when you interact with it. A line points to the component in each of eight views. The enquiry opens with the selected repair.
+Use the glass menu to view the film or jump to a section. The four chapters run for 29 seconds. Tap or click the hero photo to pause, resume or replay. Swipe across the hero to change chapters. With a keyboard, focus the image and use Space or the arrow keys. The My Services tour advances every two seconds while visible. Use the play/pause control, swipe across the phone, move the slider or select a service by name. The tour pauses when you interact with it. A line points to the component in each of eight views. The enquiry opens with the selected repair.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open [the local site](http://localhost:3000/), [the Urdu version](http://localhost:3000/?lang=ur) or [the repair explorer](http://localhost:3000/#services). The homepage and the existing `/momin` route share a component.
+Open [the local site](http://localhost:3000/), [the Urdu version](http://localhost:3000/?lang=ur) or [My Services](http://localhost:3000/#services). The homepage and the existing `/momin` route share a component.
 
 ## Build and check
 

@@ -105,7 +105,7 @@
   font-weight: 630;
 }
 .studio[dir="rtl"]
-  :is(.paging, .viewer-foot, .intro, .faq a, .process-next, .send-request)
+  :is(.paging, .viewer-foot, .intro, .faq a, .next-arrow, .send-request)
   svg {
   scale: -1 1;
 }

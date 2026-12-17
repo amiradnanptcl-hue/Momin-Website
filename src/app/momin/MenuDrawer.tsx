@@ -4,11 +4,11 @@ import { useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { ChevronRight, Globe, Phone, Play, X } from "lucide-react";
 import { Brand } from "./Brand";
 import { useModalDialog, WhatsAppIcon } from "./Details";
-import { nav, tel } from "./content";
+import { nav, serviceHeading, tel } from "./content";
 
 const destinations = {
   top: ["My Story", "میرا تعارف"],
-  services: ["Repair Explorer", "مرمت کی خدمات"],
+  services: serviceHeading,
   gallery: ["Workshop", "ورکشاپ"],
   checkup: ["Troubleshooting Guide", "خرابی کی جانچ کا طریقہ"],
   process: ["How It Works", "مرمت کا طریقہ"],

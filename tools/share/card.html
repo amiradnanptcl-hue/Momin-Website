@@ -61,8 +61,20 @@
         );
         transform: skew(-10deg);
       }
-      header span {
+      .identity {
         order: 2;
+        line-height: 1;
+      }
+      .location {
+        display: block;
+        margin-top: 7px;
+        font:
+          590 23px/1.1 Archivo,
+          sans-serif;
+        letter-spacing: -0.01em;
+      }
+      .location b {
+        color: #ff854e;
       }
       .logo {
         width: 155px;
@@ -147,7 +159,10 @@
         class="logo"
         src="../../public/studio/ifix-repair.svg"
         alt="iFix Repair"
-      /><span>Momin Ali</span>
+      />
+      <div class="identity">
+        Momin Ali<span class="location">Rawalpindi <b>–</b> Islamabad</span>
+      </div>
     </header>
     <h1>iPhone<span>Repair</span></h1>
     <div class="cta">

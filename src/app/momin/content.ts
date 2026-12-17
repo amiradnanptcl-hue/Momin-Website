@@ -3,9 +3,11 @@ export const whatsapp = "https://wa.me/923120123816";
 export const tel = "tel:+923120123816";
 export const email = "contact@mominali.tech";
 
+export const serviceHeading = ["My Services", "میری خدمات"] as const;
+
 export const nav = [
   ["top", "Story", "تعارف"],
-  ["services", "Repairs", "مرمت"],
+  ["services", ...serviceHeading],
   ["gallery", "Workshop", "ورکشاپ"],
   ["checkup", "Checkup", "فون کی جانچ"],
   ["process", "Process", "طریقۂ کار"],
@@ -215,6 +217,7 @@ export const steps = [
   },
   {
     label: ["Return", "واپسی"],
+    preview: ["Pickup or delivery", "وصولی یا ڈیلیوری"],
     title: ["Tested before return", "واپسی سے پہلے جانچ"],
     caption: ["Pickup or delivery", "خود وصول کریں یا کوریئر سے منگوائیں"],
     copy: [

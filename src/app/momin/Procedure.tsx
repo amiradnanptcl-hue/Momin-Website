@@ -223,6 +223,8 @@ export function Procedure({
   const [mode, setMode] = useState<"auto" | "play" | "pause">("auto");
   const [holding, hold] = useState(false);
   const end = step === steps.length - 1;
+  const next = steps[step + 1];
+  const NextIcon = symbols[step + 1];
   const start = useRef<[number, number] | null>(null);
   const swiped = useRef(false);
   const controls = useRef<HTMLDivElement>(null);
@@ -251,11 +253,13 @@ export function Procedure({
   function show(i: number) {
     setStep(i);
     const plate = picture.current;
+    const bounds = plate?.getBoundingClientRect();
     // When the visitor has scrolled beyond the illustration, bring it back
     // only if the illustration and the step buttons fit together.
     if (
       plate &&
-      plate.getBoundingClientRect().bottom < 126 &&
+      bounds &&
+      bounds.bottom < 74 + bounds.height / 2 &&
       innerHeight > 520
     ) {
       plate.scrollIntoView({ block: "start" });
@@ -409,22 +413,43 @@ export function Procedure({
           ))}
         </div>
         <button
+          type="button"
           className="process-next"
           data-last={end}
+          aria-haspopup={end ? "dialog" : undefined}
+          aria-controls={end ? undefined : "process-description"}
           onClick={() => (end ? open() : show(step + 1))}
         >
-          {end ? (
-            <>
-              <WhatsAppIcon />
-              {l ? "مرمت کروائیں" : "Start a repair"}
-            </>
-          ) : (
-            <>
-              {l ? "اگلا مرحلہ" : "Next"}
-              <span>{steps[step + 1].label[l]}</span>
-              <ArrowRight size={18} />
-            </>
-          )}
+          <span key={step} className="next-symbol" aria-hidden="true">
+            {end ? (
+              <WhatsAppIcon size={27} />
+            ) : (
+              <NextIcon size={23} strokeWidth={1.7} />
+            )}
+          </span>
+          <span className="next-copy">
+            <span className="mono">
+              {end ? (
+                "WhatsApp"
+              ) : (
+                <>
+                  {l ? "اگلا مرحلہ" : "Next"}
+                  <i />
+                  {next.label[l]}
+                </>
+              )}
+            </span>
+            <strong>
+              {end
+                ? l
+                  ? "مرمت کروائیں"
+                  : "Start a repair"
+                : (next.preview ?? next.title)[l]}
+            </strong>
+          </span>
+          <span className="next-arrow" aria-hidden="true">
+            <ArrowRight size={21} strokeWidth={2.3} />
+          </span>
         </button>
       </div>
     </section>

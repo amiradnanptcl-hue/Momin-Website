@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type KeyboardEvent } from "react";
 import { Check, ChevronRight, X } from "lucide-react";
 import { Part, useModalDialog } from "./Details";
-import { services } from "./content";
+import { serviceHeading, services } from "./content";
 
 type Props = {
   l: number;
@@ -54,11 +54,9 @@ export function ServicePicker({ l, index, close, select }: Props) {
       <div className="service-sheet-body">
         <div className="service-sheet-heading">
           <div>
-            <div className="service-kicker mono">
-              {l ? "آئی فون کی مرمت" : "Repair explorer"}
-            </div>
+            <div className="service-kicker mono">{serviceHeading[l]}</div>
             <h2 id="service-label">
-              {l ? "سروس منتخب کریں" : "Choose a repair"}
+              {l ? "سروس منتخب کریں" : "Choose a service"}
             </h2>
           </div>
           <svg

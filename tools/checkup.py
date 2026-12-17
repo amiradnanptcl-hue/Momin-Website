@@ -62,6 +62,21 @@ def run(b, width, urdu):
         return y >= 0 && y < 120
     }""")
     expect(loc(".spatial-view")).to_have_attribute("data-pose","exploded")
+    # The same battery has different callout numbers on the two 16 Pro diagrams.
+    click(".expand-figure")
+    click('.figure-tabs button:has(img[src*="inside-301047"])')
+    for i in (12, 13, 14, 15, 16):
+        click(f".atlas-key li:nth-child({i}) button")
+        expect(loc(".atlas-scroll")).to_have_attribute("data-part", str(i))
+        expect(loc(".map-target text")).to_have_text(str(i))
+        expect(loc(".atlas-key button[aria-pressed=true] b")).to_have_text(str(i))
+    click('.figure-tabs button:has(img[src*="layers-301047"])')
+    expect(loc(".map-target text")).to_have_text("13")
+    click(".atlas-turn button:first-child")
+    expect(loc(".map-target text")).to_have_text("16")
+    click(".zoom-toggle")
+    expect(loc(".map-target")).to_have_count(0)
+    click(".atlas-header .sheet-dismiss")
     for pose in ["front","back","inside","exploded"]:
         click(f'.pose-tabs [data-view="{pose}"]')
         expect(loc(".render-still")).to_have_attribute("src", f'/checkup/spatial/301047-{pose}.webp')

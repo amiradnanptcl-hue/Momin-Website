@@ -27,6 +27,7 @@ const assets = require("./image-sources.json"),
   numbers = require(base + "numbers.json"),
   chapters = require(base + "chapters.json"),
   diagrams = require(base + "maps.json"),
+  callouts = require(base + "callouts.json"),
   plates = require(base + "plates.json"),
   translations = require(base + "parts-ur.json");
 const root = path.resolve(__dirname, "../../public/checkup");
@@ -76,8 +77,35 @@ const chapterIDs = new Set(
 );
 for (const id of plates)
   assert.ok(assets["loc-" + id + ".webp"] && chapterIDs.has(id), String(id));
-for (const map of Object.values(diagrams).flat())
-  for (const part of map.parts) assert.ok(translations[part], part);
+let mappedParts = 0,
+  mappedFigures = 0;
+for (const [code, sheets] of Object.entries(diagrams)) {
+  for (const map of sheets) {
+    const key = map.key + "-" + code;
+    assert.ok(assets[key + ".webp"] && callouts[key], key);
+    const { width, height, radius, points } = callouts[key];
+    assert.ok(width > 0 && height > 0 && radius > 0, key);
+    assert.equal(points.length, map.parts.length, key);
+    const markers = new Set();
+    for (const [i, name] of map.parts.entries()) {
+      assert.ok(translations[name], name);
+      const point = points[i];
+      assert.equal(point.length, 4, key);
+      assert.ok(
+        point.every(
+          (v, j) =>
+            Number.isInteger(v) && v >= 0 && v < (j % 2 ? height : width),
+        ),
+        key + " " + name,
+      );
+      markers.add(point.slice(0, 2).join(","));
+      mappedParts++;
+    }
+    assert.equal(markers.size, points.length, key);
+    mappedFigures++;
+  }
+}
+assert.equal(mappedFigures, Object.keys(callouts).length);
 let flows = 0,
   steps = 0;
 for (const name of modelNames) {
@@ -149,4 +177,6 @@ console.log({
   steps,
   files: files.length,
   manuals: Object.keys(chapters).length,
+  mappedFigures,
+  mappedParts,
 });

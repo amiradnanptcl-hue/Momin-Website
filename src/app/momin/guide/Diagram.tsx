@@ -18,6 +18,7 @@ import type { Picture } from "./paths";
 import { defaultPhone, guideFigures, type Figure } from "./artwork";
 import urParts from "./parts-ur.json";
 import { partTitle } from "./chapterNames";
+import { PartDiagram, partAt } from "./PartDiagram";
 import { Spatial } from "./Spatial";
 import { urNumber } from "../content";
 
@@ -156,7 +157,10 @@ export function Lightbox({
   const fig = figures[index];
   const [zoom, scale] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
-  const selected = importantIndex(fig.parts, issue);
+  const [part, focusPart] = useState(-1);
+  const selected = part >= 0 ? part : importantIndex(fig.parts, issue);
+  const focused = part >= 0;
+  const revealRow = useRef(true);
   const keyList = useRef<HTMLOListElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -169,6 +173,10 @@ export function Lightbox({
     });
   }, [index]);
   useLayoutEffect(() => {
+    if (!revealRow.current) {
+      revealRow.current = true;
+      return;
+    }
     const list = keyList.current;
     const row = list?.querySelector<HTMLElement>('[data-related="true"]');
     if (list && row) {
@@ -177,14 +185,37 @@ export function Lightbox({
         list.getBoundingClientRect().top -
         (list.clientHeight - row.offsetHeight) / 2;
     }
-  }, [fig.image, selected]);
+  }, [fig.image, selected, part]);
   const label = fig.title[l];
   const n = (v: number) => (l ? urNumber(v) : v);
-  function move(dir: number) {
-    set((index + dir + figures.length) % figures.length);
+  function goTo(next: number) {
+    // Printed numbers vary between views. Follow a named part only when
+    // the destination shows the same component in this model's manual.
+    const name = fig.parts?.[part];
+    const target =
+      name && next !== index ? figures[next].parts?.indexOf(name) : undefined;
+    revealRow.current = true;
+    focusPart(target ?? -1);
     scale(false);
+    set(next);
+  }
+  function move(dir: number) {
+    goTo((index + dir + figures.length) % figures.length);
+  }
+  function locate(i: number, fromDiagram = false) {
+    if (i === part) {
+      focusPart(-1);
+      return;
+    }
+    revealRow.current = fromDiagram;
+    scale(false);
+    focusPart(i);
   }
   function magnify() {
+    if (focused) {
+      focusPart(-1);
+      return;
+    }
     scale(!zoom);
     requestAnimationFrame(() => {
       const el = viewport.current;
@@ -250,6 +281,7 @@ export function Lightbox({
               ref={viewport}
               dir="ltr"
               data-zoomed={zoom}
+              data-part={focused ? part + 1 : undefined}
               tabIndex={zoom ? 0 : undefined}
             >
               {fig.video ? (
@@ -258,22 +290,36 @@ export function Lightbox({
                 <button
                   className="zoom-surface"
                   type="button"
-                  onClick={magnify}
+                  onClick={(event) => {
+                    const hit = fig.parts ? partAt(event, fig.image) : -1;
+                    if (hit >= 0) locate(hit, true);
+                    else magnify();
+                  }}
                   tabIndex={-1}
                   aria-label={label}
                 >
-                  <FigureImage fig={fig} l={l} model={model} />
+                  <PartDiagram image={fig.image} part={part}>
+                    <FigureImage fig={fig} l={l} model={model} />
+                  </PartDiagram>
                 </button>
               )}
             </div>
             {!fig.video && (
               <button
                 className="zoom-toggle"
-                aria-pressed={zoom}
+                aria-pressed={zoom || focused}
                 onClick={magnify}
-                aria-label={l ? "تصویر بڑی کریں" : "Zoom image"}
+                aria-label={
+                  zoom || focused
+                    ? l
+                      ? "پورا خاکہ دکھائیں"
+                      : "Show full image"
+                    : l
+                      ? "تصویر بڑی کریں"
+                      : "Zoom image"
+                }
               >
-                {zoom ? <Minus /> : <Plus />}
+                {zoom || focused ? <Minus /> : <Plus />}
               </button>
             )}
           </div>
@@ -283,16 +329,22 @@ export function Lightbox({
                 {l ? "خاکے میں پرزوں کے نمبر" : "Parts key"}
                 <span>{n(fig.parts.length)}</span>
               </h4>
-              <ol ref={keyList} key={fig.image} tabIndex={0}>
+              <ol ref={keyList} key={fig.image}>
                 {fig.parts.map((p, i) => (
                   <li key={i} data-related={i === selected}>
-                    <b>{i + 1}</b>
-                    <span className="component-terms">
-                      {!!l && <strong lang="ur">{urLabel(p)}</strong>}
-                      <span dir="ltr" lang="en">
-                        {p}
+                    <button
+                      type="button"
+                      aria-pressed={part === i}
+                      onClick={() => locate(i)}
+                    >
+                      <b dir="ltr">{i + 1}</b>
+                      <span className="component-terms">
+                        {!!l && <strong lang="ur">{urLabel(p)}</strong>}
+                        <span dir="ltr" lang="en">
+                          {p}
+                        </span>
                       </span>
-                    </span>
+                    </button>
                   </li>
                 ))}
               </ol>
@@ -311,10 +363,7 @@ export function Lightbox({
                 key={item.image}
                 type="button"
                 aria-pressed={i === index}
-                onClick={() => {
-                  scale(false);
-                  set(i);
-                }}
+                onClick={() => goTo(i)}
               >
                 <span>
                   <FigureImage fig={item} small model={model} l={l} />

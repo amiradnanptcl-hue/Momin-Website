@@ -14,10 +14,10 @@ const site = new URL(
 );
 const title = "Momin Ali | iFix Repair · iPhone Repair Specialist";
 const description =
-  "Explore eight iPhone repairs, see Momin at work and request a quote. Serving Islamabad, Rawalpindi and Lahore, with mail-in service available.";
-const image = new URL("/studio/ifix-momin-ali.jpg", site).href;
+  "Momin Ali repairs iPhones in Rawalpindi and Islamabad. Explore eight services and get a quote. Also serving Lahore, with mail-in repair available.";
+const image = new URL("/studio/ifix-momin-ali.jpg?v=2", site).href;
 const alt =
-  "Momin Ali using a microscope to inspect an iPhone, with the iFix Repair logo";
+  "Momin Ali using a microscope to inspect an iPhone, with the iFix Repair logo and Rawalpindi–Islamabad service area";
 
 export const metadata: Metadata = {
   metadataBase: site,

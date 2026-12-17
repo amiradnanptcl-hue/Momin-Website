@@ -6,7 +6,11 @@ export function Brand({ onClick, l }: { onClick?: () => void; l: number }) {
   return (
     <a
       href="#top"
-      aria-label={l ? "آئی فکس ریپیئر، مومن علی" : "iFix Repair by Momin Ali"}
+      aria-label={
+        l
+          ? "آئی فکس ریپیئر، مومن علی، راولپنڈی اور اسلام آباد"
+          : "iFix Repair by Momin Ali, Rawalpindi and Islamabad"
+      }
       className="brand"
       onClick={onClick}
     >
@@ -19,6 +23,11 @@ export function Brand({ onClick, l }: { onClick?: () => void; l: number }) {
           loading="eager"
         />
         <span className="brand-shine" />
+      </span>
+      <span className="brand-location" aria-hidden="true">
+        {l ? "راولپنڈی" : "Rawalpindi"}
+        <span>–</span>
+        {l ? "اسلام آباد" : "Islamabad"}
       </span>
     </a>
   );

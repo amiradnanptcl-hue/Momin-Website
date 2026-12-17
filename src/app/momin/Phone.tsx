@@ -8,7 +8,7 @@ import {
   type CSSProperties,
 } from "react";
 import { ChevronDown, MoveHorizontal } from "lucide-react";
-import { services, urNumber } from "./content";
+import { serviceHeading, services, urNumber } from "./content";
 import { WhatsAppIcon } from "./Details";
 import { PlaybackDial, usePlaybackArea } from "./Playback";
 import { ServicePicker } from "./ServicePicker";
@@ -355,13 +355,13 @@ export function Phone({
   }
   const playbackLabel = enabled
     ? l
-      ? "مرمت کی جھلکیاں روکیں"
-      : "Pause repair tour"
+      ? "خدمات کی جھلکیاں روکیں"
+      : "Pause service tour"
     : l
-      ? "مرمت کی جھلکیاں چلائیں"
-      : "Play repair tour";
+      ? "خدمات کی جھلکیاں چلائیں"
+      : "Play service tour";
   const hint = l ? "انگلی سے آگے پیچھے کریں" : "Swipe to explore";
-  const label = l ? "مرمت کی قسم منتخب کریں" : "Choose a repair";
+  const label = l ? "سروس منتخب کریں" : "Choose a service";
   return (
     <section
       className="repair-tour"
@@ -383,7 +383,7 @@ export function Phone({
       <div className="tour-inner page-width">
         <div className="tour-head">
           <h2 className="display" id="repair-title">
-            {l ? "آئی فون کی مرمت" : "Repair explorer"}
+            {serviceHeading[l]}
           </h2>
           <span className="tour-count mono" dir="ltr">
             <b>{l ? urNumber(number(index + 1)) : number(index + 1)}</b> /{" "}
@@ -476,8 +476,8 @@ export function Phone({
               aria-expanded={picking}
               aria-label={
                 l
-                  ? service.title[l] + "، مرمت کی قسم تبدیل کریں"
-                  : service.title[l] + ", choose a repair"
+                  ? service.title[l] + "، سروس تبدیل کریں"
+                  : service.title[l] + ", choose a service"
               }
               onClick={(e) => {
                 e.currentTarget.focus({ preventScroll: true });

@@ -179,7 +179,33 @@
 .solid .head {
   height: 72px;
 }
+.brand {
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.brand-location {
+  display: flex;
+  align-items: center;
+  gap: 0.19em;
+  white-space: nowrap;
+  font: 590 12px/1.1 var(--title);
+  font-variation-settings: "wdth" 91;
+  letter-spacing: -0.01em;
+  color: #fff4e8;
+  text-shadow: 0 1px 4px #000c;
+}
+.brand-location span {
+  color: #ff854e;
+  font-weight: 850;
+}
+.studio[dir="rtl"] .brand-location {
+  font: 580 12px/1.35 var(--sans);
+  letter-spacing: normal;
+  gap: 0.28em;
+}
 .brand img {
+  display: block;
   width: 93px;
   height: auto;
 }
@@ -545,6 +571,9 @@
   .studio .head,
   .solid .head {
     height: 70px;
+  }
+  .brand-location {
+    font-size: clamp(10px, 2.85vw, 11.5px);
   }
   .brand img {
     width: clamp(69px, 20vw, 83px);
