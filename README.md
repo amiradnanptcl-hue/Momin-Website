@@ -1,10 +1,22 @@
-# Momin Ali · At the Bench
+# Momin Ali · iFix Repair
 
-An English and Urdu portfolio for an independent iPhone repair technician. It includes a four-chapter introduction, a Three.js service explorer, a workshop gallery, a certificate viewer and a repair enquiry form. The WhatsApp button prepares a draft that the visitor can review before sending.
+[Live website](https://mominali.tech/) · [اردو](https://mominali.tech/?lang=ur) · [My Services](https://mominali.tech/#services) · [iPhone Checkup](https://mominali.tech/#checkup) · [Vercel](https://momin-ali-ifix.vercel.app/)
 
-## Try the redesign
+[![Momin Ali working under a microscope at his repair bench, with the desktop navigation above](docs/previews/desktop.jpg)](https://mominali.tech/)
 
-Use the glass menu to view the film or jump to a section. The four chapters run for 29 seconds. Tap or click the hero photo to pause, resume or replay. Swipe across the hero to change chapters. With a keyboard, focus the image and use Space or the arrow keys. The My Services tour advances every two seconds while visible. Use the play/pause control, swipe across the phone, move the slider or select a service by name. The tour pauses when you interact with it. A line points to the component in each of eight views. The enquiry opens with the selected repair.
+Momin Ali is an independent iPhone repair technician based in Rawalpindi and Islamabad. His English and Urdu portfolio shows the work behind eight repair services, from screen replacement to microsoldering. Visitors can check a symptom and review a quote request before opening WhatsApp.
+
+## On a phone
+
+| My Services | iPhone Checkup | Parts key | مرمت کے مراحل |
+| :---: | :---: | :---: | :---: |
+| [![Screen and internal layers separated in the service tour](docs/previews/services.jpg)](https://mominali.tech/#services) | [![Model picker, See inside button and illustrated symptoms](docs/previews/checkup.jpg)](https://mominali.tech/#checkup) | [![Battery 16 selected in the iPhone 16 Pro internal diagram](docs/previews/parts.jpg)](https://mominali.tech/#checkup) | [![Microsoldering and return step in the Urdu repair guide](docs/previews/repair-urdu.jpg)](https://mominali.tech/?lang=ur#process) |
+
+- **Explore the phone.** The service tour runs automatically. Swipe, choose a service or move the slider to pause on a component. Start a quote with that service selected.
+- **Find a part.** In iPhone Checkup, select a model. Where an internal diagram is available, **See inside** opens it directly. Tap a number or its entry in the parts key to zoom. Try the iPhone 16 Pro battery, numbered 16 in the internal view and 13 in the exploded view.
+- **Follow a repair.** Move through diagnosis, quote, repair and return. Switch languages from the menu. Open the workshop film from the menu or tap the technician badge to inspect the certificate.
+
+The [guide notes](CHECKUP.md) explain model coverage, image sources, diagram coordinates and the fallback for devices without WebGL. The [sharing image](public/studio/ifix-momin-ali.jpg) and all five screenshots above live in this repository. The screenshots stay outside the website build.
 
 ## Run locally
 
@@ -41,6 +53,9 @@ mkdir -p qa
 cd qa
 PORT=3290 python3 ../tools/check.py
 PORT=3290 RIG=1 python3 ../tools/check.py 390 1366
+node ../tools/guide/verify.cjs
+URL=http://localhost:3290/ python3 ../tools/checkup.py
+URL=http://localhost:3290/ python3 ../tools/guide/rotation.py
 ```
 
 The default test disables WebGL and checks the fallback. The second enables software WebGL in Chromium. The site uses rendered images when it detects software graphics or reduced motion. The offline renderer exercises the full 3D scene. Pass `WK=1` instead to use an installed Playwright WebKit browser. The tests examine the WhatsApp link locally and do not send a message.
