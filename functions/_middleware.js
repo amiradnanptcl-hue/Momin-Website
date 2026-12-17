@@ -43,9 +43,11 @@ export async function onRequest({ request, env, next, waitUntil }) {
   source.headers.delete("If-Range");
   const asset = await env.ASSETS.fetch(source);
   const headers = new Headers(asset.headers);
-  const length = Number(headers.get("Content-Length"));
+  const length = Number(headers.get("X-Video-Bytes") || headers.get("Content-Length"));
+  headers.delete("X-Video-Bytes");
+  const encoding = headers.get("Content-Encoding");
   if (asset.status !== 200 || !Number.isSafeInteger(length) || length < 1 ||
-      headers.has("Content-Encoding") || !headers.get("Content-Type")?.startsWith("video/mp4")) {
+      (encoding && encoding !== "identity") || !headers.get("Content-Type")?.startsWith("video/mp4")) {
     return asset;
   }
 

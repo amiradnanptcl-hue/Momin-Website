@@ -150,6 +150,14 @@ if (target === "netlify") {
     path + "/*",
     ...Object.entries(fields).map(([k, v]) => "  " + k + ": " + v),
   ]);
+  if (process.env.CF_PAGES === "1") {
+    // Pages can add Content-Length only after the Function has run.
+    // Pass the exact size of each staged video to the Function with the asset.
+    for (const video of videos) {
+      const size = lstatSync(join(root, video)).size;
+      headers.push(video, "  X-Video-Bytes: " + size);
+    }
+  }
   writeFileSync(join(root, "_headers"), headers.join("\n") + "\n");
   writeFileSync(join(root, "_redirects"), "/at-the-bench /index.html 200\n");
 } else {

@@ -21,7 +21,7 @@ const video = "/lab/turn-web.mp4";
 const bytes = Uint8Array.from({ length: 1024 }, (_, i) => i % 251);
 const etag = '"clip-v1"';
 
-async function check(range, { path = video, method = "GET", ifRange } = {}) {
+async function check(range, { path = video, method = "GET", ifRange, edgeSize } = {}) {
   const headers = new Headers();
   if (range) headers.set("Range", range);
   if (ifRange) headers.set("If-Range", ifRange);
@@ -32,7 +32,7 @@ async function check(range, { path = video, method = "GET", ifRange } = {}) {
   const asset = (req = request) => new Response(req.method === "HEAD" ? null : bytes, {
     headers: {
       "Content-Type": path === video ? "video/mp4" : "image/webp",
-      "Content-Length": String(bytes.length),
+      [edgeSize ? "X-Video-Bytes" : "Content-Length"]: String(bytes.length),
       "X-Content-Type-Options": "nosniff",
       ETag: etag,
     },
@@ -102,4 +102,12 @@ test("multipart ranges fall back to the full representation", async () => {
   const result = await check("bytes=0-9,15-20");
   assert.equal(result.status, 200);
   assert.deepEqual(result.body, bytes);
+});
+
+test("Pages asset without an internal Content-Length", async () => {
+  const result = await check("bytes=0-1", { edgeSize: true });
+  assert.equal(result.status, 206);
+  assert.equal(result.headers.get("Content-Range"), "bytes 0-1/1024");
+  assert.equal(result.headers.has("X-Video-Bytes"), false);
+  assert.deepEqual(result.body, bytes.slice(0, 2));
 });
