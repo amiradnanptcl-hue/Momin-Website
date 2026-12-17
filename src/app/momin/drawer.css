@@ -22,13 +22,6 @@
 .head .access {
   gap: clamp(10px, 1.25vw, 22px);
 }
-@media (min-width: 951px) and (max-width: 1299px) {
-  .head nav {
-    position: static;
-    transform: none;
-    gap: clamp(26px, 2.65vw, 33px);
-  }
-}
 @media (max-width: 740px) {
   .studio .head .burger {
     width: 44px;
@@ -536,15 +529,15 @@
   box-shadow: 0 0 14px #ff792e50;
   border-radius: 4px;
 }
-.drawer-drawing {
+.mobile-links .section-icon {
   flex: none;
   width: clamp(26px, 3.75dvh, 32px);
   height: auto;
 }
-.drawer-drawing .copper {
+.mobile-links .section-icon .copper {
   stroke: var(--accent);
 }
-.mobile-links nav a[data-lit="true"] .drawer-drawing {
+.mobile-links nav a[data-lit="true"] .section-icon {
   color: #ffab81;
 }
 .mobile-links nav a > svg:last-child {
@@ -720,19 +713,19 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .menu-panel[open] .drawer-drawing {
+  .menu-panel[open] .section-icon {
     animation: pen-in 0.32s var(--ease) both;
   }
-  .menu-panel[open] nav a:nth-child(2) .drawer-drawing {
+  .menu-panel[open] nav a:nth-child(2) .section-icon {
     animation-delay: 50ms;
   }
-  .menu-panel[open] nav a:nth-child(3) .drawer-drawing {
+  .menu-panel[open] nav a:nth-child(3) .section-icon {
     animation-delay: 95ms;
   }
-  .menu-panel[open] nav a:nth-child(4) .drawer-drawing {
+  .menu-panel[open] nav a:nth-child(4) .section-icon {
     animation-delay: 140ms;
   }
-  .menu-panel[open] nav a:nth-child(5) .drawer-drawing {
+  .menu-panel[open] nav a:nth-child(5) .section-icon {
     animation-delay: 185ms;
   }
 }
@@ -801,7 +794,7 @@
   min-width: 44px;
 }
 /* Keep the full troubleshooting label legible in the narrowest drawer. */
-.studio .mobile-links nav a[href="#checkup"] .drawer-drawing {
+.studio .mobile-links nav a[href="#checkup"] .section-icon {
   color: #ff9c67;
 }
 @media (max-width: 450px) {

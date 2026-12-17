@@ -24,6 +24,7 @@ import { Checkup } from "./guide/Checkup";
 import { Procedure } from "./Procedure";
 import { Brand } from "./Brand";
 import { ReelCard, ReelPlayer, reelTitle } from "./FooterReel";
+import { SectionNav } from "./SectionNav";
 import { MenuDrawer } from "./MenuDrawer";
 import { Story } from "./Story";
 import { Phone, useExplorer } from "./Phone";
@@ -319,22 +320,12 @@ export default function MominLanding() {
     }
     current();
     window.addEventListener("scroll", current, { passive: true });
-    return () => window.removeEventListener("scroll", current);
-  }, []);
-  const links = (
-    <nav>
-      {nav.map(([id, en, ur]) => (
-        <a
-          key={id}
-          href={"#" + id}
-          aria-current={active === id ? "location" : undefined}
-          onClick={close}
-        >
-          {l ? ur : en}
-        </a>
-      ))}
-    </nav>
-  );
+    window.addEventListener("resize", current);
+    return () => {
+      window.removeEventListener("scroll", current);
+      window.removeEventListener("resize", current);
+    };
+  }, [l]);
   const certificate = useCallback(() => setModal("certificate"), []);
   const { touched, edit } = requestState;
   const enquire = useCallback(
@@ -387,7 +378,7 @@ export default function MominLanding() {
       <header>
         <div className="page-width head">
           <Brand l={l} />
-          {links}
+          <SectionNav l={l} active={active} />
           <div className="access">
             {request}
             <span id="request-hint" hidden>

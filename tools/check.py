@@ -52,6 +52,22 @@ with sync_playwright() as p:
     expect(request.locator('.whatsapp-icon')).to_be_visible()
     assert request.bounding_box()['height'] >= 44
     brand_width=pg.locator('.head .brand').bounding_box()['width']
+    if w > 950:
+       links=pg.locator('.section-nav a')
+       expect(links).to_have_count(6)
+       for section in ('services', 'gallery', 'checkup', 'process', 'faq', 'top'):
+          link=pg.locator(f'.section-nav a[href="#{section}"]')
+          link.click()
+          expect(link).to_have_attribute('aria-current','location')
+          expect(pg.locator('#'+section)).to_be_in_viewport()
+          active=link.bounding_box()
+          light=pg.locator('.section-light').bounding_box()
+          assert all(abs(active[k]-light[k])<=1 for k in ('x','width'))
+       links.first.focus()
+       pg.keyboard.press('Tab')
+       expect(links.nth(1)).to_be_focused()
+    else:
+       expect(pg.locator('.section-nav')).to_be_hidden()
     shot('hero')
     badge=pg.locator('.technician-badge')
     expect(badge).to_have_attribute('aria-haspopup','dialog')
