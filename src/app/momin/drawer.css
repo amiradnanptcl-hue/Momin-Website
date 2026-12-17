@@ -451,6 +451,7 @@
   height: auto;
 }
 .drawer-film .drawer-film-title {
+  text-transform: none;
   font-size: clamp(32px, 5.1dvh, 48px);
   line-height: 0.91;
   letter-spacing: -0.04em;

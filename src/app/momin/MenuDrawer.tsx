@@ -7,12 +7,12 @@ import { useModalDialog, WhatsAppIcon } from "./Details";
 import { nav, tel } from "./content";
 
 const destinations = {
-  top: ["My story", "میرا تعارف"],
-  services: ["Repair explorer", "مرمت کی خدمات"],
+  top: ["My Story", "میرا تعارف"],
+  services: ["Repair Explorer", "مرمت کی خدمات"],
   gallery: ["Workshop", "ورکشاپ"],
-  process: ["How it works", "مرمت کا طریقہ"],
-  checkup: ["Troubleshooting guide", "خرابی کی جانچ کا طریقہ"],
-  faq: ["Common questions", "عام سوالات"],
+  process: ["How It Works", "مرمت کا طریقہ"],
+  checkup: ["Troubleshooting Guide", "خرابی کی جانچ کا طریقہ"],
+  faq: ["Common Questions", "عام سوالات"],
 };
 
 // A small set of two-colour drawings, all on the same 32-unit grid.
@@ -118,7 +118,7 @@ function FilmLink({ l, film }: { l: number; film: () => void }) {
           </>
         ) : (
           <>
-            At the
+            At The
             <br />
             Bench
           </>
@@ -128,7 +128,7 @@ function FilmLink({ l, film }: { l: number; film: () => void }) {
         <span className="film-play">
           <Play size={12} fill="currentColor" strokeWidth={1.7} />
         </span>
-        {l ? "فلم دیکھیں" : "Watch film"}
+        {l ? "فلم دیکھیں" : "Watch Film"}
         <span className="film-time mono" dir="ltr">
           {l ? "۰:۱۸" : "0:18"}
         </span>
@@ -257,7 +257,7 @@ export function MenuDrawer({
             type="button"
             className="drawer-close close"
             onClick={dismiss}
-            aria-label={l ? "مینو بند کریں" : "Close menu"}
+            aria-label={l ? "مینو بند کریں" : "Close Menu"}
           >
             <X size={22} strokeWidth={1.8} />
           </button>
@@ -269,7 +269,7 @@ export function MenuDrawer({
               setPreview(null);
               toggle();
             }}
-            aria-label={l ? "Switch to English" : "اردو میں دیکھیں"}
+            aria-label={l ? "Switch To English" : "اردو میں دیکھیں"}
             lang={l ? "en" : "ur"}
           >
             <Globe size={17} />
@@ -278,7 +278,7 @@ export function MenuDrawer({
         </div>
         <FilmLink l={l} film={film} />
         <nav
-          aria-label={l ? "ویب سائٹ کے حصے" : "Site sections"}
+          aria-label={l ? "ویب سائٹ کے حصے" : "Site Sections"}
           style={{ "--row": preview ?? current } as CSSProperties}
           onPointerLeave={() => setPreview(null)}
           onBlur={() => setPreview(null)}
@@ -308,7 +308,8 @@ export function MenuDrawer({
         </nav>
         <div className="drawer-actions">
           <button className="pill primary" onClick={start}>
-            {requestLabel} <WhatsAppIcon />
+            {requestLabel.replace(/\b[a-z]/g, (letter) => letter.toUpperCase())}
+            <WhatsAppIcon />
           </button>
           <a
             className="drawer-phone"

@@ -47,7 +47,7 @@ def run(b, width, urdu):
     click(".burger")
     expect(loc(".mobile-links nav a")).to_have_count(6)
     target = '.mobile-links a[href="#checkup"]'
-    expect(loc(target)).to_have_text("خرابی کی جانچ کا طریقہ" if urdu else "Troubleshooting guide")
+    expect(loc(target)).to_have_text("خرابی کی جانچ کا طریقہ" if urdu else "Troubleshooting Guide")
     click(target)
     expect(loc("dialog")).to_have_count(0)
 

@@ -86,6 +86,14 @@ with sync_playwright() as p:
     expect(pg.locator('.drawer-close')).to_be_focused()
     expect(pg.locator('.burger')).to_have_attribute('aria-expanded','true')
     assert pg.locator('.drawer-phone').get_attribute('href').startswith('tel:')
+    if not rtl:
+       expect(pg.locator('.menu-panel nav a')).to_have_text([
+           'My Story', 'Repair Explorer', 'Workshop', 'How It Works',
+           'Troubleshooting Guide', 'Common Questions'
+       ])
+       expect(pg.locator('.drawer-film-title')).to_have_css('text-transform', 'none')
+       expect(pg.locator('.drawer-film')).to_have_accessible_name('At The Bench Watch Film 0:18')
+       expect(pg.locator('.drawer-actions button')).to_have_accessible_name('Start A Repair')
     shot('drawer')
     click('.drawer-top .lang')
     expect(pg.locator('.menu-panel')).to_have_attribute('dir','ltr' if rtl else 'rtl')
