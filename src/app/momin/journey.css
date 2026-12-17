@@ -4,7 +4,7 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 4px #151313;
 }
-.studio :is(.paper, footer, .overlay) :focus-visible {
+.studio :is(.paper, .overlay) :focus-visible {
   outline: 2px solid #121414;
   box-shadow: 0 0 0 4px #fff9;
 }

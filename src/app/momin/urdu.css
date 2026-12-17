@@ -49,7 +49,7 @@
   letter-spacing: normal;
   word-spacing: normal;
 }
-.studio[dir="rtl"] :is(.direct > [dir="ltr"], .drawer-top .lang, .film-time) {
+.studio[dir="rtl"] :is(.direct bdi, .drawer-top .lang, .film-time) {
   font-family: var(--sans);
 }
 .studio[dir="rtl"] .mono:not([dir="ltr"]) {

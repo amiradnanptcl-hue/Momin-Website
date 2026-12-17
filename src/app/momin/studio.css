@@ -851,12 +851,6 @@
   .questions summary:hover {
     color: #a13108;
   }
-  .foot-actions a:hover,
-  .direct > a:hover,
-  .last a:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
 }
 @media (max-width: 1120px) {
   .report {

@@ -261,6 +261,15 @@ with sync_playwright() as p:
     expect(steps.first).to_have_attribute('aria-pressed','true')
     click('.questions summary',1)
     expect(pg.locator('.questions details').nth(1).locator('p')).to_be_visible()
+    footer=pg.locator('#contact')
+    expect(footer.locator('.direct a[href="tel:+923120123816"]')).to_be_visible()
+    expect(footer.locator('.direct a[href="mailto:contact@mominali.tech"]')).to_be_visible()
+    expect(footer.locator('a[download]')).to_have_attribute('href','/studio/Momin-Ali.vcf')
+    expect(footer.locator('.last a')).to_have_attribute('href','#top')
+    assert footer.locator('a,button').evaluate_all('''nodes => nodes.every(node => {
+        const rect = node.getBoundingClientRect()
+        return rect.height >= 44 && rect.width >= 44 && rect.left >= -1 && rect.right <= innerWidth + 1
+    })''')
     expect(pg.locator('.networks a img')).to_have_count(5)
     for logo,urdu in zip(['Instagram','TikTok','Facebook','Telegram','WhatsApp'],['انسٹاگرام','ٹک ٹاک','فیس بک','ٹیلی گرام','واٹس ایپ']):
        expect(pg.locator('.networks a[aria-label="'+(urdu if rtl else logo)+'"] img')).to_have_attribute('src','/studio/social/'+logo.lower()+'.svg')

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 392 410" fill="none">
+  <defs>
+    <linearGradient id="titanium" x2=".87" y2=".48">
+      <stop stop-color="#050606"/>
+      <stop offset=".14" stop-color="#533424"/>
+      <stop offset=".18" stop-color="#dc7641"/>
+      <stop offset=".23" stop-color="#fad7b6"/>
+      <stop offset=".30" stop-color="#615850"/>
+      <stop offset=".53" stop-color="#151513"/>
+      <stop offset="1" stop-color="#060606"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".38" y2="1">
+      <stop stop-color="#fbac77"/>
+      <stop offset=".16" stop-color="#985332"/>
+      <stop offset=".37" stop-color="#615a55"/>
+      <stop offset=".62" stop-color="#2b2928"/>
+      <stop offset=".91" stop-color="#09090a"/>
+      <stop offset="1" stop-color="#52473e"/>
+    </linearGradient>
+    <linearGradient id="back" x2=".43" y2="1">
+      <stop stop-color="#322923"/>
+      <stop offset=".33" stop-color="#242424"/>
+      <stop offset="1" stop-color="#0c0d0e"/>
+    </linearGradient>
+    <linearGradient id="plate" x2=".79" y2=".92">
+      <stop stop-color="#584438"/>
+      <stop offset=".27" stop-color="#302b29"/>
+      <stop offset="1" stop-color="#101112"/>
+    </linearGradient>
+    <linearGradient id="bezel" x2=".78" y2=".98">
+      <stop stop-color="#271e1b"/><stop offset=".11" stop-color="#8e4b29"/>
+      <stop offset=".21" stop-color="#ffa369"/><stop offset=".34" stop-color="#d0b19a"/>
+      <stop offset=".38" stop-color="#59534f"/><stop offset=".5" stop-color="#090808"/>
+      <stop offset=".74" stop-color="#101010"/><stop offset=".95" stop-color="#6a615d"/>
+      <stop offset="1" stop-color="#312f2d"/>
+    </linearGradient>
+    <radialGradient id="coating" cx=".56" cy=".33" r=".68">
+      <stop stop-color="#020306"/><stop offset=".65" stop-color="#07090c"/>
+      <stop offset=".82" stop-color="#11151c"/><stop offset=".94" stop-color="#08090c"/>
+      <stop offset="1" stop-color="#010101"/>
+    </radialGradient>
+    <radialGradient id="optic" cx=".5" cy=".56" r=".54">
+      <stop stop-color="#010305"/><stop offset=".53" stop-color="#080b12"/>
+      <stop offset=".65" stop-color="#212733"/><stop offset=".77" stop-color="#0a0c10"/>
+      <stop offset=".89" stop-color="#15181e"/><stop offset="1" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="sheen" x2=".35" y2="1">
+      <stop stop-color="#fff1dc" stop-opacity=".35"/><stop offset=".47" stop-color="#a6b5c9" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#090a0b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="flash">
+      <stop stop-color="#cbb692"/><stop offset=".6" stop-color="#7a6c60"/><stop offset="1" stop-color="#423c35"/>
+    </radialGradient>
+    <g id="camera">
+      <circle cx="-1" cy="7" r="59" fill="#0b0a09" stroke="#060505" stroke-width="3"/>
+      <circle cy="3" r="58.5" fill="url(#titanium)"/>
+      <circle r="58" fill="#161515" stroke="url(#bezel)" stroke-width="2.8"/>
+      <circle r="55" fill="#121315" stroke="url(#rim)" stroke-width="1.2"/>
+      <circle r="52.5" fill="url(#coating)" stroke="#000" stroke-width="2.6"/>
+      <circle r="49" stroke="#353331" stroke-width=".7"/>
+      <circle r="36" stroke="#151515" stroke-width="1.5"/>
+      <circle r="31" stroke="#302e2e" stroke-width=".7"/>
+      <circle r="28" fill="url(#optic)" stroke="#020304" stroke-width="3"/>
+      <circle r="12.5" fill="#020305" stroke="#131c27" stroke-width="1"/>
+      <ellipse cx="-4" cy="-9" rx="4.5" ry="2.8" fill="#4d6781" opacity=".65"/>
+      <path d="M-18 -10Q-12 -24 6 -20Q-7 -16 -12 -6Z" fill="#9aa7d4" opacity=".26"/>
+      <path d="M-43 20A48 48 0 0 1 43 -21L29 -13Q-13 -10 -43 20" fill="url(#sheen)"/>
+      <path d="M-48 -17A51 51 0 0 1 -13 -49" stroke="#ffbe8b" stroke-opacity=".36" stroke-linecap="round"/>
+      <circle cx="10" cy="8" r="1.25" fill="#81abb9"/>
+    </g>
+  </defs>
+  <g transform="matrix(.97 .26 -.32 .93 138 4)">
+    <rect x="-8" y="5" width="520" height="900" rx="91" fill="url(#titanium)" stroke="url(#rim)" stroke-width="2"/>
+    <rect width="520" height="900" rx="89" fill="url(#back)" stroke="url(#bezel)" stroke-width="3"/>
+    <rect x="5" y="5" width="510" height="890" rx="84" stroke="#100d0b" stroke-width="2"/>
+    <path d="M-9 135H0M135 0V7" stroke="#151211" stroke-width="5"/>
+    <rect x="-11" y="221" width="8" height="113" rx="4" fill="#131414" stroke="url(#rim)" stroke-width="1.5"/>
+    <rect x="20" y="22" width="288" height="294" rx="72" fill="#131210" stroke="#131110" stroke-width="4"/>
+    <rect x="20" y="18" width="288" height="294" rx="72" fill="url(#plate)" stroke="url(#rim)" stroke-width="2.5"/>
+    <rect x="25" y="23" width="278" height="284" rx="68" stroke="#9d8779" stroke-opacity=".29"/>
+    <use xlink:href="#camera" x="102" y="98"/>
+    <use xlink:href="#camera" x="224" y="163"/>
+    <use xlink:href="#camera" x="102" y="230"/>
+    <circle cx="224" cy="68" r="22" fill="url(#flash)" stroke="#121211" stroke-width="3"/>
+    <circle cx="224" cy="68" r="17" stroke="#d6c3a6" stroke-opacity=".42"/>
+    <circle cx="224" cy="68" r="12" stroke="#443e37" stroke-opacity=".6"/>
+    <circle cx="224" cy="261" r="25" fill="#060709" stroke="#363533"/>
+    <circle cx="224" cy="261" r="16" fill="#0f0f13"/>
+    <circle cx="271" cy="231" r="5" fill="#090806" stroke="#43403d"/>
+  </g>
+</svg>

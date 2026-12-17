@@ -15,6 +15,8 @@ import {
   ArrowUp,
   ArrowUpRight,
   Plus,
+  Mail,
+  PhoneCall,
   Expand,
   Award,
 } from "lucide-react";
@@ -454,56 +456,88 @@ export default function MominLanding() {
           </div>
         </section>
       </main>
-      <footer id="contact">
+      <footer id="contact" aria-labelledby="contact-title">
         <div className="page-width">
           <div className="foot-top">
             <div className="foot-copy">
-              <h2>
-                {l ? "آئی فون ٹھیک کروانا ہے؟" : "Need your iPhone fixed?"}
-              </h2>
-              <p>
-                {l
-                  ? "اسلام آباد، راولپنڈی اور لاہور میں مرمت۔ فون کوریئر سے بھی بھیج سکتے ہیں۔"
-                  : "Islamabad, Rawalpindi & Lahore · Mail-in available"}
-              </p>
+              <div className="foot-heading">
+                <h2 id="contact-title">
+                  {l ? (
+                    <>
+                      آئی فون ٹھیک
+                      <br />
+                      <i>کروانا ہے؟</i>
+                    </>
+                  ) : (
+                    <>
+                      Need your
+                      <br />
+                      iPhone <i>fixed?</i>
+                    </>
+                  )}
+                </h2>
+                <p>
+                  {l ? (
+                    "اسلام آباد، راولپنڈی اور لاہور میں مرمت۔ فون کوریئر سے بھی بھیج سکتے ہیں۔"
+                  ) : (
+                    <>
+                      Islamabad, Rawalpindi &amp; Lahore{" "}
+                      <span>Mail-in available</span>
+                    </>
+                  )}
+                </p>
+              </div>
               <div className="foot-actions">
-                <button className="pill" onClick={() => open()}>
-                  <WhatsAppIcon />
+                <button
+                  type="button"
+                  className="pill"
+                  aria-haspopup="dialog"
+                  onClick={() => open()}
+                >
+                  <WhatsAppIcon size={23} />
                   {requestLabel}
                 </button>
                 <a download href="/studio/Momin-Ali.vcf">
+                  <ArrowDownToLine size={18} aria-hidden="true" />
                   {l ? "نمبر محفوظ کریں" : "Save contact"}
-                  <ArrowDownToLine size={17} />
+                </a>
+              </div>
+              <div className="direct">
+                <a href={tel}>
+                  <PhoneCall size={16} aria-hidden="true" />
+                  <bdi dir="ltr">+92 312 0123816</bdi>
+                </a>
+                <a href={"mailto:" + email}>
+                  <Mail size={17} aria-hidden="true" />
+                  <bdi dir="ltr">{email}</bdi>
                 </a>
               </div>
             </div>
-            <ReelCard l={l} blocked={!!modal} play={() => setModal("reel")} />
-          </div>
-          <div className="direct">
-            <a dir="ltr" href={tel}>
-              +92 312 0123816
-            </a>
-            <a dir="ltr" href={"mailto:" + email}>
-              {email}
-            </a>
-            <div className="networks">
-              {networks.map(([name, url, ur]) => (
-                <a
-                  key={name}
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={l ? ur : name}
-                >
-                  <Image
-                    src={"/studio/social/" + name.toLowerCase() + ".svg"}
-                    alt=""
-                    width={35}
-                    height={35}
-                    unoptimized
-                  />
-                </a>
-              ))}
+            <div className="foot-social">
+              <ReelCard l={l} blocked={!!modal} play={() => setModal("reel")} />
+              <div
+                className="networks"
+                role="group"
+                aria-label={l ? "سوشل میڈیا" : "Social links"}
+              >
+                {networks.map(([name, url, ur]) => (
+                  <a
+                    key={name}
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={l ? ur : name}
+                  >
+                    <Image
+                      src={"/studio/social/" + name.toLowerCase() + ".svg"}
+                      alt=""
+                      width={24}
+                      height={24}
+                      unoptimized
+                    />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
           <div className="last">
@@ -516,7 +550,7 @@ export default function MominLanding() {
             </small>
             <a href="#top">
               {l ? "اوپر جائیں" : "Back to top"}
-              <ArrowUp size={16} />
+              <ArrowUp size={16} aria-hidden="true" />
             </a>
           </div>
         </div>
