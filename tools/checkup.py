@@ -63,8 +63,11 @@ def run(b, width, urdu):
     }""")
     expect(loc(".spatial-view")).to_have_attribute("data-pose","exploded")
     # The same battery has different callout numbers on the two 16 Pro diagrams.
+    expect(loc(".expand-figure")).to_contain_text("اندر دیکھیں" if urdu else "See inside")
+    expect(loc(".figure-preview img")).to_have_attribute("src", "/checkup/thumb-inside-301047.webp")
+    assert loc(".expand-figure").bounding_box()["height"] >= 44
     click(".expand-figure")
-    click('.figure-tabs button:has(img[src*="inside-301047"])')
+    expect(loc(".atlas-scroll img")).to_have_attribute("src", "/checkup/inside-301047.webp")
     for i in (12, 13, 14, 15, 16):
         click(f".atlas-key li:nth-child({i}) button")
         expect(loc(".atlas-scroll")).to_have_attribute("data-part", str(i))

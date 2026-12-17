@@ -4,7 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Images,
+  Maximize2,
   Box,
   Minus,
   Play,
@@ -419,6 +419,33 @@ export function Diagram({
   const figures = guideFigures(d, pic, issue, partTitle);
   const model = d.name || defaultPhone.name;
   const [full, show] = useState<number>();
+  // On the overview, open the actual interior if the manual has one.
+  // During a check, the symptom-specific figure or clip keeps priority.
+  const inside = figures.findIndex((figure) =>
+    figure.image.startsWith("inside-"),
+  );
+  const first = !pic && inside >= 0 ? inside : 0;
+  const preview = figures[first];
+  const count = l ? urNumber(figures.length) : figures.length;
+  const title =
+    preview.mode === "map"
+      ? l
+        ? "اندر دیکھیں"
+        : "See inside"
+      : l
+        ? "تفصیل دیکھیں"
+        : "View details";
+  const summary = preview.video
+    ? l
+      ? "ویڈیو اور تصاویر"
+      : "Video & photos"
+    : figures.length === 1
+      ? l
+        ? "ایک تصویر"
+        : "1 photo"
+      : inside >= 0
+        ? count + (l ? " تصاویر اور خاکے" : " photos & diagrams")
+        : count + (l ? " تصاویر" : " photos");
   return (
     <div className="model-bench" data-active={!!pic}>
       <div className="inspect-top">
@@ -429,13 +456,19 @@ export function Diagram({
         </div>
         <button
           className="expand-figure"
-          onClick={() => show(0)}
+          type="button"
+          onClick={() => show(first)}
           aria-haspopup="dialog"
-          aria-label={l ? "ایپل کی تصاویر" : "View Apple photos and diagrams"}
+          aria-label={`${title} · ${summary} · ${model}`}
         >
-          <Images size={16} />
-          {l ? "تصاویر" : "Photos"}
-          <span>{l ? urNumber(figures.length) : figures.length}</span>
+          <span className="figure-preview" aria-hidden="true">
+            <FigureImage fig={preview} l={l} small model={model} />
+          </span>
+          <span className="figure-action">
+            {title}
+            <span>{summary}</span>
+          </span>
+          <Maximize2 size={15} aria-hidden="true" />
         </button>
       </div>
       <Spatial d={d} l={l} pic={pic} issue={issue} start={start} />

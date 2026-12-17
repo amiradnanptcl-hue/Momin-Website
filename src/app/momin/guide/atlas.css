@@ -98,7 +98,7 @@
   line-height: 1.1;
   letter-spacing: -0.05em;
 }
-.checkup :is(.sheet-dismiss, .zoom-toggle, .atlas-turn button, .expand-figure) {
+.checkup :is(.sheet-dismiss, .zoom-toggle, .atlas-turn button) {
   width: 44px;
   height: 44px;
   border: 1px solid #17151425;
@@ -265,11 +265,6 @@
   background: #ff712e;
   border-radius: 50%;
   margin-inline-end: 2px;
-}
-.checkup .expand-figure {
-  border-color: #ffffff46;
-  background: #ffffff0e;
-  pointer-events: auto;
 }
 .figure-image {
   width: 100%;
@@ -662,7 +657,6 @@
   .checkup
     :is(
       .sheet-dismiss,
-      .expand-figure,
       .atlas-turn button,
       .figure-tabs button,
       .zoom-toggle
@@ -701,11 +695,6 @@
     min-height: 44px;
     font-size: 12px;
     padding: 6px 9px;
-  }
-  .checkup .expand-figure {
-    border: none;
-    background: transparent;
-    margin-inline-end: -8px;
   }
   .checkup .check-foot {
     margin-top: 7px;

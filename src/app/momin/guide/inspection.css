@@ -142,30 +142,123 @@
   font-size: 12px;
 }
 #checkup .inspect-top .expand-figure {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: none;
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 7px;
-  border-radius: 30px;
-  height: 44px;
-  min-width: max-content;
+  text-align: start;
+  gap: 10px;
+  border-radius: 17px;
+  min-height: 50px;
   margin: 0;
-  padding: 0 7px;
+  padding: 5px 12px 5px 11px;
+  border: 1px solid #ff9b6091;
+  color: #fff9f3;
+  background:
+    linear-gradient(116deg, #ffab6b24, transparent 48%, #ff7b402b), #291e19;
+  box-shadow:
+    inset 0 1px 0 #ffdbb645,
+    0 3px 12px #07030133;
   font-size: 14px;
-  line-height: 1.35;
-  font-weight: 540;
-  color: #fdfaf7;
-  background: transparent;
-  border: none;
+  font-weight: 650;
+  letter-spacing: -0.018em;
 }
-.inspect-top button span {
-  font-size: 12px;
+.expand-figure::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    113deg,
+    transparent 26%,
+    #ffdec735 47%,
+    #ffdec75e 50%,
+    transparent 67%
+  );
+  transform: translateX(-100%);
+}
+.figure-preview {
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #ffffff19;
+  position: relative;
+  width: 25px;
+  height: 31px;
+}
+.figure-preview::before,
+.figure-preview .figure-image {
+  grid-area: 1/1;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  border: 1px solid #fff0e0;
+  background: #fff;
+  object-fit: cover;
+}
+.figure-preview::before {
+  content: "";
+  transform: translateX(-3px) rotate(-11deg);
+  background: #ff8c50;
+  border-color: #ffb280;
+}
+.figure-preview .figure-image {
+  position: absolute;
+  inset: 0;
+  transform: rotate(5deg);
+  box-shadow: -1px 1px 3px #0005;
+}
+.figure-action {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+  line-height: 1.17;
+}
+.figure-action > span {
+  color: #ffbf99;
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: -0.01em;
+}
+.expand-figure > svg {
+  color: #ff9860;
+}
+.studio[dir="rtl"] .figure-action {
+  line-height: 1.45;
+  gap: 0;
+}
+.studio[dir="rtl"] .figure-action > span {
+  letter-spacing: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .figure-preview .figure-image {
+    transition: transform 0.27s var(--ease);
+  }
+  .expand-figure:active {
+    transform: scale(0.975);
+  }
+  @supports (animation-timeline: view()) {
+    .expand-figure::before {
+      animation: figure-reflection linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+@keyframes figure-reflection {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (hover: hover) {
+  #checkup .inspect-top .expand-figure:hover {
+    border-color: #ffbb88;
+    background-color: #45281b;
+  }
+  .expand-figure:hover .figure-image {
+    transform: rotate(10deg) translateX(2px);
+  }
 }
 .spatial-view {
   position: relative;
@@ -856,16 +949,25 @@
     display: none;
   }
   .inspect-top {
-    margin: 3px 9px 0 14px;
+    margin: 8px 10px 0;
   }
   .inspect-top > div {
     font-size: 13px;
     gap: 6px;
   }
   #checkup .inspect-top .expand-figure {
-    padding-inline: 4px;
-    gap: 5px;
+    min-height: 44px;
+    padding: 4px 8px 4px 9px;
+    gap: 7px;
     font-size: 13px;
+    border-radius: 14px;
+  }
+  .figure-preview {
+    width: 21px;
+    height: 27px;
+  }
+  .figure-action > span {
+    font-size: 10.5px;
   }
   .inspect-top small {
     font-size: 11px;
@@ -894,10 +996,32 @@
     padding: 6px 7px;
   }
 }
-@container (max-width:335px) {
+@container (max-width: 405px) {
+  .inspect-top > div {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 2px 6px;
+  }
+  .inspect-top > div svg {
+    grid-row: 1 / 3;
+  }
+  .inspect-top > div bdi {
+    text-wrap: balance;
+  }
+  .inspect-top > div small {
+    grid-column: 2;
+  }
+}
+@container (max-width: 335px) {
   .inspect-top > div svg,
-  .inspect-top button span {
+  .expand-figure > svg {
     display: none;
+  }
+  .inspect-top > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inspect-top > div small {
+    grid-column: 1;
   }
   .pose-tabs button {
     padding-inline: 2.7cqw;
@@ -1051,8 +1175,7 @@
   #checkup .symptom-list button:hover img {
     scale: 1.07;
   }
-  #checkup .pose-tabs button:not([aria-pressed="true"]):hover,
-  #checkup .expand-figure:hover {
+  #checkup .pose-tabs button:not([aria-pressed="true"]):hover {
     background: #ffffff14;
     color: #fff;
   }
