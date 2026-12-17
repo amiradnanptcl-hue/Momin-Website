@@ -88,8 +88,8 @@ with sync_playwright() as p:
     assert pg.locator('.drawer-phone').get_attribute('href').startswith('tel:')
     if not rtl:
        expect(pg.locator('.menu-panel nav a')).to_have_text([
-           'My Story', 'Repair Explorer', 'Workshop', 'How It Works',
-           'Troubleshooting Guide', 'Common Questions'
+           'My Story', 'Repair Explorer', 'Workshop', 'Troubleshooting Guide',
+           'How It Works', 'Common Questions'
        ])
        expect(pg.locator('.drawer-film-title')).to_have_css('text-transform', 'none')
        expect(pg.locator('.drawer-film')).to_have_accessible_name('At The Bench Watch Film 0:18')

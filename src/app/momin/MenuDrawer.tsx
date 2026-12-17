@@ -10,8 +10,8 @@ const destinations = {
   top: ["My Story", "میرا تعارف"],
   services: ["Repair Explorer", "مرمت کی خدمات"],
   gallery: ["Workshop", "ورکشاپ"],
-  process: ["How It Works", "مرمت کا طریقہ"],
   checkup: ["Troubleshooting Guide", "خرابی کی جانچ کا طریقہ"],
+  process: ["How It Works", "مرمت کا طریقہ"],
   faq: ["Common Questions", "عام سوالات"],
 };
 

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- This CommonJS test registers a synchronous TypeScript require hook. */
 // Run with node tools/guide/verify.cjs. Uses the same TypeScript modules as the website.
 const fs = require("node:fs"),
   assert = require("node:assert/strict"),
@@ -27,7 +28,34 @@ const assets = require("./image-sources.json"),
   diagrams = require(base + "maps.json"),
   plates = require(base + "plates.json"),
   translations = require(base + "parts-ur.json");
-const files = fs.readdirSync(path.resolve(__dirname, "../../public/checkup"));
+const root = path.resolve(__dirname, "../../public/checkup");
+const files = fs.readdirSync(root).filter((file) => file !== "spatial");
+const { profile } = require(base + "profiles"),
+  points = require(base + "points.json");
+assert.equal(Object.keys(points).length, modelNames.length);
+for (const name of modelNames) {
+  const d = device(name),
+    id = d.entry.docs[0],
+    geometry = profile(name);
+  assert.ok(geometry.h > geometry.w && geometry.z > 4, name);
+  for (const pose of ["front", "back", "inside", "exploded", "port"]) {
+    const bytes = fs.readFileSync(
+      path.join(root, "spatial", id + "-" + pose + ".webp"),
+    );
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", name);
+    assert.ok(bytes.length > 3500);
+    for (const pair of Object.values(points[id][pose]))
+      assert.ok(
+        pair.every((v) => Number.isFinite(v) && v >= 0 && v <= 100),
+        name + " " + pose + " " + pair,
+      );
+  }
+  assert.ok(
+    points[id].front.up && points[id].front.down && points[id].front.side,
+    name,
+  );
+  if (d.chord && !d.seven) assert.ok(points[id].front.home, name);
+}
 assert.deepEqual(Object.keys(assets).sort(), files.sort());
 for (const file of files) {
   if (/^(loc|inside\w*|layers\w*|ref)-.*\.webp$/.test(file)) {

@@ -7,8 +7,8 @@ export const nav = [
   ["top", "Story", "تعارف"],
   ["services", "Repairs", "مرمت"],
   ["gallery", "Workshop", "ورکشاپ"],
-  ["process", "Process", "طریقۂ کار"],
   ["checkup", "Checkup", "فون کی جانچ"],
+  ["process", "Process", "طریقۂ کار"],
   ["faq", "FAQ", "سوالات"],
 ] as const;
 

@@ -1,8 +1,18 @@
 # iPhone checkup
 
-The English and Urdu guide lives at `#checkup`, between the repair process and FAQ. The hamburger menu links to the section as **Troubleshooting guide** or **خرابی کی جانچ کا طریقہ**. Search by model, year or A-number. Typing 10 or iPhone 10 puts iPhone X first. Visitors can choose a model first or start with a symptom. A restart that depends on the button layout requires a model before showing instructions. Selected photos open in an enlarged viewer. Use the zoom control to inspect an image and the arrow keys to move between figures. Each numbered diagram has a scrollable parts key. When a matching component is identified, the viewer brings that row into view. The Urdu key keeps the corresponding English service terminology visible.
+The English and Urdu guide lives at `#checkup`, between Workshop Archive and How It Works. The hamburger menu links to the section as **Troubleshooting Guide** or **خرابی کی جانچ کا طریقہ**. Search by model, year or A-number. Typing 10 or iPhone 10 puts iPhone X first. Visitors can choose a model first or start with a symptom. A restart that depends on the button layout requires a model before showing instructions. Selected photos open in an enlarged viewer. Use the zoom control to inspect an image and the arrow keys to move between figures. Each numbered diagram has a scrollable parts key. When a matching component is identified, the viewer brings that row into view. The Urdu key keeps the corresponding English service terminology visible.
 
 The checks offer troubleshooting suggestions. Hardware faults require an inspection. The page has no access to battery health, sensors, accounts or diagnostics. It never asks for a serial number or passcode. It sends no request to Apple or WhatsApp on selection. Opening a repair enquiry pre-fills an editable symptom and model only when the visitor has no existing draft. The service range remains the one in the FAQ.
+
+## Exploring the phone
+
+The guide starts with an example iPhone 16 Pro. Choosing a model updates the geometry, images, button sequence, port, and available checks. Tap a marker to identify a part and start a related check. The four view buttons work independently of dragging. In a check, a connector detail can replace the rear view. The Photos control opens the reference gallery. Use the film link on supported restart steps to see the buttons in motion.
+
+The 55 profiles in `profiles.ts` drive an original Three.js scene in `rig.ts`. Body dimensions are in millimetres. Camera grouping, display style, buttons and ports vary by model. Finishes and screen artwork are illustrative. Interior component locations, cables, lenses and separated layers are simplified for orientation. These illustrations cannot establish part compatibility, screw locations, disassembly order or a fault. Use the linked model-specific service reference for technical work.
+
+The phone starts with a transparent WebP rendered from the same scene as the live viewer. The browser only requests the renderer after a drag or rotate command. On limited devices, software rendering, or missing WebGL, swipe or tap between static projections. Reduced motion keeps the steps still and makes the rotation button use a single angle. Manual button cues and all checks remain available without WebGL.
+
+To regenerate the five projections and their screen-space anchors for one phone, run `python3 tools/guide/render.py "iPhone 16 Pro"`. Omit the model for all 55. The script needs Playwright for Python, Chromium with WebGL and the esbuild CLI. The optional CHROMIUM and ESBUILD variables accept paths to the binaries. Commit `public/checkup/spatial` and `points.json` together after verification.
 
 ## Reference material
 
@@ -17,7 +27,7 @@ Under `src/app/momin/guide`, the docs arrays in `devices.json` retain the Apple 
 
 The picker uses numbers.json for model codes. Each mini image and its larger pair image share a source in tools/guide/image-sources.json. Apple sometimes uses the same photograph for different sizes of the same product. The gallery includes 48 internal and exploded views indexed by product in maps.json and 278 component views indexed by manual chapter in plates.json. parts-ur.json supplies Urdu names. For a device without an Apple repair manual the guide retains the correct exterior photo and omits internal plates. An explicitly labelled example appears until the customer picks a device. General illustrations and restart clips are labelled as Apple examples.
 
-The locally optimized photographs, diagrams and two short restart clips in public/checkup originate from Apple. Source URLs are recorded in tools/guide/image-sources.json. Apple retains rights to its materials. Confirm the right to redistribute these assets before public release. A reference link and attribution alone do not confer a license.
+The reference photographs, diagrams and two short restart clips in public/checkup originate from Apple. The spatial subdirectory contains the custom 3D renders. Source URLs are recorded in tools/guide/image-sources.json. Apple retains rights to its materials. Confirm the right to redistribute these assets before public release. A reference link and attribution alone do not confer a license.
 
 When adding a phone, compare its Apple product page and technical specifications with `device.ts`. Update the model groups, button layout, supported features and manual index together. Verify sources again when Apple revises its guidance. Review the service range with the workshop before expanding it.
 

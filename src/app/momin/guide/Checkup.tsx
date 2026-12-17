@@ -8,6 +8,11 @@ import {
   ChevronRight,
   ShieldAlert,
   Grid2X2,
+  Activity,
+  Power,
+  Droplets,
+  Fingerprint,
+  BatteryLow,
   RotateCcw,
   X,
 } from "lucide-react";
@@ -17,23 +22,34 @@ import { Diagram } from "./Diagram";
 import { paths, icons, type Picture } from "./paths";
 import { References, internalDiagram } from "./References";
 import Image from "next/image";
-import { ModelPicker, thumbnail } from "./ModelPicker";
+import { ModelPicker } from "./ModelPicker";
 import { BenchNotes } from "./BenchNotes";
 import "./checkup.css";
 import "./atlas.css";
+
+import { defaultPhone } from "./artwork";
+import { renderPath } from "./Spatial";
+import type { Pose } from "./rig";
+import "./inspection.css";
 
 type Props = {
   l: number;
   draft: boolean;
   enquire: (model: string, category: number, note: string) => void;
 };
-const thumbnails: Partial<Record<Picture, string>> = {
-  charge: "ref-power",
-  power: "ref-poster0",
-  screen: "mini-301045",
-  battery: "ref-battery",
-  camera: "mini-301047",
-  water: "ref-wet-c",
+const thumbnails: Partial<Record<Picture, Pose>> = {
+  charge: "port",
+  power: "front",
+  screen: "front",
+  battery: "inside",
+  camera: "back",
+  water: "port",
+};
+const signals = {
+  power: Power,
+  screen: Fingerprint,
+  battery: BatteryLow,
+  water: Droplets,
 };
 type Stage = "choose" | "steps" | "resolved" | "service" | "danger";
 export function Checkup({ l, draft, enquire }: Props) {
@@ -180,15 +196,12 @@ export function Checkup({ l, draft, enquire }: Props) {
     </a>
   );
   return (
-    <section
-      id="checkup"
-      className="paper checkup"
-      aria-labelledby="guide-heading"
-    >
+    <section id="checkup" className="checkup" aria-labelledby="guide-heading">
       <div className="page-width">
         <div className="check-heading">
           <div>
             <div className="kicker mono">
+              <Activity size={20} />
               {l ? "خرابی کی جانچ" : "Troubleshooting guide"}
             </div>
             <h2 id="guide-heading" className="display">
@@ -196,7 +209,7 @@ export function Checkup({ l, draft, enquire }: Props) {
                 "آئی فون چیک کریں"
               ) : (
                 <>
-                  iPhone <i>checkup</i>
+                  iPhone <i>Checkup</i>
                 </>
               )}
             </h2>
@@ -215,32 +228,25 @@ export function Checkup({ l, draft, enquire }: Props) {
             l={l}
             pic={pic}
             issue={symptom}
+            start={begin}
           />
           <div className="check-panel">
             {atHome ? (
               <div className="check-menu">
                 <h3 className="guide-focus" tabIndex={-1}>
-                  {l ? "کیا مسئلہ ہے؟" : "What’s going wrong?"}
+                  {l ? "کیا مسئلہ ہے؟" : "What’s wrong?"}
                 </h3>
                 <p>
                   {l
-                    ? "مسئلہ منتخب کریں۔ ہر مرحلے میں تصویر کے ساتھ رہنمائی ملے گی۔"
-                    : "Choose a symptom for illustrated checks and repair notes."}
+                    ? "تصویر میں پرزے پر ٹیپ کریں یا نیچے مسئلہ منتخب کریں۔"
+                    : "Tap a part on the phone or choose a symptom."}
                 </p>
                 <div className="symptom-list">
                   {menu.slice(0, all ? undefined : 6).map((m) => {
                     const Glyph = icons[m.id];
-                    const thumb =
-                      m.id === "charge" && (!d.entry || d.port === "USB-C")
-                        ? "ref-usbc"
-                        : m.id === "power" && d.seven
-                          ? "ref-poster1"
-                          : m.id === "water" && d.port === "Lightning"
-                            ? "ref-wet-l"
-                            : (m.id === "camera" || m.id === "screen") &&
-                                d.entry
-                              ? "mini-" + d.entry.docs[0]
-                              : thumbnails[m.id];
+                    const thumb = thumbnails[m.id];
+                    const Signal = signals[m.id as keyof typeof signals];
+                    const code = (d.entry ?? defaultPhone.entry)!.docs[0];
                     return (
                       <button
                         type="button"
@@ -249,20 +255,21 @@ export function Checkup({ l, draft, enquire }: Props) {
                         onClick={() => begin(m.id)}
                       >
                         {thumb ? (
-                          <span className="symptom-visual">
+                          <span className="symptom-visual" aria-hidden="true">
                             <Image
                               unoptimized
-                              width={156}
-                              height={156}
-                              src={thumbnail(thumb)}
+                              width={1092}
+                              height={700}
+                              src={renderPath(code, thumb)}
                               alt=""
                             />
+                            {Signal && <Signal />}
                           </span>
                         ) : (
                           <Glyph size={21} />
                         )}
                         <span>{m.name[l]}</span>
-                        <ChevronRight size={15} />
+                        {!thumb && <ChevronRight size={15} />}
                       </button>
                     );
                   })}
@@ -300,6 +307,9 @@ export function Checkup({ l, draft, enquire }: Props) {
                     : l
                       ? "تمام مسائل دیکھیں"
                       : "All symptoms"}
+                  {!all && (
+                    <span className="issue-count">{number(menu.length)}</span>
+                  )}
                   <ChevronDown size={16} />
                 </button>
               </div>

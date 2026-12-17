@@ -428,8 +428,8 @@ export default function MominLanding() {
         <Story l={l} blocked={!!modal} certificate={certificate} />
         <Phone l={l} open={open} blocked={!!modal} {...explorer} />
         <Archive l={l} show={show} certificate={certificate} />
-        <Procedure l={l} blocked={!!modal} open={() => open()} />
         <Guide l={l} draft={touched} enquire={enquire} />
+        <Procedure l={l} blocked={!!modal} open={() => open()} />
         <section className="paper faq" id="faq">
           <div className="page-width">
             <div>

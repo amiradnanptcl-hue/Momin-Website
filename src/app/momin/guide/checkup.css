@@ -413,10 +413,6 @@
   }
 }
 @media (min-width: 851px) {
-  .check-art {
-    position: sticky;
-    top: 96px;
-  }
   .check-shell:has(.check-more[aria-expanded="true"]) {
     align-items: start;
   }

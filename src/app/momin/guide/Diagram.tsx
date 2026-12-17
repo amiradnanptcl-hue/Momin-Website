@@ -4,7 +4,8 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Expand,
+  Images,
+  Box,
   Minus,
   Play,
   Plus,
@@ -17,6 +18,7 @@ import type { Picture } from "./paths";
 import { defaultPhone, guideFigures, type Figure } from "./artwork";
 import urParts from "./parts-ur.json";
 import { partTitle } from "./chapterNames";
+import { Spatial } from "./Spatial";
 import { urNumber } from "../content";
 
 function FigureImage({
@@ -46,7 +48,7 @@ function FigureImage({
 }
 
 function StepsFilm({ fig, l }: { fig: Figure; l: number }) {
-  const [started, play] = useState(false);
+  const [started, play] = useState(true);
   return started ? (
     <video
       controls
@@ -156,6 +158,16 @@ export function Lightbox({
   const viewport = useRef<HTMLDivElement>(null);
   const selected = importantIndex(fig.parts, issue);
   const keyList = useRef<HTMLOListElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  useLayoutEffect(() => {
+    const tab = strip.current?.children[index] as HTMLElement | undefined;
+    tab?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+      behavior: "instant",
+    });
+  }, [index]);
   useLayoutEffect(() => {
     const list = keyList.current;
     const row = list?.querySelector<HTMLElement>('[data-related="true"]');
@@ -216,6 +228,24 @@ export function Lightbox({
           <div className="atlas-view" data-kind={fig.mode}>
             <div
               className="atlas-scroll"
+              onTouchStart={(e) => {
+                const t = e.touches[0];
+                swipe.current =
+                  !zoom && !fig.video && e.touches.length === 1
+                    ? { x: t.clientX, y: t.clientY }
+                    : null;
+              }}
+              onTouchCancel={() => (swipe.current = null)}
+              onTouchEnd={(e) => {
+                const from = swipe.current,
+                  t = e.changedTouches[0];
+                swipe.current = null;
+                if (!from || !t || zoom || e.touches.length) return;
+                const dx = t.clientX - from.x,
+                  dy = t.clientY - from.y;
+                if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5)
+                  move((dx < 0 ? 1 : -1) * (l ? -1 : 1));
+              }}
               key={fig.image}
               ref={viewport}
               dir="ltr"
@@ -269,6 +299,31 @@ export function Lightbox({
             </div>
           )}
         </div>
+        {figures.length > 1 && (
+          <div
+            className="figure-tabs"
+            ref={strip}
+            role="group"
+            aria-label={l ? "تصاویر اور خاکے" : "Photos and diagrams"}
+          >
+            {figures.map((item, i) => (
+              <button
+                key={item.image}
+                type="button"
+                aria-pressed={i === index}
+                onClick={() => {
+                  scale(false);
+                  set(i);
+                }}
+              >
+                <span>
+                  <FigureImage fig={item} small model={model} l={l} />
+                </span>
+                {item.title[l]}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="atlas-end">
           {figures.length > 1 && (
             <div className="atlas-turn">
@@ -304,115 +359,60 @@ export function Diagram({
   l,
   pic,
   issue,
+  start,
 }: {
   d: Device;
   l: number;
   pic?: Picture;
   issue?: Picture;
+  start: (id: Picture) => void;
 }) {
   const figures = guideFigures(d, pic, issue, partTitle);
-  const [index, set] = useState(0);
-  const [full, show] = useState(false);
-  const active = figures[index] ?? figures[0];
   const model = d.name || defaultPhone.name;
-  const part = importantIndex(active.parts, issue);
-  const strip = useRef<HTMLDivElement>(null);
-  function select(i: number) {
-    set(i);
-    const button = strip.current?.children[i] as HTMLElement | undefined;
-    button?.scrollIntoView({
-      behavior: "instant",
-      block: "nearest",
-      inline: "nearest",
-    });
-  }
+  const [full, show] = useState<number>();
   return (
-    <div className="check-art" data-active={!!pic} data-kind={active.mode}>
-      <div className="check-stage">
-        <div className="plate-bar">
-          <FigureCaption fig={active} example={!d.entry} name={model} l={l} />
-          <button
-            type="button"
-            className="expand-figure"
-            aria-haspopup="dialog"
-            aria-label={l ? "تصویر بڑی کر کے دیکھیں" : "Expand figure"}
-            onClick={() => show(true)}
-          >
-            <Expand size={17} />
-          </button>
+    <div className="model-bench" data-active={!!pic}>
+      <div className="inspect-top">
+        <div>
+          <Box size={16} />
+          <bdi dir="ltr">{model}</bdi>
+          {!d.entry ? <small>{l ? "مثال" : "Example"}</small> : null}
         </div>
-        {active.video ? (
-          <StepsFilm key={active.image} fig={active} l={l} />
-        ) : (
-          <button
-            className="open-figure"
-            aria-label={l ? "تفصیل دیکھیں" : "Inspect " + active.title[l]}
-            onClick={() => show(true)}
-            aria-haspopup="dialog"
-          >
-            <span className="photo-field" key={active.image}>
-              <FigureImage fig={active} model={model} l={l} />
-            </span>
-          </button>
-        )}
-        <div className="figure-foot">
-          <div className="figure-title" aria-live="polite">
-            <small className="mono" dir="ltr">
-              FIG. {String(index + 1).padStart(2, "0")}
-            </small>
-            <b>{active.title[l]}</b>
-          </div>
-          {active.parts && (
-            <button className="open-key" onClick={() => show(true)}>
-              {part >= 0 ? (
-                <>
-                  <b>{part + 1}</b>
-                  <span dir={l ? "rtl" : "ltr"}>
-                    {l ? urLabel(active.parts[part]) : active.parts[part]}
-                  </span>
-                </>
-              ) : l ? (
-                "پرزوں کی فہرست"
-              ) : (
-                "Parts key"
-              )}
-              <ArrowUpRight size={15} />
-            </button>
-          )}
-        </div>
-      </div>
-      {figures.length > 1 && (
-        <div
-          className="figure-tabs"
-          ref={strip}
-          role="group"
-          aria-label={l ? "تصاویر اور خاکے" : "Photos and diagrams"}
+        <button
+          className="expand-figure"
+          onClick={() => show(0)}
+          aria-haspopup="dialog"
+          aria-label={l ? "ایپل کی تصاویر" : "View Apple photos and diagrams"}
         >
-          {figures.map((fig, i) => (
-            <button
-              key={fig.image}
-              type="button"
-              aria-pressed={i === index}
-              onClick={() => select(i)}
-              title={fig.title[l]}
-            >
-              <span>
-                <FigureImage fig={fig} small model={model} l={l} />
-              </span>
-              {fig.title[l]}
-            </button>
-          ))}
-        </div>
-      )}
-      {full && (
+          <Images size={16} />
+          {l ? "تصاویر" : "Photos"}
+          <span>{l ? urNumber(figures.length) : figures.length}</span>
+        </button>
+      </div>
+      <Spatial d={d} l={l} pic={pic} issue={issue} start={start} />
+      <div className="inspect-note">
+        {pic === "restart" && figures[0].video ? (
+          <button className="clip-button" onClick={() => show(0)}>
+            <Play fill="currentColor" size={12} />
+            {l ? "بٹنوں کی ویڈیو · ۸ سیکنڈ" : "Watch button sequence · 8s"}
+          </button>
+        ) : (
+          <span>
+            {l
+              ? "تھری ڈی خاکہ · اصل پرزوں کی ترتیب مختلف ہو سکتی ہے"
+              : "3D illustration · Internal layout simplified"}
+          </span>
+        )}
+      </div>
+      {full !== undefined && (
         <Lightbox
           figures={figures}
-          start={index}
+          start={full}
           l={l}
-          issue={issue}
           model={model}
+          issue={issue}
           isExample={!d.entry}
-          close={() => show(false)}
+          close={() => show(undefined)}
         />
       )}
     </div>
