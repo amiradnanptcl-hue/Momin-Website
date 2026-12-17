@@ -53,7 +53,11 @@ with sync_playwright() as p:
     badge=pg.locator('.technician-badge')
     expect(badge).to_have_attribute('aria-haspopup','dialog')
     expect(badge.locator('strong')).to_have_text('سند یافتہ آئی فون ٹیکنیشن' if rtl else 'Certified iPhone Technician')
+    expect(badge.locator('.training-level')).to_have_text('لیول ۱ اور ۲' if rtl else 'Level 1 & 2')
+    expect(badge.locator('.training-school')).to_have_text('آئی فون فکس ٹریننگ سینٹر' if rtl else 'iPhone Fix Training Center')
+    expect(badge.locator('svg.repair-seal')).to_be_visible()
     assert badge.bounding_box()['height']>=44
+    assert badge.evaluate('b => b.scrollWidth <= b.clientWidth && b.getBoundingClientRect().right <= innerWidth && b.getBoundingClientRect().left >= 0')
     click('.technician-badge')
     expect(pg.locator('.cert-scroll img')).to_have_attribute('src','/momin/certificate.jpeg')
     expect(pg.locator('.cert-footer')).to_contain_text('۱۵۹۲' if rtl else '1592')

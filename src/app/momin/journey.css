@@ -450,137 +450,179 @@
   }
 }
 
-/* The certificate mark shares the story's baseline and opens the original scan. */
-.credential {
-  position: relative;
-  width: fit-content;
-  z-index: 1;
-  animation: rise 0.7s var(--ease) both;
-}
-.technician-badge {
-  --seal: clamp(40px, 3.55vw, 64px);
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  gap: calc(var(--seal) * 0.3);
-  border-radius: 8px;
-  color: #fcfbf8;
-  text-align: start;
-  font-family: var(--sans);
-  letter-spacing: normal;
-  text-shadow: 0 1px 6px #05080880;
-}
+/* The original training-center mark remains on the scan. */
 .technician-emblem {
   width: auto;
   height: calc(var(--seal) * 1.07);
   flex: none;
-  filter: drop-shadow(0 1px 4px #0004);
 }
 .technician-sensor {
   fill: var(--hot);
 }
-.technician-type {
-  display: grid;
-  line-height: 1.14;
-  gap: calc(var(--seal) * 0.082);
-  padding-inline-start: calc(var(--seal) * 0.3);
-  border-inline-start: 1px solid #ffffff55;
+
+/* The first frame is also the entry point to Momin's certificate. */
+.credential {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  z-index: 1;
+  animation: rise 0.7s var(--ease) both;
 }
-.technician-type strong {
-  font-size: calc(var(--seal) * 0.397);
-  font-weight: 640;
-  letter-spacing: -0.035em;
-}
-.technician-type > span {
-  color: #e0dfdb;
-  font-size: calc(var(--seal) * 0.319);
-  font-weight: 490;
-  letter-spacing: -0.01em;
+.technician-badge {
   display: flex;
   align-items: center;
-  gap: 0.55em;
+  gap: 0.74em;
+  font: 500 clamp(20px, 1.86vw, 33px)/1.15 var(--sans);
+  border-radius: 0.82em;
+  padding: 0.55em 0.72em 0.56em 0.63em;
+  color: #fff;
+  text-align: start;
+  letter-spacing: normal;
+  background:
+    radial-gradient(ellipse 51% 190% at 2% -56%, #ece5dd29, transparent 68%)
+      padding-box,
+    linear-gradient(118deg, #262626fa, #131516fa 42%, #101213fa 85%, #241c18fa)
+      padding-box,
+    linear-gradient(127deg, #edece9ba, #65656599 31%, #53535391 69%, #d9986f99)
+      border-box;
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 #ffffff0a,
+    0 3px 12px #0002;
+  white-space: nowrap;
+  max-width: 100%;
 }
-.technician-type i {
-  width: 0.25em;
-  height: 0.25em;
+.repair-seal {
+  width: 2.97em;
+  height: 2.97em;
+  flex: none;
+  filter: drop-shadow(0 2px 2px #0005);
+}
+.technician-type {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "status level"
+    "role role"
+    "school school";
+  align-items: center;
+  row-gap: 0.17em;
+}
+.technician-type strong {
+  display: contents;
+}
+.training-role {
+  grid-area: role;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.training-status,
+.training-level {
+  font-weight: 720;
+  text-transform: uppercase;
+  font-size: max(10.5px, 0.52em);
+  letter-spacing: 0.115em;
+  color: #ff965e;
+}
+.training-status {
+  grid-area: status;
+}
+.training-level {
+  grid-area: level;
+  display: flex;
+  align-items: center;
+  gap: 0.78em;
+  margin-inline-start: 0.72em;
+  letter-spacing: 0.075em;
+}
+.training-level::before {
+  content: "";
+  width: 0.32em;
+  height: 0.32em;
   border-radius: 50%;
-  background: var(--hot);
+  background: currentColor;
 }
-.technician-type svg {
-  height: 1.1em;
-  width: 1.1em;
-  color: #ff8e53;
-  margin-inline-start: -0.28em;
-  transition: transform 0.3s var(--ease);
+.training-school {
+  grid-area: school;
+  font-size: max(12px, 0.625em);
+  color: #d5d5d3;
+  font-weight: 460;
+  letter-spacing: -0.017em;
+}
+.seal-arrow {
+  align-self: flex-start;
+  color: #dad9d6;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-start: -0.22em;
+  transition:
+    transform 0.35s var(--ease),
+    color 0.3s;
+}
+.studio[dir="rtl"] .technician-badge {
+  font-family: var(--urdu);
+  padding-block: 0.35em;
 }
 .studio[dir="rtl"] .technician-type {
-  line-height: 1.68;
-  font-family: var(--urdu);
-  gap: 0;
+  row-gap: 0;
 }
-.studio[dir="rtl"] .technician-type :is(span, strong) {
+.studio[dir="rtl"] .technician-type span {
   letter-spacing: normal;
+  line-height: 1.55;
 }
-.studio[dir="rtl"] .technician-type svg {
+.studio[dir="rtl"] :is(.training-status, .training-level) {
+  font-size: 0.64em;
+  font-weight: 580;
+}
+.studio[dir="rtl"] .training-school {
+  font-size: 0.67em;
+}
+.studio[dir="rtl"] .seal-arrow {
   scale: -1 1;
+  margin-top: 0.2em;
 }
 @media (max-width: 740px) {
   .technician-badge {
-    --seal: clamp(36px, 9.7vw, 43px);
-    padding: 8px 13px;
-    gap: calc(var(--seal) * 0.26);
-    border-radius: 14px;
-    border: 1px solid #ffffff32;
-    background: linear-gradient(125deg, #ffffff0e, transparent 64%), #0a0d0ee8;
-    box-shadow:
-      inset 0 1px #ffffff08,
-      0 3px 14px #0002;
-  }
-  .technician-type {
-    padding-inline-start: calc(var(--seal) * 0.26);
-  }
-  .studio[dir="rtl"] .technician-badge {
-    padding-block: 5px;
-  }
-  .studio[dir="rtl"] .technician-type > span {
-    font-size: calc(var(--seal) * 0.35);
-  }
-  .technician-type strong {
-    font-size: calc(var(--seal) * 0.405);
+    font-size: clamp(18.5px, 5.5vw, 25px);
   }
 }
 @media (hover: hover) {
-  .technician-badge:hover .technician-type svg {
+  .technician-badge:hover .seal-arrow {
+    color: #ff985e;
     transform: translate(2px, -2px);
   }
-  .technician-badge:hover .technician-type > span {
-    color: #fff;
+  .technician-badge:hover {
+    border-color: #f9b78c88;
   }
 }
-
 @media (prefers-reduced-motion: no-preference) {
-  .technician-sensor {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: stethoscope-beat 1s 0.58s var(--ease);
+  .seal-glint {
+    animation: polish-seal 4s 0.55s ease-in-out 2;
+  }
+  .seal-check {
+    stroke-dasharray: 1;
+    animation: confirm-level 0.42s 0.52s var(--ease) both;
   }
   .technician-badge:active {
     transform: scale(0.985);
   }
 }
-@keyframes stethoscope-beat {
-  0%,
-  48%,
+@keyframes polish-seal {
+  0% {
+    transform: translateX(0);
+  }
+  36%,
   100% {
-    transform: scale(1);
+    transform: translateX(196px);
   }
-  21% {
-    transform: scale(1.42);
-    fill: #ffbb82;
+}
+@keyframes confirm-level {
+  from {
+    stroke-dashoffset: 1;
   }
-  66% {
-    transform: scale(1.18);
-    fill: #ff9d66;
+  to {
+    stroke-dashoffset: 0;
   }
 }
 

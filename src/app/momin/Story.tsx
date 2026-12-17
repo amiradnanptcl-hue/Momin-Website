@@ -16,7 +16,10 @@ const trainingPhotos = [
 
 const scenes = [
   {
-    label: ["Certified iPhone Technician", "سند یافتہ آئی فون ٹیکنیشن"],
+    label: [
+      ["Certified", "iPhone Technician"],
+      ["سند یافتہ", "آئی فون ٹیکنیشن"],
+    ],
     title: ["Momin Ali", "مومن علی"],
     copy: [
       "I bring iPhones back to life, from cracked screens to the smallest chip on the board.",
@@ -51,7 +54,7 @@ const scenes = [
     ],
     time: 8,
   },
-];
+] as const;
 export function Story({
   l,
   blocked,
@@ -64,6 +67,7 @@ export function Story({
   const [scene, setScene] = useState(0);
   const [play, setPlay] = useState(true);
   const [badgeFocused, holdBadge] = useState(false);
+  const [badgePointed, pointBadge] = useState(false);
   const [inView, setInView] = useState(false);
   const [ended, finish] = useState(false);
   const [primed, prime] = useState(false);
@@ -74,7 +78,11 @@ export function Story({
   const clock = useRef({ scene: 0, remaining: scenes[0].time * 1000 });
   const current = scenes[scene];
   const running =
-    play && !blocked && inView && !ended && !(scene === 0 && badgeFocused);
+    play &&
+    !blocked &&
+    inView &&
+    !ended &&
+    !(scene === 0 && (badgeFocused || badgePointed));
   useEffect(() => {
     if (!inView || primed || !play || blocked) return;
     const timer = setTimeout(() => prime(true), 1850);
@@ -144,6 +152,8 @@ export function Story({
 
   function step(offset: number) {
     finish(false);
+    pointBadge(false);
+    holdBadge(false);
     setScene((scene + offset + scenes.length) % scenes.length);
   }
   function togglePlayback() {
@@ -323,12 +333,15 @@ export function Story({
             {scene === 0 ? (
               <div
                 className="credential"
+                onPointerEnter={() => pointBadge(true)}
+                onPointerLeave={() => pointBadge(false)}
+                onPointerCancel={() => pointBadge(false)}
                 onFocus={(e) => holdBadge(e.target.matches(":focus-visible"))}
                 onBlur={() => holdBadge(false)}
               >
                 <TechnicianBadge
                   l={l}
-                  label={current.label[l]}
+                  label={scenes[0].label[l]}
                   open={certificate}
                 />
               </div>
