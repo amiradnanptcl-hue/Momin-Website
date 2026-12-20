@@ -2,8 +2,16 @@ import anchors from "./points.json";
 import type { Pose, Spot, Points } from "./rig";
 import type { Picture } from "./paths";
 
+// Keep the Duo's poster and texture sheet on the same revision. Older
+// cached assets use folded proportions and don't line up with the open pins.
+const hingeRevision = (id: number) => (id === 301318 ? "?v=hinge-1" : "");
+
 export const renderPath = (id: number, pose: Pose) =>
-  "/checkup/spatial/" + id + "-" + pose + ".webp";
+  `/checkup/spatial/${id}-${pose}.webp` +
+  (pose === "exploded" ? hingeRevision(id) : "");
+
+export const turnPath = (id: number) =>
+  `/checkup/turn/${id}.webp` + hingeRevision(id);
 
 export const partPositions = (id: number, pose: Pose): Points =>
   (anchors as Record<string, Partial<Record<Pose, Points>>>)[id]?.[pose] ?? {};

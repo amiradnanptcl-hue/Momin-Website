@@ -1,4 +1,5 @@
 import { profile } from "./profiles";
+import { turnPath } from "./framing";
 import { projection } from "./projection";
 import type { Pose } from "./rig";
 
@@ -19,7 +20,7 @@ export async function makeTurntable(
   await new Promise<void>((resolve, reject) => {
     img.onload = () => resolve();
     img.onerror = () => reject(Error("Phone surfaces unavailable"));
-    img.src = "/checkup/turn/" + id + ".webp";
+    img.src = turnPath(id);
   });
   const ctx = canvas.getContext("2d");
   if (!ctx || img.naturalWidth !== 1152)
