@@ -1136,9 +1136,6 @@
   #checkup .check-more {
     margin-top: 9px;
   }
-  #checkup .model-trigger img {
-    width: 37px;
-  }
 }
 .studio[dir="rtl"]
   #checkup
@@ -1271,10 +1268,6 @@
 .device-sheet .device-meta a,
 .device-sheet .device-clear {
   color: #ff9c6d;
-}
-.device-sheet .device-image {
-  background: linear-gradient(145deg, #d9d6d2, #fff);
-  border-radius: 12px;
 }
 .device-name small b {
   color: #e3dfdc;

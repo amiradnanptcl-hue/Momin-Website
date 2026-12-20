@@ -69,7 +69,6 @@ export function Story({
   const [badgeFocused, holdBadge] = useState(false);
   const [badgePointed, pointBadge] = useState(false);
   const [inView, setInView] = useState(false);
-  const [ended, finish] = useState(false);
   const [primed, prime] = useState(false);
   const [cutReady, showCut] = useState(false);
   const box = useRef<HTMLElement>(null),
@@ -81,7 +80,6 @@ export function Story({
     play &&
     !blocked &&
     inView &&
-    !ended &&
     !(scene === 0 && (badgeFocused || badgePointed));
   useEffect(() => {
     if (!inView || primed || !play || blocked) return;
@@ -120,10 +118,7 @@ export function Story({
     if (!running) return;
     const elapsedFrom = performance.now();
     const timer = window.setTimeout(() => {
-      if (scene === scenes.length - 1) {
-        finish(true);
-        setPlay(false);
-      } else setScene(scene + 1);
+      setScene((scene + 1) % scenes.length);
     }, clock.current.remaining);
     return () => {
       window.clearTimeout(timer);
@@ -152,29 +147,17 @@ export function Story({
   }, [running, scene]);
 
   function step(offset: number) {
-    finish(false);
     pointBadge(false);
     holdBadge(false);
     setScene((scene + offset + scenes.length) % scenes.length);
   }
-  function togglePlayback() {
-    if (ended) {
-      finish(false);
-      setScene(0);
-      setPlay(true);
-    } else setPlay((playing) => !playing);
-  }
-  const playLabel = ended
+  const playLabel = play
     ? l
-      ? "دوبارہ دیکھیں"
-      : "Replay story"
-    : play
-      ? l
-        ? "کہانی روکیں"
-        : "Pause story"
-      : l
-        ? "کہانی چلائیں"
-        : "Play story";
+      ? "کہانی روکیں"
+      : "Pause story"
+    : l
+      ? "کہانی چلائیں"
+      : "Play story";
   return (
     <section
       ref={box}
@@ -373,7 +356,7 @@ export function Story({
         type="button"
         className="story-surface"
         aria-label={playLabel}
-        onClick={togglePlayback}
+        onClick={() => setPlay((playing) => !playing)}
         onKeyDown={(event) => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
           event.preventDefault();

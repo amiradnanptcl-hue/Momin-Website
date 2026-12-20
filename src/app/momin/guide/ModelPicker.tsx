@@ -15,7 +15,8 @@ import { device, modelNames, support } from "./device";
 import { defaultPhone } from "./artwork";
 import numbers from "./numbers.json";
 
-export const asset = (key: string) => "/checkup/" + key + ".webp";
+export const asset = (key: string) =>
+  "/checkup/" + key + ".webp" + (key.startsWith("mini-") ? "?v=2" : "");
 // Only the active figure needs the full-resolution asset.
 export function thumbnail(key: string) {
   if (key.startsWith("mini-")) return asset(key);
@@ -51,8 +52,8 @@ function Thumbnail({ id }: { id: number }) {
       alt=""
       unoptimized
       loading="lazy"
-      width={76}
-      height={66}
+      width={256}
+      height={256}
       src={asset("mini-" + id)}
     />
   );

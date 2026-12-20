@@ -583,3 +583,109 @@
     opacity: 0;
   }
 }
+
+.studio .intro .workshop-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding-block: 7px;
+  padding-inline: 8px 12px;
+  margin-top: 22px;
+  min-height: 56px;
+  color: #fffaf5;
+  letter-spacing: -0.02em;
+  text-align: start;
+  border-radius: 17px;
+  border: 1px solid #342f2c;
+  background: radial-gradient(ellipse at 15% 0%, #5a3928a6, transparent 55%),
+    linear-gradient(155deg, #2b2b2b, #101112);
+  box-shadow: inset 0 1px #ffffff29, 0 3px 5px #1c110d12, 0 8px 18px #24120610;
+}
+.workshop-seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  color: #311607;
+  background: linear-gradient(140deg, #ffdfb2, #ff924d 52%, #ff6326);
+  box-shadow: inset 0 1px 1px #fff9, 0 2px 10px #ff6d2926;
+}
+.studio .workshop-seal svg {
+  width: 24px;
+  height: 24px;
+}
+.workshop-proof {
+  display: grid;
+  gap: 3px;
+  line-height: 1.16;
+}
+.workshop-proof > span {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: #ffb281;
+}
+.workshop-proof strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+.workshop-cert > svg {
+  flex: none;
+  margin-inline-start: 9px;
+  color: #ffb281;
+  transition: transform 200ms var(--ease);
+}
+.studio[dir="rtl"] .workshop-proof {
+  gap: 0;
+  line-height: 1.55;
+}
+.studio[dir="rtl"] .workshop-proof > span {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+@media (hover: hover) {
+  .studio .intro .workshop-cert:hover {
+    border-color: #ff9755;
+    transform: translateY(-2px);
+  }
+  .workshop-cert:hover > svg {
+    transform: translate(2px, -2px);
+  }
+}
+.studio .intro .workshop-cert:active {
+  transform: scale(0.98);
+}
+@media (max-width: 740px) {
+  .studio .intro .workshop-cert {
+    max-width: calc(100% - 103px);
+    gap: 9px;
+  }
+  .workshop .paging {
+    bottom: 6px;
+  }
+  .workshop-proof strong {
+    font-size: 14px;
+  }
+  .workshop-cert > svg {
+    margin-inline-start: 2px;
+  }
+}
+@media (max-width: 380px) {
+  .studio .intro .workshop-cert {
+    padding-inline: 6px 8px;
+    max-width: calc(100% - 94px);
+    gap: 7px;
+  }
+  .workshop-seal {
+    width: 34px;
+  }
+  .workshop-proof strong {
+    font-size: 13px;
+  }
+  .workshop .paging {
+    bottom: 8px;
+  }
+}

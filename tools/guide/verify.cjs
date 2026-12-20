@@ -116,7 +116,7 @@ for (const name of modelNames) {
   } = d.entry;
   assert.ok(
     assets["mini-" + id + ".webp"] &&
-      assets["mini-" + id + ".webp"] === assets["pair-" + id + ".webp"] &&
+      assets["pair-" + id + ".webp"] &&
       numbers[id].length,
     name,
   );

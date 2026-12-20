@@ -91,11 +91,13 @@ def run(b, width, urdu):
     expect(loc(".device-row")).to_have_count(len(models))
     expect(loc(".device-row img")).to_have_count(len(models))
     field = loc(".device-filter input")
-    for term, match in [("۱۰" if urdu else "10", "iPhone X"), ("A1901", "iPhone X"), ("iPhone 11", "iPhone 11")]:
+    for term, match in [("۱۰" if urdu else "10", "iPhone X"), ("A1901", "iPhone X"), ("iPhone 11", "iPhone 11"), ("Duo", "iPhone Duo")]:
         field.fill(term)
         row = loc(".device-row").first
         expect(row).to_have_attribute("data-model", match)
-        expect(row.locator("img")).to_have_attribute("src", "/checkup/mini-%s.webp" % models[match]["docs"][0])
+        photo = row.locator("img")
+        assert photo.evaluate("img => new URL(img.src).pathname") == "/checkup/mini-%s.webp" % models[match]["docs"][0]
+        assert photo.evaluate("async img => { await img.decode(); return img.naturalWidth === 256 && img.naturalHeight === 256 }")
     click(".device-head .sheet-dismiss")
     symptom("power")
     expect(loc(".model-needed")).to_be_visible()

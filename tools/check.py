@@ -107,6 +107,15 @@ with sync_playwright() as p:
     expect(pg.locator('.archive-deck figure').nth(4)).to_have_css('opacity','1')
     surface.press("ArrowRight" if rtl else "ArrowLeft")
     expect(pg.locator('.story.scene0')).to_be_visible()
+    if w == 390:
+       # The reduced-motion fixture starts paused. Play the last scene by choice.
+       surface.press("ArrowLeft")
+       expect(pg.locator(".story.scene3:not(.running)")).to_be_visible()
+       surface.press("Space")
+       expect(pg.locator(".story.scene3.running")).to_be_visible()
+       expect(pg.locator(".story.scene0.running")).to_be_visible(timeout=12000)
+       surface.press("Space")
+       expect(pg.locator(".story.scene0:not(.running)")).to_be_visible()
     click('.burger')
     expect(pg.locator('.menu-panel')).to_be_visible()
     expect(pg.locator('.drawer-top .brand-location')).to_have_text(cities)

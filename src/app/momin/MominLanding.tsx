@@ -154,12 +154,23 @@ function Workshop({
                 ? "لاہور میں تربیت کے دوران میں نے بورڈ کا ایک ایک جوڑ چیک کر کے خرابی کا پتا لگانا سیکھا۔ ان تصویروں میں میرے ساتھی، کام کی جگہ اور اوزار نظر آ رہے ہیں۔"
                 : "In Lahore, I learned to follow a fault down to a single connection. These are the benches I trained at, the people I learned with and the tools I use."}
             </p>
-            <button onClick={certificate}>
-              <Award size={20} />
-              {l
-                ? "لیول ۱ اور ۲ کی سند دیکھیں"
-                : "View Level 1 & 2 certificate"}
-              <ArrowUpRight size={17} />
+            <button
+              type="button"
+              className="workshop-cert"
+              onClick={certificate}
+              aria-haspopup="dialog"
+              aria-label={
+                l ? "لیول ۱ اور ۲ کی سند دیکھیں" : "View Level 1 & 2 certificate"
+              }
+            >
+              <span className="workshop-seal" aria-hidden="true">
+                <Award size={23} strokeWidth={1.85} />
+              </span>
+              <span className="workshop-proof">
+                <span>{l ? "لیول ۱ اور ۲" : "Level 1 & 2"}</span>
+                <strong>{l ? "سند دیکھیں" : "View certificate"}</strong>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
             </button>
           </div>
           <div className="paging">
