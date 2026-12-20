@@ -1,6 +1,10 @@
 // Build-time only. Render transparent orthographic faces for the low-power
 // turntable from the same model as the full WebGL scene.
-import { createStudio, hardware } from "../../src/app/momin/guide/rig";
+import {
+  createStudio,
+  hardware,
+  screenImage,
+} from "../../src/app/momin/guide/rig";
 import * as T from "three";
 
 export function baker(canvas: HTMLCanvasElement) {
@@ -8,9 +12,9 @@ export function baker(canvas: HTMLCanvasElement) {
   // The first manual clear must preserve the gaps around every component.
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
-  return function bake(name: string) {
+  return async function bake(name: string, id: number) {
     const { group, panel, glass, shell, tray, eye, board, coil, battery, h } =
-      hardware(name);
+      hardware(name, await screenImage(id, "https://studio.test/"));
     const scale = 512 / (h * 1.04);
     scene.add(group);
     renderer.clear();

@@ -141,6 +141,7 @@ type Props = {
   pic?: Picture;
   issue?: Picture;
   start: (key: Picture) => void;
+  onView: (pose: Pose) => void;
 };
 
 function Sequence({ d, l, points }: { d: Device; l: number; points: Points }) {
@@ -273,7 +274,7 @@ function VisualCue({
     </>
   );
 }
-export function Spatial({ d, l, pic, issue, start }: Props) {
+export function Spatial({ d, l, pic, issue, start, onView }: Props) {
   const unit = d.entry ? d : defaultPhone;
   const id = unit.entry!.docs[0];
   const [first, spot] = target(pic, issue);
@@ -311,6 +312,7 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
   function reset(p: Pose) {
     orbit.current?.reset(p);
     set(p);
+    onView(p);
     inspect(undefined);
   }
   function spin() {

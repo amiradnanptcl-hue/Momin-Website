@@ -16,6 +16,7 @@ The opening slideshow follows Momin from the microscope through training, chip w
 
 - **Explore the phone.** The service tour runs automatically. Swipe, choose a service or move the slider to pause on a component. Start a quote with that service selected.
 - **Open the Duo.** In iPhone Checkup, select iPhone Duo and tap **Exploded** to replay the hinge opening. The display unfolds before the parts separate. Tap a marker to start a check.
+- **Compare views.** Select Front, Back, Inside or Exploded, then open the photo control. The gallery follows the selected view. Product shots include screen size, processor, port and independent iFixit references on recent models.
 - **Find a part.** In iPhone Checkup, select a model. Where an internal diagram is available, **See inside** opens it directly. Tap a number or its entry in the parts key to zoom. Try the iPhone 16 Pro battery, numbered 16 in the internal view and 13 in the exploded view.
 - **Follow a repair.** Move through diagnosis, quote, repair and return. Switch languages from the menu. Open the workshop film from the menu or tap the technician badge to inspect the certificate.
 

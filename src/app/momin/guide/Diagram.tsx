@@ -12,15 +12,37 @@ import {
   X,
 } from "lucide-react";
 import { useModalDialog } from "../Details";
+import { modelFacts } from "./catalog";
 import { asset, thumbnail } from "./ModelPicker";
-import type { Device } from "./device";
+import { device, type Device } from "./device";
 import type { Picture } from "./paths";
 import { defaultPhone, guideFigures, type Figure } from "./artwork";
 import urParts from "./parts-ur.json";
 import { partTitle } from "./chapterNames";
 import { PartDiagram, partAt } from "./PartDiagram";
+import type { Pose } from "./rig";
 import { Spatial } from "./Spatial";
 import { urNumber } from "../content";
+
+// Frame the phone rather than the white margins in a store photograph.
+// Native dimensions are retained so magnification uses the original pixels.
+const crops: Record<string, [number, number, string]> = {
+  cover: [2880, 1520, "1265 128 950 1262"],
+  rear: [1200, 1200, "374 298 452 606"],
+  open: [2880, 1520, "1128 166 1594 1188"],
+  hinge: [2880, 1520, "1164 152 1506 1368"],
+  edge: [1448, 1080, "524 240 400 600"],
+  angle: [1448, 1080, "405 55 640 1000"],
+  detail: [1448, 1080, "370 220 708 640"],
+  "detail-301285": [1448, 1080, "310 241 820 598"],
+  "detail-301076": [1448, 1080, "310 241 820 598"],
+  "detail-301046": [1448, 1080, "315 241 820 598"],
+  "detail-301045": [1448, 1080, "315 241 820 598"],
+  "detail-301318": [1448, 1080, "250 0 948 1080"],
+};
+function photoFrame(key: string) {
+  return crops[key] ?? crops[key.split("-")[0]];
+}
 
 function FigureImage({
   fig,
@@ -34,6 +56,32 @@ function FigureImage({
   model: string;
 }) {
   const name = fig.mode === "example" || fig.mode === "video" ? "Apple" : model;
+  const frame = fig.mode === "photo" ? photoFrame(fig.image) : undefined;
+  if (frame) {
+    // Draw the small local preview immediately while the zoomable asset
+    // decodes. Use the same composition in the strip and at full size.
+    const sources = [thumbnail(fig.image)];
+    if (!small) sources.push(asset(fig.image));
+    return (
+      <svg
+        className="figure-image"
+        viewBox={frame[2]}
+        role="img"
+        aria-hidden={small}
+        aria-label={small ? undefined : name + " · " + fig.title[l]}
+      >
+        {sources.map((src) => (
+          <image
+            key={src}
+            href={src}
+            width={frame[0]}
+            height={frame[1]}
+            preserveAspectRatio="none"
+          />
+        ))}
+      </svg>
+    );
+  }
   return (
     <Image
       unoptimized
@@ -42,7 +90,15 @@ function FigureImage({
       className="figure-image"
       alt={small ? "" : name + " · " + fig.title[l]}
       src={small ? thumbnail(fig.image) : asset(fig.image)}
-      fetchPriority={small ? "low" : "auto"}
+      fetchPriority={small ? "low" : "high"}
+      loading={small ? "lazy" : "eager"}
+      style={
+        !small && fig.mode === "photo"
+          ? {
+              background: `center / contain no-repeat url("${thumbnail(fig.image)}")`,
+            }
+          : undefined
+      }
       draggable={false}
     />
   );
@@ -86,9 +142,9 @@ const matchPart: Partial<Record<Picture, RegExp>> = {
   battery: /^battery( [12])?( \(|$)/i,
   power: /^battery( [12])?( \(|$)/i,
   limit: /^battery( [12])?( \(|$)/i,
-  screen: /^display(\/Multi-Touch)?( connector)?$/i,
-  display: /^display(\/Multi-Touch)?( connector)?$/i,
-  glass: /^display$|^back glass$/i,
+  screen: /^(inner |outer )?display(\/Multi-Touch)?( connector)?$/i,
+  display: /^(inner |outer )?display(\/Multi-Touch)?( connector)?$/i,
+  glass: /^(inner |outer )?display$|^back glass$/i,
   speaker: /^(top |bottom )?speaker$/i,
   mic: /microphones?$/i,
   haptic: /^taptic engine$/i,
@@ -187,6 +243,8 @@ export function Lightbox({
     }
   }, [fig.image, selected, part]);
   const label = fig.title[l];
+  const facts =
+    (fig.mode === "model" || fig.mode === "photo") && modelFacts(model);
   const n = (v: number) => (l ? urNumber(v) : v);
   function goTo(next: number) {
     // Printed numbers vary between views. Follow a named part only when
@@ -351,6 +409,25 @@ export function Lightbox({
             </div>
           )}
         </div>
+        {facts && (
+          <div className="photo-specs">
+            <span dir="ltr">
+              {facts.display}
+              <i />
+              {facts.chip}
+              <i />
+              {device(model).port}
+            </span>
+            <a
+              href={facts.guide}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={model + " · iFixit"}
+            >
+              <bdi>iFixit</bdi> <ArrowUpRight size={15} />
+            </a>
+          </div>
+        )}
         {figures.length > 1 && (
           <div
             className="figure-tabs"
@@ -424,17 +501,36 @@ export function Diagram({
   const inside = figures.findIndex((figure) =>
     figure.image.startsWith("inside-"),
   );
-  const first = !pic && inside >= 0 ? inside : 0;
+  const [view, pickView] = useState<Pose>();
+  const preferred =
+    view === "front"
+      ? ["cover", "finish", "pair"]
+      : view === "back"
+        ? ["rear", "edge", "detail", "finish", "pair"]
+        : view === "exploded"
+          ? ["layersInner", "layers", "inside"]
+          : ["inside"];
+  // Preserve symptom-specific instructions. Only a deliberate change of
+  // angle on the overview should override the default internal diagram.
+  const first = pic
+    ? 0
+    : (preferred
+        .map((key) => figures.findIndex((f) => f.image.startsWith(key + "-")))
+        .find((i) => i >= 0) ?? 0);
   const preview = figures[first];
   const count = l ? urNumber(figures.length) : figures.length;
   const title =
-    preview.mode === "map"
+    !pic && view && view !== "inside"
       ? l
-        ? "اندر دیکھیں"
-        : "See inside"
-      : l
-        ? "تفصیل دیکھیں"
-        : "View details";
+        ? "تصاویر دیکھیں"
+        : "View photos"
+      : preview.mode === "map"
+        ? l
+          ? "اندر دیکھیں"
+          : "See inside"
+        : l
+          ? "تفصیل دیکھیں"
+          : "View details";
   const summary = preview.video
     ? l
       ? "ویڈیو اور تصاویر"
@@ -471,7 +567,14 @@ export function Diagram({
           <Maximize2 size={15} aria-hidden="true" />
         </button>
       </div>
-      <Spatial d={d} l={l} pic={pic} issue={issue} start={start} />
+      <Spatial
+        d={d}
+        l={l}
+        pic={pic}
+        issue={issue}
+        start={start}
+        onView={pickView}
+      />
       <div className="inspect-note">
         {pic === "restart" && figures[0].video ? (
           <button className="clip-button" onClick={() => show(0)}>

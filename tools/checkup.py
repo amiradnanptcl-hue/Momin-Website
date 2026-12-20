@@ -82,7 +82,7 @@ def run(b, width, urdu):
     click(".atlas-header .sheet-dismiss")
     for pose in ["front","back","inside","exploded"]:
         click(f'.pose-tabs [data-view="{pose}"]')
-        expect(loc(".render-still")).to_have_attribute("src", f'/checkup/spatial/301047-{pose}.webp')
+        expect(loc(".render-still")).to_have_attribute("src", f'/checkup/spatial/301047-{pose}.webp?v=studio2')
     click('.part-pin[data-part="battery"]')
     click(".part-jump")
     expect(loc(".spatial-view")).to_have_attribute("data-pose", "inside")
@@ -196,6 +196,24 @@ def run(b, width, urdu):
     expect(loc(".enquiry textarea")).to_have_value("Existing draft")
     expect(loc(".enquiry select").first).to_have_value("iPhone 14 Pro")
     click(".close")
+    # Select each Duo angle and open the same subject in the gallery.
+    if loc(".check-close").count():
+        click(".check-close")
+    choose("iPhone Duo")
+    for pose, key in [("front", "cover"), ("back", "rear"),
+                      ("inside", "inside"), ("exploded", "layersInner")]:
+        click(f'.pose-tabs [data-view="{pose}"]')
+        click(".expand-figure")
+        expect(loc(".figure-tabs button")).to_have_count(11)
+        if pose in ("front", "back"):
+            expect(loc(".atlas-scroll svg image").last).to_have_attribute(
+                "href", f"/checkup/{key}-301318.webp")
+            expect(loc(".photo-specs a")).to_have_attribute(
+                "href", "https://www.ifixit.com/Device/iPhone_Duo")
+        else:
+            expect(loc(".atlas-scroll img")).to_have_attribute(
+                "src", f"/checkup/{key}-301318.webp")
+        click(".atlas-header .sheet-dismiss")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     print("passed", b.browser_type.name, width, "ur" if urdu else "en", flush=True)

@@ -1,3 +1,4 @@
+import { modelFacts, views } from "./catalog";
 import chapters from "./chapters.json";
 import locators from "./plates.json";
 import maps from "./maps.json";
@@ -9,7 +10,7 @@ export type Figure = {
   image: string;
   title: Copy;
   source: string;
-  mode: "model" | "part" | "map" | "example" | "video";
+  mode: "photo" | "model" | "part" | "map" | "example" | "video";
   parts?: string[];
   video?: string;
 };
@@ -72,6 +73,16 @@ const mapTitles: Record<string, Copy> = {
   layers: ["Exploded view", "پرزوں کا خاکہ"],
   layersBack: ["Rear assembly", "پچھلی اسمبلی"],
   layersInner: ["Inner display", "اندرونی اسکرین"],
+};
+const photoTitle: Record<string, Copy> = {
+  cover: ["Cover display", "بیرونی اسکرین"],
+  rear: ["Back", "پچھلا حصہ"],
+  hinge: ["Hinge", "قبضہ"],
+  open: ["Inner screen", "اندرونی اسکرین"],
+  detail: ["Camera detail", "کیمرے کا کلوز اپ"],
+  angle: ["Side profile", "پہلو سے منظر"],
+  edge: ["Back & side", "پیچھے اور پہلو سے"],
+  finish: ["Front & back", "سامنے اور پیچھے سے"],
 };
 export const defaultPhone = device("iPhone 16 Pro");
 export const sourceFor = (id: number | string) => support + id;
@@ -199,6 +210,17 @@ export function guideFigures(
     source: sourceFor("docs/iphone/" + code),
     title: ["Exterior", "بیرونی شکل"],
   };
+  const more = views[code] ?? (modelFacts(ref.name) ? ["finish"] : []);
+  const studio: Figure[] = more.map((view) => ({
+    image: view + "-" + code,
+    title: photoTitle[view],
+    source: ref.duo
+      ? "https://www.apple.com/iphone-duo/"
+      : view === "finish"
+        ? "https://www.apple.com/iphone/compare/"
+        : product.source,
+    mode: "photo",
+  }));
   const sheets = maps[String(code) as keyof typeof maps] ?? [];
   const inside: Figure[] = sheets.map((group) => ({
     image: group.key + "-" + code,
@@ -207,7 +229,8 @@ export function guideFigures(
     mode: "map",
     source: sourceFor(library["Internal View"]),
   }));
-  if (!pic || pic === "guide" || pic === "hazard") return [product, ...inside];
+  if (!pic || pic === "guide" || pic === "hazard")
+    return [product, ...inside, ...studio];
   const action = reference(ref, pic, id);
   if (action) photos.push(action);
   const relevant = (id && subjects[id]) || [];
@@ -238,7 +261,7 @@ export function guideFigures(
   // keep their exterior photograph and any relevant Apple article example.
   return [
     ...new Map(
-      [...photos, ...inside, product].map((p) => [p.image, p]),
+      [...photos, ...inside, product, ...studio].map((p) => [p.image, p]),
     ).values(),
   ];
 }

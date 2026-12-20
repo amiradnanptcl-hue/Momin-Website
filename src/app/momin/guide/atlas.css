@@ -314,6 +314,7 @@
   place-items: center;
   width: 37px;
   height: 37px;
+  overflow: hidden;
   background: #f6f4f2;
   border-radius: 6px;
   padding: 2px;
@@ -477,6 +478,38 @@
 }
 .atlas-view[data-kind="model"] {
   background: radial-gradient(ellipse, #654835, #2a2120 50%, #090c0d);
+}
+.photo-specs,
+.photo-specs span,
+.photo-specs a {
+  display: flex;
+  align-items: center;
+}
+.photo-specs {
+  flex: none;
+  justify-content: space-between;
+  gap: 6px;
+  padding-inline: clamp(12px, 3vw, 28px);
+  background: #222424;
+  color: #f4f3ef;
+  font-size: clamp(12px, 3.25vw, 15px);
+  font-variant-numeric: tabular-nums;
+}
+.photo-specs span {
+  flex-wrap: wrap;
+  gap: clamp(5px, 1.6vw, 11px);
+}
+.photo-specs i {
+  background: #ff763f;
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+}
+.photo-specs a {
+  gap: 4px;
+  min-height: 44px;
+  color: #ffae82;
+  font-weight: 640;
 }
 .atlas-scroll {
   overflow: auto;

@@ -1,40 +1,18 @@
 import type { Points } from "./rig";
 import { profile } from "./profiles";
 
-// One landscape texture, sampled on both sides of the moving hinge.
-function innerDisplay() {
-  const screen = document.createElement("canvas");
-  screen.width = 768;
-  screen.height = 540;
-  const g = screen.getContext("2d")!;
-  const sky = g.createLinearGradient(0, 0, 100, 540);
-  sky.addColorStop(0, "#092642");
-  sky.addColorStop(0.54, "#7fb9db");
-  sky.addColorStop(0.82, "#ffe5c3");
-  g.fillStyle = sky;
-  g.fillRect(0, 0, 768, 540);
-  for (let i = 0; i < 7; i++) {
-    const y = 268 + i * 38;
-    const slope = g.createLinearGradient(0, y - 65, 35, y + 88);
-    slope.addColorStop(0, i < 3 ? "#f9ead5" : "#ffc071");
-    slope.addColorStop(0.32, i < 3 ? "#72645c" : "#854724");
-    slope.addColorStop(1, "#100f18");
-    g.fillStyle = slope;
-    g.beginPath();
-    for (let x = 0; x <= 768; x += 2) {
-      const wave = Math.sin(x / 122 + i * 3.6);
-      const peak =
-        i < 3
-          ? Math.abs(Math.sin(x / 45 + i) * Math.cos(x / 67)) * 53 +
-            4 * Math.sin(x * 0.33)
-          : 0;
-      g.lineTo(x, y + 54 * wave - peak);
-    }
-    g.lineTo(768, 540);
-    g.lineTo(0, 540);
-    g.fill();
-  }
-  return screen;
+// The same Star White landscape as the product gallery, mapped across the
+// fold. Decode it once per selected Duo, never during an animation frame.
+export async function loadDuo(
+  canvas: HTMLCanvasElement,
+  atlas: HTMLImageElement,
+  base = "/checkup/",
+) {
+  const display = new Image();
+  if (base.startsWith("https://")) display.crossOrigin = "anonymous";
+  display.src = base + "pair-301318.webp?v=hd1";
+  await display.decode();
+  return makeDuo(canvas, atlas, display);
 }
 
 const ease = (x: number) => {
@@ -44,9 +22,12 @@ const ease = (x: number) => {
 
 // Apple lists 164.6 × 117.8 × 5.2 mm open. The profile holds the closed dimensions.
 // Both the poster baker and the live orbit use these same orthographic planes.
-export function makeDuo(canvas: HTMLCanvasElement, atlas: HTMLImageElement) {
+function makeDuo(
+  canvas: HTMLCanvasElement,
+  atlas: HTMLImageElement,
+  display: HTMLImageElement,
+) {
   const g = canvas.getContext("2d")!;
-  const display = innerDisplay();
   const { h, z } = profile("iPhone Duo");
   const w = 164.6 / 2,
     thick = 5.2;
@@ -56,10 +37,10 @@ export function makeDuo(canvas: HTMLCanvasElement, atlas: HTMLImageElement) {
     (color, i) => metal.addColorStop(i / 5, color),
   );
 
-  return function render(yaw = 0, pitch = 0, time = 1) {
+  return function render(yaw = 0, pitch = 0, time = 1, inside = false) {
     const unfold = ease((time - 0.06) / 0.4);
     // Hold the fully open screen for a beat before the layers separate.
-    const spread = ease((time - 0.65) / 0.33);
+    const spread = inside ? 0 : ease((time - 0.65) / 0.33);
     const angle = Math.PI * (1 - unfold);
     const swivel = Math.sin(angle);
     const ry = 0.21 - 0.37 * unfold - 0.86 * spread - 0.22 * swivel + yaw;
@@ -147,9 +128,19 @@ export function makeDuo(canvas: HTMLCanvasElement, atlas: HTMLImageElement) {
         plane(x, 0, -gap, a);
         rect(w - 1, h - 1, corners, "#282830");
         tile(2);
-        if (!left) {
+        if (left) {
           plane(x, h / 2 - 1, -gap, a);
           rect(11, 2.4, 1, "#0c0c10");
+        } else {
+          // Only the outer display side has a port. The other bottom
+          // edge holds the speaker and Taptic Engine.
+          plane(x, h / 2 - 7, -gap, a);
+          rect(52, 12, 2, "#16161b");
+          rect(32, 9, 1, "#34353b");
+          for (let i = -2; i <= 2; i++) {
+            plane(x + i * 2.2, h / 2 - 3, -gap, a);
+            rect(1, 0.6, 0.25, "#cdad68");
+          }
         }
       } else {
         plane(x, 0, -gap - thick, a, true);
@@ -174,10 +165,10 @@ export function makeDuo(canvas: HTMLCanvasElement, atlas: HTMLImageElement) {
       g.clip();
       g.drawImage(
         display,
-        left ? 0 : 384,
-        0,
-        384,
-        540,
+        left ? 315 : 617,
+        268,
+        302,
+        467,
         -w / 2 + 0.8,
         -h / 2 + 2.3,
         w - 1.6,
@@ -196,6 +187,60 @@ export function makeDuo(canvas: HTMLCanvasElement, atlas: HTMLImageElement) {
     }
     g.resetTransform();
     g.clearRect(0, 0, canvas.width, canvas.height);
+    // The outer-display half carries the second cell and the USB-C board.
+    // The camera half houses the logic board, rear cameras and first cell.
+    function cells(offset: number) {
+      plane(-w / 2 + 12, -8 + offset, 39 * spread);
+      g.scale(1.18, 1.15);
+      tile(3);
+      plane(w / 2, offset, 39 * spread);
+      tile(3);
+    }
+    function circuits() {
+      plane(w / 2, 0, 20 * spread);
+      tile(4);
+      tile(5, 300);
+      plane(-w + 7, 0, 18 * spread);
+      g.scale(0.52, 1.23);
+      g.translate(-27, 13);
+      tile(4);
+    }
+    function spine() {
+      plane(0, 0, 0);
+      rect(3.2, h - 4, 1, metal);
+      for (const y of [-38, -28, 28, 38]) {
+        plane(0, y, 1);
+        rect(8, 3, 0.5, "#242326");
+        rect(5, 0.55, 0.2, "#c19a67");
+      }
+    }
+    function markers(list: [keyof Points, number, number, number][]) {
+      if (time !== 1 || yaw || pitch) return;
+      const anchors: Points = {};
+      for (const [key, x, y, d] of list) {
+        const [u, v] = point(x, y, d);
+        anchors[key] = [
+          Math.round((u * 10000) / canvas.width) / 100,
+          Math.round((v * 10000) / canvas.height) / 100,
+        ];
+      }
+      return anchors;
+    }
+    if (inside) {
+      half(false);
+      half(true);
+      spine();
+      if (front) {
+        cells(0);
+        circuits();
+      }
+      return markers([
+        ["battery", -37, 6, 0],
+        ["lens", w / 2 - 28, -44, 0],
+        ["board", 68, -11, 0],
+        ["port", -w / 2, h / 2 - 3, 0],
+      ]);
+    }
     if (!spread) {
       half(false);
       panel(false);
@@ -218,18 +263,10 @@ export function makeDuo(canvas: HTMLCanvasElement, atlas: HTMLImageElement) {
       () => {
         half(false);
         half(true);
-        plane(0, 0, 0);
-        rect(2, h - 4, 1, metal);
+        spine();
       },
-      () => {
-        plane(w / 2, 0, 20 * spread);
-        tile(4);
-        tile(5, 300);
-      },
-      () => {
-        plane(-8, 10 * spread, 39 * spread);
-        tile(3);
-      },
+      circuits,
+      () => cells(4 * spread),
       () => {
         panel(false);
         panel(true);
@@ -237,22 +274,12 @@ export function makeDuo(canvas: HTMLCanvasElement, atlas: HTMLImageElement) {
     ];
     if (!front) layers.reverse();
     for (const draw of layers) draw();
-    // The interactive controls use the resting projection, never moving pins.
-    if (time !== 1 || yaw || pitch) return;
-    const anchors: Points = {};
-    for (const [key, x, y, d] of [
+    return markers([
       ["screen", -29, -8, 108],
-      ["battery", -25, 14, 39],
-      ["board", 65, 0, 20],
-      ["lens", w / 2 - 28, -40, -97],
-      ["port", w / 2, h / 2 - 1, 0],
-    ] as const) {
-      const [u, v] = point(x, y, d);
-      anchors[key] = [
-        Math.round((u * 10000) / canvas.width) / 100,
-        Math.round((v * 10000) / canvas.height) / 100,
-      ];
-    }
-    return anchors;
+      ["battery", 30, 16, 39],
+      ["board", 65, -18, 20],
+      ["lens", w / 2 - 28, -44, -97],
+      ["port", -w / 2, h / 2 - 1, 0],
+    ]);
   };
 }

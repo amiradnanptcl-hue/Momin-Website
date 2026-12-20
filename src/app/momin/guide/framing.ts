@@ -2,16 +2,15 @@ import anchors from "./points.json";
 import type { Pose, Spot, Points } from "./rig";
 import type { Picture } from "./paths";
 
-// Keep the Duo's poster and texture sheet on the same revision. Older
-// cached assets use folded proportions and don't line up with the open pins.
-const hingeRevision = (id: number) => (id === 301318 ? "?v=hinge-1" : "");
+// Keep the Duo and all refreshed phones on the same atlas, poster and marker revision.
+const revision = (id: number) =>
+  id >= 300239 && id <= 301318 && id !== 300865 ? "?v=studio2" : "";
 
 export const renderPath = (id: number, pose: Pose) =>
-  `/checkup/spatial/${id}-${pose}.webp` +
-  (pose === "exploded" ? hingeRevision(id) : "");
+  `/checkup/spatial/${id}-${pose}.webp` + revision(id);
 
 export const turnPath = (id: number) =>
-  `/checkup/turn/${id}.webp` + hingeRevision(id);
+  `/checkup/turn/${id}.webp` + revision(id);
 
 export const partPositions = (id: number, pose: Pose): Points =>
   (anchors as Record<string, Partial<Record<Pose, Points>>>)[id]?.[pose] ?? {};

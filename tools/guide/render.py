@@ -41,27 +41,30 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(
         executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"),
         args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
+    page = browser.new_page()
+    page.route('https://studio.test/**', lambda r: r.fulfill(path=out.parent / r.request.url.split('/')[-1].split('?')[0], headers={'Access-Control-Allow-Origin':'*'}))
+    page.set_content('<canvas width="1092" height="700" id="screenCanvas"></canvas>')
+    page.add_script_tag(content=bundle)
+    page.evaluate("window.studio = lab.createStudio(screenCanvas); void 0")
     for name in names:
         code = catalog[name]["docs"][0]
-        page = browser.new_page()
-        page.set_content('<canvas width="1092" height="700" id="screenCanvas"></canvas>')
-        page.add_script_tag(content=bundle)
-        page.evaluate("(name) => { window.rig = lab.makeRig(screenCanvas, name) }", name)
+        page.evaluate("async ([name,id]) => { window.rig = lab.makeRig(screenCanvas, name, await lab.screenImage(id, 'https://studio.test/'), studio) }", [name,code])
         views = {}
         for pose, keys in poses.items():
-            if name == "iPhone Duo" and pose == "exploded":
+            if name == "iPhone Duo" and pose in ("exploded", "inside"):
                 page.add_script_tag(content=fold)
                 sheet = (out.parent / "turn" / f"{code}.webp").read_bytes()
-                anchors, pixels = page.evaluate("""async data => {
+                anchors, pixels = page.evaluate("""async ([data, inside]) => {
                     const atlas = new Image();
                     atlas.src = 'data:image/webp;base64,' + data;
                     await atlas.decode();
                     const canvas = document.createElement('canvas');
                     canvas.width = screenCanvas.width;
                     canvas.height = screenCanvas.height;
-                    return [hinge.makeDuo(canvas, atlas)(),
+                    const render = await hinge.loadDuo(canvas, atlas, "https://studio.test/");
+                    return [render(0,0,1,inside),
                         canvas.toDataURL("image/webp",.92).split(",")[1]];
-                }""", base64.b64encode(sheet).decode())
+                }""", [base64.b64encode(sheet).decode(), pose == "inside"])
             else:
                 anchors, pixels = page.evaluate("""pose => [
                     rig.render(pose),screenCanvas.toDataURL("image/webp",.92).split(",")[1]
@@ -71,7 +74,6 @@ with sync_playwright() as pw:
             (out / f"{code}-{pose}.webp").write_bytes(image)
             views[pose] = {k: v for k, v in anchors.items() if k in keys}
         page.evaluate("rig.dispose()")
-        page.close()
         points[str(code)] = views
         print(name, flush=True)
     browser.close()

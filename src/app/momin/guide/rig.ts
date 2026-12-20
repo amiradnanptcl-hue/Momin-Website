@@ -1,3 +1,5 @@
+import { type ScreenImage, screenImage } from "./display";
+export { screenImage };
 import { projection } from "./projection";
 import { studioLights } from "../lighting";
 import * as T from "three";
@@ -88,7 +90,7 @@ function display(hue: number) {
     c.fillRect(0, 0, 512, 1080);
   });
 }
-export function hardware(name: string) {
+export function hardware(name: string, image?: ScreenImage) {
   const d = device(name),
     { w, h, z, layout, finish, hue } = profile(name);
   const a = w / 2,
@@ -312,7 +314,7 @@ export function hardware(name: string) {
       Math.PI / 2,
     );
   };
-  if (d.top || d.duo) {
+  if (d.top) {
     slab(
       shell,
       ti,
@@ -333,7 +335,7 @@ export function hardware(name: string) {
   }
   if (d.duo) {
     for (const [i, key] of (["up", "down"] as const).entries()) {
-      const x = -a * 0.47 + 18 + 12 * i;
+      const x = -a * 0.47 + 13 * i;
       slab(shell, ti, 10, 3, 0.97, 1.4, x, b, 0, 0.22, Math.PI / 2);
       pins[key] = [shell, x, b, 0];
     }
@@ -347,8 +349,7 @@ export function hardware(name: string) {
     pins.up = [shell, a, vy, 0];
     pins.down = [shell, a, vy - 16, 0];
   }
-  if (d.year >= 2024 && !d.name.endsWith("e") && !d.duo)
-    sideButton(-a, 25 - b, 16);
+  if (d.year >= 2024 && !d.name.endsWith("e")) sideButton(-a, 25 - b, 16);
   const dock = d.port === "USB-C" ? 9.47 : d.port === "Lightning" ? 7.6 : 23;
   const dh = d.port === "USB-C" ? 3.45 : d.port === "Lightning" ? 2.66 : 3.6;
   for (const [i, m] of [polish, alu, seal].entries())
@@ -403,7 +404,13 @@ export function hardware(name: string) {
     sh = h - (d.home ? 35 : 2 * border);
   slab(panel, ink, w - 0.72, h - 0.72, 1.38, round - 0.38, 0, 0, 0, 0.34);
   slab(panel, seal, w - 1.62, h - 1.62, 0.22, round - 0.72, 0, 0, 0.67);
-  face(panel, display(hue), sw, sh, d.home ? 0.4 : round - border, 0, 0, 0.81);
+  const wallpaper = image
+    ? surface(image.region[2], image.region[3], (ctx) => {
+        const [x, y, width, height] = image.region;
+        ctx.drawImage(image.img, x, y, width, height, 0, 0, width, height);
+      })
+    : display(hue);
+  face(panel, wallpaper, sw, sh, d.home ? 0.4 : round - border, 0, 0, 0.81);
   if (d.home) {
     disc(panel, polish, 5.48, 0.28, 0, 8.9 - b, 0.82);
     disc(panel, ink, 5.05, 0.34, 0, 8.9 - b, 0.9);
@@ -412,6 +419,13 @@ export function hardware(name: string) {
     if (!old) disc(panel, lens, 1.25, 0.24, -10, b - 9, 0.86);
     pins.home = [panel, 0, 8.9 - b, 1];
     pins.sensor = [panel, 0, b - 9, 1];
+  } else if (image) {
+    pins.sensor = [
+      panel,
+      d.duo ? a - 7.6 : 0,
+      b - border - (d.island || d.duo ? 5 : 2),
+      1,
+    ];
   } else {
     const wide = d.island ? 20 : d.year >= 2021 ? 27 : 34;
     const y = b - border - (d.island ? 5 : 2);
@@ -470,27 +484,25 @@ export function hardware(name: string) {
     dy = radius + (shelf ? 6.6 : 5.6);
   const cx = -a + dx,
     cy = b - dy;
-  const pair =
-    layout === "pair" ||
-    layout === "stack" ||
-    layout === "pill" ||
-    layout === "fold";
+  const pair = layout === "pair" || layout === "stack" || layout === "pill";
   const cams = [[cx, cy]];
   if (pair || pro) cams.push([cx, cy - spacing]);
   if (pro) cams.push([cx + spacing * 0.91, cy - spacing * 0.5]);
   if (layout === "diagonal")
     cams.push([cx + spacing * 0.9, cy - spacing * 0.91]);
-  if (layout === "wide") cams.push([cx + spacing, cy]);
-  const baseW = shelf
-    ? w - 8
-    : pro || layout === "stack" || layout === "diagonal"
-      ? spacing + radius * 2 + 5
-      : layout === "wide"
-        ? spacing + 2 * radius + 3
-        : 2 * radius + 4;
+  if (layout === "wide" || d.duo) cams.push([cx + spacing, cy]);
+  const baseW = d.duo
+    ? 51
+    : shelf
+      ? w - 8
+      : pro || layout === "stack" || layout === "diagonal"
+        ? spacing + radius * 2 + 5
+        : layout === "wide"
+          ? spacing + 2 * radius + 3
+          : 2 * radius + 4;
   const baseH =
-    layout === "air"
-      ? 26
+    layout === "air" || d.duo
+      ? 24
       : layout === "wide" || cams.length === 1
         ? radius * 2 + 4
         : spacing + radius * 2 + 5;
@@ -502,7 +514,7 @@ export function hardware(name: string) {
       baseH,
       1.77,
       Math.min(10, baseH * 0.48),
-      shelf ? 0 : cx - radius - 2 + baseW * 0.5,
+      d.duo ? 4 - a + baseW / 2 : shelf ? 0 : cx - radius - 2 + baseW * 0.5,
       cy + radius + 2.4 - baseH * 0.5,
       1.55,
       0.58,
@@ -540,11 +552,13 @@ export function hardware(name: string) {
     if (i === 0) pins.lens = [glass, x, y, k + 2.5];
   }
   if (!old) {
-    const x = shelf
-        ? a - 12
-        : layout === "wide"
-          ? cx + 2 * spacing
-          : cx + spacing * 0.96,
+    const x = d.duo
+        ? cx + 2 * spacing
+        : shelf
+          ? a - 12
+          : layout === "wide"
+            ? cx + 2 * spacing
+            : cx + spacing * 0.96,
       y = layout === "diagonal" ? cy : pro ? cy + 4 : cy;
     disc(glass, polish, 3.2, 1, x, y, 2.42);
     disc(glass, mat(0xffe4c9, 0.08, 0.38), 2.86, 0.8, x, y, 2.62);
@@ -552,14 +566,17 @@ export function hardware(name: string) {
       disc(glass, ink, 3.15, 0.56, x, cy - spacing - 3, 2.62);
   }
   // Component families. These views teach location, not a disassembly sequence.
-  const cellWidth = d.duo ? w * 0.41 : w * 0.592;
-  const cellHeight = d.duo ? h * 0.45 : h * (d.home ? 0.65 : 0.563);
+  const cellWidth = d.duo ? w * 0.65 : layout === "air" ? w * 0.82 : w * 0.592;
+  const cellHeight = d.duo
+    ? h * 0.56
+    : h * (d.home ? 0.65 : layout === "air" ? 0.65 : 0.563);
   const cellX = -a + cellWidth * 0.5 + 5,
     cellY = d.home ? -4 : -10;
-  const bx = a - w * 0.161 - 1,
-    by = 4,
-    bw = 0.218 * w,
-    bh = 0.66 * h;
+  const compact = d.duo || layout === "air" || layout === "shelf";
+  const bx = a - w * (layout === "air" ? 0.31 : 0.161) - 1,
+    by = compact ? b - (layout === "air" ? 16 : 28) : 4,
+    bw = (layout === "air" ? 0.48 : 0.218) * w,
+    bh = compact ? (layout === "air" ? 19 : 44) : 0.66 * h;
   const base = hs + 0.55;
   const tray = layer();
   // Flex cables, shields, retaining screws and test pads.
@@ -605,7 +622,7 @@ export function hardware(name: string) {
   );
   const foil = surface(400, 820, (c) => {
     const fill = c.createLinearGradient(0, 0, 480, 720);
-    const silver = d.name === "iPhone 16 Pro" || d.name === "iPhone 16";
+    const silver = d.duo || layout === "air" || d.name === "iPhone 16 Pro";
     for (const [x, col] of (silver
       ? [
           [0, "#aaa599"],
@@ -649,19 +666,6 @@ export function hardware(name: string) {
     cellY,
     1.26,
   );
-  if (d.duo)
-    slab(
-      battery,
-      dark,
-      cellWidth - 2,
-      cellHeight,
-      2.3,
-      2.2,
-      -cellX,
-      cellY,
-      0,
-      0.6,
-    );
   if (pro && !d.duo)
     slab(
       battery,
@@ -810,9 +814,15 @@ export function createStudio(canvas: HTMLCanvasElement) {
   light(0xffc995, 1, 1, -4, 1);
   return { renderer, camera, scene, environment };
 }
-export function makeRig(canvas: HTMLCanvasElement, name: string) {
-  const { renderer, camera, scene, environment } = createStudio(canvas);
-  const rig = hardware(name);
+export function makeRig(
+  canvas: HTMLCanvasElement,
+  name: string,
+  image?: ScreenImage,
+  shared?: ReturnType<typeof createStudio>,
+) {
+  const { renderer, camera, scene, environment } =
+    shared ?? createStudio(canvas);
+  const rig = hardware(name, image);
   const { group, glass, panel, battery, board, coil, eye, base, w, h, z } = rig;
   scene.add(group);
   // Keep the projection shared by photo fallbacks, tap targets and the 3D canvas.
@@ -886,8 +896,11 @@ export function makeRig(canvas: HTMLCanvasElement, name: string) {
       if ("map" in mat && mat.map instanceof T.Texture) mat.map.dispose();
       mat.dispose();
     }
-    environment.dispose();
-    renderer.dispose();
+    scene.remove(group);
+    if (!shared) {
+      environment.dispose();
+      renderer.dispose();
+    }
   }
   return { render, dispose };
 }

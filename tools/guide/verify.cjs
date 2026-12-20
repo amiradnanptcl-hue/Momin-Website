@@ -23,6 +23,7 @@ const { device, modelNames } = require(base + "device"),
   { symptomFrame } = require(base + "framing"),
   { partTitle } = require(base + "chapterNames"),
   { guideFigures } = require(base + "artwork");
+const { modelFacts } = require(base + "catalog");
 const assets = require("./image-sources.json"),
   numbers = require(base + "numbers.json"),
   chapters = require(base + "chapters.json"),
@@ -137,6 +138,13 @@ for (const name of modelNames) {
       );
       assert.ok(assets[f.image + ".webp"], f.image);
       if (f.mode === "model") assert.equal(f.image, "pair-" + id);
+      if (f.mode === "photo") {
+        assert.ok(f.image.endsWith("-" + id), name);
+        assert.ok(assets["thumb-" + f.image + ".webp"], f.image);
+        assert.ok(
+          modelFacts(name)?.guide.startsWith("https://www.ifixit.com/Device/"),
+        );
+      }
       if (f.mode === "part")
         assert.ok(
           Object.values(pages).includes(Number(f.image.slice(4))),
@@ -161,6 +169,35 @@ for (const name of modelNames) {
     }
   }
   validate();
+  if (d.year >= 2024) {
+    const gallery = guideFigures(d, undefined, undefined, partTitle);
+    assert.ok(
+      gallery.some((f) => f.mode === "photo" && !f.image.startsWith("finish-")),
+      name + " needs a dedicated detail photograph",
+    );
+  }
+  if (d.duo) {
+    const photos = guideFigures(d, undefined, undefined, partTitle);
+    for (const key of [
+      "cover",
+      "rear",
+      "hinge",
+      "open",
+      "detail",
+      "inside",
+      "insideBack",
+      "layers",
+      "layersInner",
+      "layersBack",
+    ])
+      assert.ok(
+        photos.some((photo) => photo.image === key + "-" + id),
+        key,
+      );
+    const { battery, board, port } = points[id].inside;
+    assert.ok(battery[0] < 50 && port[0] < 50 && board[0] > 50);
+    assert.ok(photos.length >= 11 && modelFacts(name).display.includes("/"));
+  }
   for (const p of paths(d)) {
     const frame = symptomFrame(id, p.id);
     assert.ok(frame, "Missing symptom image or part for " + name + " " + p.id);

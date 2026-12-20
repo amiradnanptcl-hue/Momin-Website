@@ -128,7 +128,9 @@ export function createOrbit(
       const mod = await import("./rig");
       if (disposed || gl.isContextLost()) throw Error("Context unavailable");
       el.dataset.renderer = "webgl";
-      return { el, driver: mod.makeRig(el, name) };
+      const screen = await mod.screenImage(id);
+      if (disposed || gl.isContextLost()) throw Error("Context unavailable");
+      return { el, driver: mod.makeRig(el, name, screen) };
     }
     el.dataset.renderer = "layers";
     return { el, driver: await makeTurntable(el, name, id, home) };
