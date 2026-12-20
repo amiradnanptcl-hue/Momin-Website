@@ -1,3 +1,5 @@
+import { asset } from "./photoUrl";
+
 // Content bounds in the original product plates. The bezel, cameras and
 // buttons belong to the mesh. The display uses the same photo as the gallery.
 const samples: Record<number, [string, number, number, number, number]> = {
@@ -37,7 +39,7 @@ export async function screenImage(id: number, base = "/checkup/") {
   const [key, ...region] = samples[id];
   const img = new Image();
   if (base.startsWith("https://")) img.crossOrigin = "anonymous";
-  img.src = base + key + "-" + id + ".webp" + (key === "pair" ? "?v=hd1" : "");
+  img.src = asset(key + "-" + id, base);
   await img.decode();
   return { img, region };
 }

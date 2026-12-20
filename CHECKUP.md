@@ -33,7 +33,7 @@ All 55 gallery exteriors use 960 or 1,000 pixel originals, encoded as local WebP
 
 - [GSMArena phone catalog](https://www.gsmarena.com/apple-phones-48.php) and [iFixit device guides](https://www.ifixit.com/Device/iPhone) provide independent cross-checks for the iPhone 16, 17, Air and 18 families. Compare diagonal, chipset, port and camera positions against the actual product, especially when two sizes share artwork. The iFixit links are external references. Selecting a model does not contact a third party.
 - For the Duo, compare the [rear and cover photos](https://www.gsmarena.com/apple_iphone_duo_fold-pictures-13804.php), [iFixit component identification](https://www.ifixit.com/Teardown/iPhone+Duo+Chip+ID/245251), [dimensions and buttons](https://www.apple.com/iphone-duo/specs/) and [assembly diagrams](https://support.apple.com/en-us/127676). The two separate screen sizes refer to the outer and inner displays respectively.
-- Product photos come from the Apple product directory, comparison gallery, store and Duo product tour. Each URL is recorded in `tools/guide/image-sources.json`. In `display.ts`, the sample rectangles use pixels in those original images. Recheck them before changing the source. Regenerate both render passes and update the cache revision in `framing.ts` together.
+- Product photos come from the Apple product directory, comparison gallery, store and Duo product tour. Each URL is recorded in `tools/guide/image-sources.json`. In `display.ts`, the sample rectangles use pixels in those original images. Recheck them before changing the source. Regenerate both render passes and update the cache revision in `photoUrl.ts` together.
 
 ## Maintenance
 

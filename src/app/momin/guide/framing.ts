@@ -1,10 +1,11 @@
+import { artworkRevision } from "./photoUrl";
 import anchors from "./points.json";
 import type { Pose, Spot, Points } from "./rig";
 import type { Picture } from "./paths";
 
 // Keep the Duo and all refreshed phones on the same atlas, poster and marker revision.
 const revision = (id: number) =>
-  id >= 300239 && id <= 301318 && id !== 300865 ? "?v=studio2" : "";
+  id >= 300239 && id <= 301318 && id !== 300865 ? artworkRevision : "";
 
 export const renderPath = (id: number, pose: Pose) =>
   `/checkup/spatial/${id}-${pose}.webp` + revision(id);

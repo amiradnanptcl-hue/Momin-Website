@@ -1,3 +1,4 @@
+import { asset } from "./photoUrl";
 import type { Points } from "./rig";
 import { profile } from "./profiles";
 
@@ -10,7 +11,7 @@ export async function loadDuo(
 ) {
   const display = new Image();
   if (base.startsWith("https://")) display.crossOrigin = "anonymous";
-  display.src = base + "pair-301318.webp?v=hd1";
+  display.src = asset("pair-301318", base);
   await display.decode();
   return makeDuo(canvas, atlas, display);
 }

@@ -82,7 +82,8 @@ def run(b, width, urdu):
     click(".atlas-header .sheet-dismiss")
     for pose in ["front","back","inside","exploded"]:
         click(f'.pose-tabs [data-view="{pose}"]')
-        expect(loc(".render-still")).to_have_attribute("src", f'/checkup/spatial/301047-{pose}.webp?v=studio2')
+        assert loc(".render-still").evaluate("img => new URL(img.src).pathname") == f"/checkup/spatial/301047-{pose}.webp"
+        assert loc(".render-still").evaluate("img => new URL(img.src).searchParams.has('v')")
     click('.part-pin[data-part="battery"]')
     click(".part-jump")
     expect(loc(".spatial-view")).to_have_attribute("data-pose", "inside")
