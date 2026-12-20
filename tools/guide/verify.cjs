@@ -141,9 +141,8 @@ for (const name of modelNames) {
       if (f.mode === "photo") {
         assert.ok(f.image.endsWith("-" + id), name);
         assert.ok(assets["thumb-" + f.image + ".webp"], f.image);
-        assert.ok(
-          modelFacts(name)?.guide.startsWith("https://www.ifixit.com/Device/"),
-        );
+        const specs = modelFacts(name);
+        assert.ok(specs?.chip && specs.display, name);
       }
       if (f.mode === "part")
         assert.ok(
@@ -194,6 +193,10 @@ for (const name of modelNames) {
         photos.some((photo) => photo.image === key + "-" + id),
         key,
       );
+    assert.deepEqual(
+      photos.slice(0, 5).map((photo) => photo.title[0]),
+      ["Camera Detail", "Inner Screen", "Hinge", "Back", "Cover Display"],
+    );
     const { battery, board, port } = points[id].inside;
     assert.ok(battery[0] < 50 && port[0] < 50 && board[0] > 50);
     assert.ok(photos.length >= 11 && modelFacts(name).display.includes("/"));

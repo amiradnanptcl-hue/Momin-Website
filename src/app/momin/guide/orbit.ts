@@ -4,7 +4,29 @@ import { makeTurntable } from "./turntable";
 import { profile } from "./profiles";
 
 export type OrbitState =
-  "ready" | "loading" | "closed" | "unfolding" | "turning" | "angled" | "error";
+  | "ready"
+  | "loading"
+  | "closed"
+  | "unfolding"
+  | "revealing"
+  | "turning"
+  | "angled"
+  | "error";
+// Only change the caption at a chapter boundary, never on every frame.
+export type DuoCue = "cover" | "inner" | "camera" | "cells" | "layers";
+const duration: Record<Pose, number> = {
+  front: 1850,
+  back: 2100,
+  inside: 2750,
+  exploded: 4700,
+  port: 0,
+};
+function chapter(pose: Pose, t: number): DuoCue {
+  if (pose === "front") return "cover";
+  if (pose === "back") return "camera";
+  if (pose === "inside") return t < 0.34 ? "inner" : "cells";
+  return t < 0.304 ? "cover" : t < 0.706 ? "inner" : "layers";
+}
 type Renderer = {
   render: (pose: Pose, yaw: number, pitch: number, opening?: number) => void;
   dispose: () => void;
@@ -20,6 +42,7 @@ export function createOrbit(
   initial: Pose,
   overview: boolean,
   notify: (s: OrbitState) => void,
+  caption: (cue?: DuoCue) => void,
 ) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   // One hinged model for both touch and desktop, including the final poster.
@@ -52,7 +75,14 @@ export function createOrbit(
     limitedDevice() ||
     !window.WebGL2RenderingContext;
 
+  let lastCue: DuoCue | undefined;
+  function cue(next?: DuoCue) {
+    if (next === lastCue) return;
+    lastCue = next;
+    caption(next);
+  }
   function update(next: OrbitState) {
+    if (next !== "unfolding" && next !== "revealing") cue();
     if (state === next || disposed) return;
     state = next;
     notify(next);
@@ -73,7 +103,8 @@ export function createOrbit(
     interacted = true;
     pose = next ?? pose;
     settle();
-    if (next === "exploded" && fold && !reduce.matches) void begin(false, true);
+    if (next && fold && overview && !reduce.matches && duration[next])
+      void begin(false, true);
   }
   function release() {
     canvas?.removeEventListener("webglcontextlost", lost);
@@ -146,12 +177,13 @@ export function createOrbit(
     }
   }
   // Keep the still and its hit targets until the first frame has been drawn.
-  async function begin(turning: boolean, unfold = false) {
+  async function begin(turning: boolean, preview = false) {
     cancel();
     const token = generation;
-    if (unfold) update("closed");
+    const intro = preview ? duration[pose] : 0;
+    if (intro) update("closed");
     if (!renderer) {
-      if (!unfold) update("loading");
+      if (!intro) update("loading");
       try {
         const { el, driver } = await load();
         if (disposed || token !== generation) {
@@ -177,9 +209,8 @@ export function createOrbit(
       }
       start ??= time;
       const elapsed = time - start;
-      const intro = unfold ? 3400 : 0;
       const opening = elapsed < intro;
-      if (unfold && !opening && !turning) {
+      if (intro && !opening && !turning) {
         settle();
         return;
       }
@@ -199,7 +230,10 @@ export function createOrbit(
         failure(turning);
         return;
       }
-      update(opening ? "unfolding" : turning ? "turning" : "angled");
+      if (opening) {
+        cue(chapter(pose, elapsed / intro));
+        update(pose === "exploded" ? "unfolding" : "revealing");
+      } else update(turning ? "turning" : "angled");
       if (turning || opening) frame = requestAnimationFrame(paint);
     };
     frame = requestAnimationFrame(paint);

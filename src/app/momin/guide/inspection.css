@@ -261,9 +261,13 @@
   }
 }
 .spatial-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
 }
 .orbit-field {
+  grid-area: 1 / 1;
+  width: 100%;
   position: relative;
   aspect-ratio: 1.56;
   isolation: isolate;
@@ -319,11 +323,12 @@
 .studio .orbit-switch {
   height: 44px;
   width: 44px;
-  position: absolute;
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: right;
   z-index: 2;
   touch-action: manipulation;
-  right: 2.6%;
-  bottom: calc(56px + 2%);
+  margin: 0 2.6% 2% 0;
   border-radius: 50%;
   background: linear-gradient(140deg, #333336e6, #141518e6);
   color: white;
@@ -431,6 +436,17 @@
   place-items: center;
   padding: 5px 10px 8px;
 }
+.duo-caption {
+  color: #ffc8a6;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.1em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duo-caption {
+    animation: inspect-enter 240ms var(--ease);
+  }
+}
 .inspect-note .clip-button {
   gap: 7px;
   font-size: 14px;
@@ -438,10 +454,10 @@
   color: #ffac83;
   font-weight: 620;
 }
+/* Keep the action below the view switcher, clear of every part marker. */
 .part-card {
-  position: absolute;
-  bottom: 67px;
-  inset-inline-start: 3%;
+  width: min(88%, 360px);
+  margin: 9px auto 0;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -456,10 +472,13 @@
   height: 50px;
 }
 .part-card .part-jump {
+  display: flex;
+  flex: 1;
   width: auto;
-  gap: 1px;
-  justify-items: start;
-  min-height: 58px;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 50px;
   text-align: start;
   line-height: 1.28;
 }
@@ -978,8 +997,7 @@
     padding-block: 4px 7px;
   }
   .studio .orbit-switch {
-    bottom: 55px;
-    right: 1.5%;
+    margin: 0 1.5% 0 0;
     background: transparent;
     border: none;
     box-shadow: none;

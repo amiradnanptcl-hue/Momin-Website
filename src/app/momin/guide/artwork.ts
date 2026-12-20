@@ -15,32 +15,32 @@ export type Figure = {
   video?: string;
 };
 const illustrations: Record<string, [number, string, string]> = {
-  usbc: [108805, "USB-C cable", "یو ایس بی سی کیبل"],
-  power: [108805, "Cable & adapter", "کیبل اور چارجر"],
-  lightning: [108805, "Lightning port", "لائٹننگ پورٹ"],
-  "wet-c": [102643, "USB-C alert", "یو ایس بی سی وارننگ"],
-  "wet-l": [102643, "Liquid alert", "نمی کی وارننگ"],
-  heat: [118431, "Temperature alert", "درجۂ حرارت"],
-  battery: [120745, "Battery usage", "بیٹری کا استعمال"],
-  health: [101575, "Battery health", "بیٹری کی حالت"],
-  face: [118243, "Face ID settings", "فیس آئی ڈی"],
-  wifi: [111786, "Wi-Fi settings", "وائی فائی"],
-  signal: [120000, "SOS indicator", "سگنل کی حالت"],
-  sim: [120000, "Mobile data", "موبائل ڈیٹا"],
-  silent: [118432, "Silent switch", "سائلنٹ سوئچ"],
-  qi: [108377, "Qi alignment", "وائرلیس پیڈ"],
-  limit: [108055, "Charge limit", "چارجنگ کی حد"],
-  opt: [108055, "Charging schedule", "چارجنگ شیڈول"],
-  hold: [104949, "Charging on hold", "چارجنگ رکی ہے"],
-  action: [105103, "Side controls", "سائیڈ بٹن"],
-  notch: [105103, "Side buttons", "سائیڈ بٹن"],
-  home: [105103, "Home button", "ہوم بٹن"],
-  duo: [105103, "Button positions", "بٹنوں کی جگہ"],
-  slider: [118259, "Power off", "فون بند کریں"],
-  sliderhome: [118259, "Power off", "فون بند کریں"],
-  slidertop: [118259, "Side button", "سائیڈ بٹن"],
-  oldbuttons: [118259, "Top button", "اوپر والا بٹن"],
-  force: [116940, "Restart sequence", "بٹنوں کی ترتیب"],
+  usbc: [108805, "USB-C Cable", "یو ایس بی سی کیبل"],
+  power: [108805, "Cable & Adapter", "کیبل اور چارجر"],
+  lightning: [108805, "Lightning Port", "لائٹننگ پورٹ"],
+  "wet-c": [102643, "USB-C Alert", "یو ایس بی سی وارننگ"],
+  "wet-l": [102643, "Liquid Alert", "نمی کی وارننگ"],
+  heat: [118431, "Temperature Alert", "درجۂ حرارت"],
+  battery: [120745, "Battery Usage", "بیٹری کا استعمال"],
+  health: [101575, "Battery Health", "بیٹری کی حالت"],
+  face: [118243, "Face ID Settings", "فیس آئی ڈی"],
+  wifi: [111786, "Wi-Fi Settings", "وائی فائی"],
+  signal: [120000, "SOS Indicator", "سگنل کی حالت"],
+  sim: [120000, "Mobile Data", "موبائل ڈیٹا"],
+  silent: [118432, "Silent Switch", "سائلنٹ سوئچ"],
+  qi: [108377, "Qi Alignment", "وائرلیس پیڈ"],
+  limit: [108055, "Charge Limit", "چارجنگ کی حد"],
+  opt: [108055, "Charging Schedule", "چارجنگ شیڈول"],
+  hold: [104949, "Charging On Hold", "چارجنگ رکی ہے"],
+  action: [105103, "Side Controls", "سائیڈ بٹن"],
+  notch: [105103, "Side Buttons", "سائیڈ بٹن"],
+  home: [105103, "Home Button", "ہوم بٹن"],
+  duo: [105103, "Button Positions", "بٹنوں کی جگہ"],
+  slider: [118259, "Power Off", "فون بند کریں"],
+  sliderhome: [118259, "Power Off", "فون بند کریں"],
+  slidertop: [118259, "Side Button", "سائیڈ بٹن"],
+  oldbuttons: [118259, "Top Button", "اوپر والا بٹن"],
+  force: [116940, "Restart Sequence", "بٹنوں کی ترتیب"],
 };
 const subjects: Partial<Record<Picture, string[]>> = {
   battery: ["Battery", "Battery 1", "Battery 2"],
@@ -68,21 +68,21 @@ const subjects: Partial<Record<Picture, string[]>> = {
   hinge: ["Enclosure"],
 };
 const mapTitles: Record<string, Copy> = {
-  inside: ["Internal view", "اندرونی خاکہ"],
-  insideBack: ["Rear internals", "پچھلے پرزے"],
-  layers: ["Exploded view", "پرزوں کا خاکہ"],
-  layersBack: ["Rear assembly", "پچھلی اسمبلی"],
-  layersInner: ["Inner display", "اندرونی اسکرین"],
+  inside: ["Internal View", "اندرونی خاکہ"],
+  insideBack: ["Rear Internals", "پچھلے پرزے"],
+  layers: ["Exploded View", "پرزوں کا خاکہ"],
+  layersBack: ["Rear Assembly", "پچھلی اسمبلی"],
+  layersInner: ["Inner Display", "اندرونی اسکرین"],
 };
 const photoTitle: Record<string, Copy> = {
-  cover: ["Cover display", "بیرونی اسکرین"],
+  cover: ["Cover Display", "بیرونی اسکرین"],
   rear: ["Back", "پچھلا حصہ"],
   hinge: ["Hinge", "قبضہ"],
-  open: ["Inner screen", "اندرونی اسکرین"],
-  detail: ["Camera detail", "کیمرے کا کلوز اپ"],
-  angle: ["Side profile", "پہلو سے منظر"],
-  edge: ["Back & side", "پیچھے اور پہلو سے"],
-  finish: ["Front & back", "سامنے اور پیچھے سے"],
+  open: ["Inner Screen", "اندرونی اسکرین"],
+  detail: ["Camera Detail", "کیمرے کا کلوز اپ"],
+  angle: ["Side Profile", "پہلو سے منظر"],
+  edge: ["Back & Side", "پیچھے اور پہلو سے"],
+  finish: ["Front & Back", "سامنے اور پیچھے سے"],
 };
 export const defaultPhone = device("iPhone 16 Pro");
 export const sourceFor = (id: number | string) => support + id;
@@ -100,7 +100,7 @@ function sequence(n: number): Figure {
     image: "ref-poster" + n,
     video: "/checkup/restart-" + n + ".mp4",
     mode: "video",
-    title: ["Force restart", "بٹنوں سے ری اسٹارٹ"],
+    title: ["Force Restart", "بٹنوں سے ری اسٹارٹ"],
     source: sourceFor(116940),
   };
 }
@@ -118,8 +118,8 @@ function reference(d: Device, pic: Picture, id?: Picture): Figure | undefined {
         return {
           ...example(d.top ? "oldbuttons" : "home"),
           title: d.top
-            ? ["Home + Top buttons", "ہوم اور اوپر والا بٹن"]
-            : ["Home + Side buttons", "ہوم اور سائیڈ بٹن"],
+            ? ["Home + Top Buttons", "ہوم اور اوپر والا بٹن"]
+            : ["Home + Side Buttons", "ہوم اور سائیڈ بٹن"],
         };
       return sequence(0);
     case "buttons":
@@ -229,8 +229,10 @@ export function guideFigures(
     mode: "map",
     source: sourceFor(library["Internal View"]),
   }));
-  if (!pic || pic === "guide" || pic === "hazard")
-    return [product, ...inside, ...studio];
+  const overview = ref.duo
+    ? [...studio, product, ...inside]
+    : [product, ...inside, ...studio];
+  if (!pic || pic === "guide" || pic === "hazard") return overview;
   const action = reference(ref, pic, id);
   if (action) photos.push(action);
   const relevant = (id && subjects[id]) || [];
@@ -259,9 +261,8 @@ export function guideFigures(
     photos.push(product);
   // A diagram must come from the selected model's manual. Legacy devices
   // keep their exterior photograph and any relevant Apple article example.
+  const remaining = ref.duo ? overview : [...inside, product, ...studio];
   return [
-    ...new Map(
-      [...photos, ...inside, product, ...studio].map((p) => [p.image, p]),
-    ).values(),
+    ...new Map([...photos, ...remaining].map((p) => [p.image, p])).values(),
   ];
 }

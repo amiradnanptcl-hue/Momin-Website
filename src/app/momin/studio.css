@@ -358,42 +358,6 @@
   height: 89%;
   object-fit: contain;
 }
-.loupe {
-  color: #9efff0;
-  width: min(28vw, 445px);
-  position: absolute;
-  left: 73%;
-  top: 61%;
-  translate: -50% -50%;
-  animation: targeting 1.3s var(--ease) both;
-  opacity: 0.85;
-}
-.loupe circle:first-child {
-  animation: turn 30s linear infinite;
-  transform-origin: center;
-}
-.scan {
-  animation: sweep 3s ease-in-out infinite alternate;
-}
-@keyframes sweep {
-  from {
-    transform: translateY(-70px);
-  }
-  to {
-    transform: translateY(70px);
-  }
-}
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes targeting {
-  from {
-    opacity: 0;
-    transform: rotate(58deg) scale(1.6);
-  }
-}
 .story-shell {
   height: 100%;
   padding-top: clamp(48px, 4vw, 84px);
@@ -500,7 +464,7 @@
 .scene1 .story-type {
   font-size: min(9.2vw, 161px);
 }
-.story:not(.running) :is(.bars b, .scan, .loupe circle) {
+.story:not(.running) :is(.bars b, .chip-field *) {
   animation-play-state: paused;
 }
 @media (max-width: 950px) {
@@ -564,9 +528,6 @@
   .frame picture img {
     object-position: 77% 50%;
   }
-  .macro picture img {
-    object-position: 81% 50%;
-  }
   .story {
     height: max(500px, min(82svh, 127vw + 192px));
   }
@@ -602,11 +563,6 @@
     max-width: 26em;
     width: 98%;
     line-height: 1.45;
-  }
-  .loupe {
-    left: 65%;
-    top: 39%;
-    width: 42vw;
   }
   .layers video {
     top: 5%;

@@ -63,7 +63,7 @@ def run(b, width, urdu):
     }""")
     expect(loc(".spatial-view")).to_have_attribute("data-pose","exploded")
     # The same battery has different callout numbers on the two 16 Pro diagrams.
-    expect(loc(".expand-figure")).to_contain_text("اندر دیکھیں" if urdu else "See inside")
+    expect(loc(".expand-figure")).to_contain_text("اندر دیکھیں" if urdu else "See Inside")
     expect(loc(".figure-preview img")).to_have_attribute("src", "/checkup/thumb-inside-301047.webp")
     assert loc(".expand-figure").bounding_box()["height"] >= 44
     click(".expand-figure")
@@ -201,6 +201,17 @@ def run(b, width, urdu):
     if loc(".check-close").count():
         click(".check-close")
     choose("iPhone Duo")
+    if not urdu:
+        expect(loc(".figure-action")).to_contain_text("View Photos")
+    click(".expand-figure")
+    for i, key in enumerate(["detail", "open", "hinge", "rear", "cover"]):
+        click(f".figure-tabs button:nth-child({i + 1})")
+        expect(loc(".atlas-scroll svg image").last).to_have_attribute(
+            "href", f"/checkup/{key}-301318.webp")
+        if not urdu:
+            heading = loc(".atlas-header h3").inner_text()
+            assert heading == heading.title()
+    click(".atlas-header .sheet-dismiss")
     for pose, key in [("front", "cover"), ("back", "rear"),
                       ("inside", "inside"), ("exploded", "layersInner")]:
         click(f'.pose-tabs [data-view="{pose}"]')
@@ -209,12 +220,21 @@ def run(b, width, urdu):
         if pose in ("front", "back"):
             expect(loc(".atlas-scroll svg image").last).to_have_attribute(
                 "href", f"/checkup/{key}-301318.webp")
-            expect(loc(".photo-specs a")).to_have_attribute(
-                "href", "https://www.ifixit.com/Device/iPhone_Duo")
+            expect(loc(".photo-specs")).to_contain_text("A20 Pro")
+            expect(loc(".photo-specs a")).to_have_count(0)
         else:
             expect(loc(".atlas-scroll img")).to_have_attribute(
                 "src", f"/checkup/{key}-301318.webp")
         click(".atlas-header .sheet-dismiss")
+    # A selected part must leave all the other markers tappable.
+    for part in ["screen", "lens", "port", "battery"]:
+        selector = f'.part-pin[data-part="{part}"]'
+        click(selector)
+        expect(loc(selector)).to_have_attribute("aria-pressed", "true")
+        tabs = loc(".pose-tabs").bounding_box()
+        spin = loc(".orbit-switch").bounding_box()
+        assert spin["y"] + spin["height"] <= tabs["y"]
+        assert tabs["y"] + tabs["height"] <= loc(".part-card").bounding_box()["y"]
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     print("passed", b.browser_type.name, width, "ur" if urdu else "en", flush=True)

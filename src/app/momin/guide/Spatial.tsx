@@ -21,7 +21,7 @@ import {
   Thermometer,
   AudioLines,
 } from "lucide-react";
-import { createOrbit, type OrbitState } from "./orbit";
+import { createOrbit, type DuoCue, type OrbitState } from "./orbit";
 import { urNumber } from "../content";
 import { defaultPhone } from "./artwork";
 import { type Device } from "./device";
@@ -142,6 +142,7 @@ type Props = {
   issue?: Picture;
   start: (key: Picture) => void;
   onView: (pose: Pose) => void;
+  onCue: (cue?: DuoCue) => void;
 };
 
 function Sequence({ d, l, points }: { d: Device; l: number; points: Points }) {
@@ -274,7 +275,7 @@ function VisualCue({
     </>
   );
 }
-export function Spatial({ d, l, pic, issue, start, onView }: Props) {
+export function Spatial({ d, l, pic, issue, start, onView, onCue }: Props) {
   const unit = d.entry ? d : defaultPhone;
   const id = unit.entry!.docs[0];
   const [first, spot] = target(pic, issue);
@@ -288,7 +289,10 @@ export function Spatial({ d, l, pic, issue, start, onView }: Props) {
   const coords = partPositions(id, pose);
   const [motion, setMotion] = useState<OrbitState>("ready");
   const live =
-    motion === "turning" || motion === "angled" || motion === "unfolding";
+    motion === "turning" ||
+    motion === "angled" ||
+    motion === "unfolding" ||
+    motion === "revealing";
   const busy = motion === "loading" || motion === "closed";
   const field = useRef<HTMLDivElement>(null);
   const orbit = useRef<ReturnType<typeof createOrbit> | null>(null);
@@ -302,13 +306,14 @@ export function Spatial({ d, l, pic, issue, start, onView }: Props) {
       first,
       overview,
       setMotion,
+      onCue,
     );
     orbit.current = controller;
     return () => {
       controller.dispose();
       orbit.current = null;
     };
-  }, [unit.name, id, unit.home, first, overview]);
+  }, [unit.name, id, unit.home, first, overview, onCue]);
   function reset(p: Pose) {
     orbit.current?.reset(p);
     set(p);
@@ -346,7 +351,10 @@ export function Spatial({ d, l, pic, issue, start, onView }: Props) {
           className="render-still"
           width={1092}
           height={700}
-          src={renderPath(id, motion === "closed" ? "front" : pose)}
+          src={renderPath(
+            id,
+            motion === "closed" && pose === "exploded" ? "front" : pose,
+          )}
           alt={unit.name + " · " + planes[pose][l]}
           draggable={false}
         />
@@ -385,23 +393,6 @@ export function Spatial({ d, l, pic, issue, start, onView }: Props) {
           />
         )}
       </div>
-      {part && selectedPath && (
-        <div className="part-card">
-          <button className="part-jump" onClick={() => start(selectedPath)}>
-            <strong>{tip(part)}</strong>
-            <span>
-              {l ? "جانچ شروع کریں" : "Start check"}
-              <ChevronRight size={16} />
-            </span>
-          </button>
-          <button
-            onClick={() => inspect(undefined)}
-            aria-label={l ? "بند کریں" : "Close"}
-          >
-            <X size={17} />
-          </button>
-        </div>
-      )}
       <button
         className="orbit-switch"
         aria-busy={busy}
@@ -443,6 +434,23 @@ export function Spatial({ d, l, pic, issue, start, onView }: Props) {
           );
         })}
       </div>
+      {part && selectedPath && (
+        <div className="part-card">
+          <button className="part-jump" onClick={() => start(selectedPath)}>
+            <strong>{tip(part)}</strong>
+            <span>
+              {l ? "جانچ شروع کریں" : "Start check"}
+              <ChevronRight size={16} />
+            </span>
+          </button>
+          <button
+            onClick={() => inspect(undefined)}
+            aria-label={l ? "بند کریں" : "Close"}
+          >
+            <X size={17} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

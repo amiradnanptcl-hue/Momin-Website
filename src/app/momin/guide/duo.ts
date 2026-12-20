@@ -39,20 +39,50 @@ function makeDuo(
   );
 
   return function render(yaw = 0, pitch = 0, time = 1, inside = false) {
-    const unfold = ease((time - 0.06) / 0.4);
-    // Hold the fully open screen for a beat before the layers separate.
-    const spread = inside ? 0 : ease((time - 0.65) / 0.33);
+    // Keep the hinge on the display surface. Move the camera separately:
+    // examine the cover, unfold, hold on the uninterrupted inner display,
+    // then pull away as the rear glass, coil, cells and display separate.
+    const phase = (from: number, to: number) =>
+      ease((time - from) / (to - from));
+    const unfold = inside ? 1 : phase(0.128, 0.482);
+    const spread = inside ? 0 : phase(0.64, 0.985);
+    const inspect = inside ? 1 - phase(0.05, 0.98) : 0;
+    const lift = inside ? phase(0.065, 0.57) : phase(0.648, 0.947);
+    const cellsOut = inside
+      ? phase(0.2, 0.49) * (1 - phase(0.49, 0.92))
+      : phase(0.715, 0.963);
+    const boardsOut = inside
+      ? phase(0.24, 0.49) * (1 - phase(0.49, 0.78))
+      : phase(0.76, 0.978);
     const angle = Math.PI * (1 - unfold);
     const swivel = Math.sin(angle);
-    const ry = 0.21 - 0.37 * unfold - 0.86 * spread - 0.22 * swivel + yaw;
-    const rx = 0.08 + 0.18 * swivel + 0.22 * spread + pitch;
-    const rz = -0.09 + 0.23 * spread;
+    const wide = inside ? 0 : phase(0.33, 0.622) * (1 - phase(0.62, 0.83));
+    const ry =
+      0.21 -
+      0.37 * unfold -
+      0.86 * spread -
+      0.22 * swivel +
+      yaw +
+      0.31 * (1 - phase(0, 0.265)) * (inside ? 0 : 1) +
+      0.22 * wide -
+      0.54 * inspect;
+    const rx =
+      0.08 +
+      0.18 * swivel +
+      0.22 * spread +
+      pitch -
+      0.085 * wide +
+      0.25 * inspect;
+    const rz = -0.09 + 0.23 * spread + 0.1 * wide - 0.06 * inspect;
     const scale =
       canvas.height /
       (138 +
         9 * unfold +
         55 * spread +
         18 * swivel +
+        16 * Math.sin(Math.PI * spread) +
+        24 * inspect -
+        12 * wide +
         48 * Math.abs(Math.sin(yaw)) +
         130 * Math.abs(pitch));
     const cos = Math.cos,
@@ -111,6 +141,19 @@ function makeDuo(
         height * mm,
       );
     }
+    // The reflection is in glass coordinates, continuous across the seam.
+    function reflection(x: number, progress: number) {
+      if (progress <= 0 || progress >= 1) return;
+      const beam = w * 1.82 * (2 * progress - 1) - x;
+      const shine = g.createLinearGradient(beam - 36, -13, beam + 36, 13);
+      shine.addColorStop(0, "#ffffff00");
+      shine.addColorStop(0.41, "#fff7dc12");
+      shine.addColorStop(0.55, "#ffffff47");
+      shine.addColorStop(0.59, "#ffffff27");
+      shine.addColorStop(1, "#d8faff00");
+      g.fillStyle = shine;
+      g.fillRect(-w / 2, -h / 2, w, h);
+    }
     const front = cos(ry) > 0;
     const gap = ((z - 2 * thick) * (1 - unfold)) / 2;
     function half(left: boolean) {
@@ -118,7 +161,8 @@ function makeDuo(
         x = (sign * w) / 2,
         a = left ? angle : 0;
       const near = cos(ry + a) > 0;
-      const corners = left ? [12, 1, 1, 12] : [1, 12, 12, 1];
+      const edge = 1 + 9 * (1 - unfold);
+      const corners = left ? [12, edge, edge, 12] : [edge, 12, 12, edge];
       const depth = -gap - thick / 2;
       const count = Math.ceil(scale * thick);
       for (let i = 0; i <= count; i++) {
@@ -147,13 +191,20 @@ function makeDuo(
         plane(x, 0, -gap - thick, a, true);
         if (!left && spread) tile(7);
         else tile(left ? 0 : 1);
+        if (left && unfold < 1) {
+          g.save();
+          rect(w - 3, h - 3, 11, "#ffffff00");
+          g.clip();
+          reflection(0, phase(0, 0.27));
+          g.restore();
+        }
       }
     }
     function panel(left: boolean) {
       const a = left ? angle : 0;
       if (cos(ry + a) < 0 && !spread) return;
       const x = ((left ? -1 : 1) * w) / 2,
-        depth = spread * 108 - gap;
+        depth = lift * (inside ? 151 : 108) - gap;
       const corners = left ? [12, 0, 0, 12] : [0, 12, 12, 0];
       plane(x, 0, depth, a);
       rect(w + 0.15, h, corners, metal);
@@ -184,24 +235,66 @@ function makeDuo(
       );
       g.fillStyle = gloss;
       g.fillRect(-w / 2, -h / 2, w, h);
+      // A moving falloff along the fold gives the two planes depth.
+      if (swivel > 0.001) {
+        const seam = left ? w / 2 : -w / 2;
+        const shade = g.createLinearGradient(
+          seam,
+          0,
+          seam * (1 - 0.61 * swivel),
+          0,
+        );
+        shade.addColorStop(0, "rgba(22,14,10," + 0.39 * swivel + ")");
+        shade.addColorStop(1, "#16110c00");
+        g.fillStyle = shade;
+        g.fillRect(-w / 2, -h / 2, w, h);
+      }
+      reflection(x, inside ? phase(0, 0.405) : phase(0.427, 0.715));
       g.restore();
+    }
+    function glass() {
+      panel(false);
+      panel(true);
+      // Cover subpixel gaps at the hinge with a continuous strip of the
+      // original landscape while the screen is flat and facing the viewer.
+      if (!inside && front && unfold === 1 && time < 0.943) {
+        plane(0, 0, lift * (inside ? 151 : 108) + 0.58);
+        g.save();
+        g.globalAlpha *= 1 - phase(0.72, 0.943);
+        g.drawImage(
+          display,
+          601,
+          268,
+          32,
+          467,
+          -4.28,
+          -h / 2 + 2.3,
+          8.56,
+          h - 4.6,
+        );
+        g.beginPath();
+        g.rect(-4.29, -h / 2 + 2.3, 8.58, h - 4.6);
+        g.clip();
+        reflection(0, inside ? phase(0, 0.405) : phase(0.427, 0.715));
+        g.restore();
+      }
     }
     g.resetTransform();
     g.clearRect(0, 0, canvas.width, canvas.height);
     // The outer-display half carries the second cell and the USB-C board.
     // The camera half houses the logic board, rear cameras and first cell.
     function cells(offset: number) {
-      plane(-w / 2 + 12, -8 + offset, 39 * spread);
+      plane(-w / 2 + 12, -8 + offset, 39 * cellsOut);
       g.scale(1.18, 1.15);
       tile(3);
-      plane(w / 2, offset, 39 * spread);
+      plane(w / 2, offset, 39 * cellsOut);
       tile(3);
     }
     function circuits() {
-      plane(w / 2, 0, 20 * spread);
+      plane(w / 2, 0, 20 * boardsOut);
       tile(4);
       tile(5, 300);
-      plane(-w + 7, 0, 18 * spread);
+      plane(-w + 7, 0, 18 * boardsOut);
       g.scale(0.52, 1.23);
       g.translate(-27, 13);
       tile(4);
@@ -232,8 +325,16 @@ function makeDuo(
       half(true);
       spine();
       if (front) {
-        cells(0);
+        cells(3 * cellsOut);
         circuits();
+        // Lift the inner glass clear, keeping the two cells and the
+        // hinge in shot as the boards settle into their recesses.
+        if (time < 0.55) {
+          g.save();
+          g.globalAlpha = 1 - phase(0.17, 0.54);
+          glass();
+          g.restore();
+        }
       }
       return markers([
         ["battery", -37, 6, 0],
@@ -244,21 +345,22 @@ function makeDuo(
     }
     if (!spread) {
       half(false);
-      panel(false);
+      if (unfold < 1) panel(false);
       plane(0, 0, 0);
       rect(2, h - 4, 1, metal);
       half(true);
-      panel(true);
+      if (unfold < 1) panel(true);
+      else glass();
       return;
     }
 
     const layers = [
       () => {
-        plane(w / 2, 0, -97 * spread);
+        plane(w / 2, 0, -97 * phase(0.643, 0.932));
         tile(1);
       },
       () => {
-        plane(w / 2, 0, -51 * spread);
+        plane(w / 2, 0, -51 * phase(0.695, 0.965));
         tile(6);
       },
       () => {
@@ -268,10 +370,7 @@ function makeDuo(
       },
       circuits,
       () => cells(4 * spread),
-      () => {
-        panel(false);
-        panel(true);
-      },
+      glass,
     ];
     if (!front) layers.reverse();
     for (const draw of layers) draw();

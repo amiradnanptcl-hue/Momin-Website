@@ -36,13 +36,11 @@ export function modelFacts(name: string) {
   const item = details[name];
   if (!item) return;
   const [display, chip] = item;
-  const guide =
-    name === "iPhone SE (3rd)" ? "iPhone_SE_2022" : name.replaceAll(" ", "_");
-  return { display, chip, guide: "https://www.ifixit.com/Device/" + guide };
+  return { display, chip };
 }
 
 export const views: Record<number, string[]> = {
-  301318: ["cover", "rear", "hinge", "open", "detail"],
+  301318: ["detail", "open", "hinge", "rear", "cover"],
   301317: ["detail"],
   301316: ["detail", "finish"],
   301285: ["detail"],

@@ -1,3 +1,4 @@
+import type { DuoCue } from "./orbit";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
@@ -43,6 +44,14 @@ const crops: Record<string, [number, number, string]> = {
 function photoFrame(key: string) {
   return crops[key] ?? crops[key.split("-")[0]];
 }
+
+const captions: Record<DuoCue, [string, string]> = {
+  cover: ["5.4″ Cover Display", "بیرونی اسکرین · ۵٫۴ انچ"],
+  inner: ["7.6″ Inner Display", "اندرونی اسکرین · ۷٫۶ انچ"],
+  camera: ["Dual Rear Cameras", "دو پچھلے کیمرے"],
+  cells: ["Dual Batteries", "دو بیٹریاں"],
+  layers: ["Exploded View", "پرزوں کا خاکہ"],
+};
 
 function FigureImage({
   fig,
@@ -384,7 +393,7 @@ export function Lightbox({
           {fig.parts && (
             <div className="atlas-key">
               <h4>
-                {l ? "خاکے میں پرزوں کے نمبر" : "Parts key"}
+                {l ? "خاکے میں پرزوں کے نمبر" : "Parts Key"}
                 <span>{n(fig.parts.length)}</span>
               </h4>
               <ol ref={keyList} key={fig.image}>
@@ -418,14 +427,6 @@ export function Lightbox({
               <i />
               {device(model).port}
             </span>
-            <a
-              href={facts.guide}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={model + " · iFixit"}
-            >
-              <bdi>iFixit</bdi> <ArrowUpRight size={15} />
-            </a>
           </div>
         )}
         {figures.length > 1 && (
@@ -496,12 +497,13 @@ export function Diagram({
   const figures = guideFigures(d, pic, issue, partTitle);
   const model = d.name || defaultPhone.name;
   const [full, show] = useState<number>();
-  // On the overview, open the actual interior if the manual has one.
+  // The Duo starts with its photo tour. Other devices start inside when possible.
   // During a check, the symptom-specific figure or clip keeps priority.
   const inside = figures.findIndex((figure) =>
     figure.image.startsWith("inside-"),
   );
   const [view, pickView] = useState<Pose>();
+  const [cue, setCue] = useState<DuoCue>();
   const preferred =
     view === "front"
       ? ["cover", "finish", "pair"]
@@ -512,36 +514,37 @@ export function Diagram({
           : ["inside"];
   // Preserve symptom-specific instructions. Only a deliberate change of
   // angle on the overview should override the default internal diagram.
-  const first = pic
-    ? 0
-    : (preferred
-        .map((key) => figures.findIndex((f) => f.image.startsWith(key + "-")))
-        .find((i) => i >= 0) ?? 0);
+  const first =
+    pic || (d.duo && !view)
+      ? 0
+      : (preferred
+          .map((key) => figures.findIndex((f) => f.image.startsWith(key + "-")))
+          .find((i) => i >= 0) ?? 0);
   const preview = figures[first];
   const count = l ? urNumber(figures.length) : figures.length;
   const title =
-    !pic && view && view !== "inside"
+    !pic && ((d.duo && !view) || (view && view !== "inside"))
       ? l
         ? "تصاویر دیکھیں"
-        : "View photos"
+        : "View Photos"
       : preview.mode === "map"
         ? l
           ? "اندر دیکھیں"
-          : "See inside"
+          : "See Inside"
         : l
           ? "تفصیل دیکھیں"
-          : "View details";
+          : "View Details";
   const summary = preview.video
     ? l
       ? "ویڈیو اور تصاویر"
-      : "Video & photos"
+      : "Video & Photos"
     : figures.length === 1
       ? l
         ? "ایک تصویر"
-        : "1 photo"
+        : "1 Photo"
       : inside >= 0
-        ? count + (l ? " تصاویر اور خاکے" : " photos & diagrams")
-        : count + (l ? " تصاویر" : " photos");
+        ? count + (l ? " تصاویر اور خاکے" : " Photos & Diagrams")
+        : count + (l ? " تصاویر" : " Photos");
   return (
     <div className="model-bench" data-active={!!pic}>
       <div className="inspect-top">
@@ -574,9 +577,14 @@ export function Diagram({
         issue={issue}
         start={start}
         onView={pickView}
+        onCue={setCue}
       />
       <div className="inspect-note">
-        {pic === "restart" && figures[0].video ? (
+        {cue ? (
+          <span key={cue} className="duo-caption">
+            {captions[cue][l]}
+          </span>
+        ) : pic === "restart" && figures[0].video ? (
           <button className="clip-button" onClick={() => show(0)}>
             <Play fill="currentColor" size={12} />
             {l ? "بٹنوں کی ویڈیو · ۸ سیکنڈ" : "Watch button sequence · 8s"}

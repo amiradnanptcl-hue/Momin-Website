@@ -302,17 +302,25 @@ export function Story({
         </div>
         <div className={"frame macro" + (scene === 2 ? " active" : "")}>
           {(scene === 2 || scene === 1) && (
-            <picture>
-              <source media="(max-width:700px)" srcSet="/lab/macro-1152.webp" />
-              <Image
-                alt=""
-                src="/lab/macro-1672.webp"
-                width={1672}
-                height={941}
-                loading="eager"
-                fetchPriority="low"
-              />
-            </picture>
+            <div className="chip-field" dir="ltr" aria-hidden="true">
+              <div className="chip-camera">
+                <picture>
+                  <source
+                    media="(max-width:700px)"
+                    srcSet="/lab/macro-1152.webp"
+                  />
+                  <Image
+                    alt=""
+                    src="/lab/macro-1672.webp"
+                    width={1672}
+                    height={941}
+                    loading="eager"
+                    fetchPriority="low"
+                  />
+                </picture>
+                {scene === 2 && <SolderFocus />}
+              </div>
+            </div>
           )}
         </div>
         <div className={"frame archive" + (scene === 1 ? " active" : "")}>
@@ -355,25 +363,6 @@ export function Story({
           />
         </div>
         <div className="shade" />
-        {scene === 2 && (
-          <svg
-            className="loupe"
-            viewBox="0 0 280 280"
-            fill="none"
-            stroke="currentColor"
-          >
-            <circle
-              cx="140"
-              cy="140"
-              r="130"
-              strokeDasharray="1 6"
-              strokeWidth="6"
-            />
-            <circle cx="140" cy="140" r="109" opacity=".5" />
-            <path strokeWidth="2" d="M5 140h43m184 0h43M140 5v43m0 184v43" />
-            <path d="M30 140h220" className="scan" />
-          </svg>
-        )}
       </div>
       {scene === 4 ? (
         <SignOff l={l} />
@@ -436,5 +425,50 @@ export function Story({
         }}
       />
     </section>
+  );
+}
+
+// All coordinates refer to the 1152 × 648 macro photograph. The camera,
+// the solder contact and the three copper traces share a single crop.
+function SolderFocus() {
+  return (
+    <>
+      <svg
+        className="chip-traces"
+        viewBox="0 0 1152 648"
+        fill="none"
+        strokeLinecap="round"
+      >
+        <path pathLength="1" d="M844 406 757 443 746 476 693 500" />
+        <path pathLength="1" d="M846 409 772 442 758 485 718 503 700 556" />
+        <path pathLength="1" d="M850 405 940 365 1042 323" />
+      </svg>
+      <div className="chip-contact">
+        <span className="chip-heat" />
+        <svg
+          className="chip-focus"
+          viewBox="0 0 240 240"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle
+            cx="120"
+            cy="120"
+            r="104"
+            strokeDasharray="1.7 5.56"
+            strokeWidth="6"
+            opacity=".9"
+          />
+          <circle cx="120" cy="120" r="89" opacity=".55" />
+          <path d="M6 120h36m156 0h36M120 6v36M120 198v36" strokeWidth="1.8" />
+          <path className="chip-scan" d="M48 120H192" />
+          <path
+            className="chip-lock"
+            strokeWidth="2"
+            d="M85 98V85h13m44 0h13v13m0 44v13h-13m-44 0H85v-13"
+          />
+        </svg>
+      </div>
+    </>
   );
 }

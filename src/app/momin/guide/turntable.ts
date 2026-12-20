@@ -48,9 +48,24 @@ export async function makeTurntable(
   const frame = lining("#303033", metal, "#5d5750");
 
   function render(pose: Pose, yaw = 0, pitch = 0, opening = 1) {
-    if (duo && pose === "inside") return duo(yaw, pitch, 1, true);
+    if (duo && pose === "inside") return duo(yaw, pitch, opening, true);
     if (duo && pose === "exploded") return duo(yaw, pitch, opening);
-    const { rx, ry, rz, sy, open, inside } = projection(pose, w, h, yaw, pitch);
+    // Sweep the folded device past a softbox. The two arcs favour opposite
+    // rails, with a shorter focal move on the camera side. At rest this is
+    // exactly the shared poster projection, including the pin coordinates.
+    const shot = projection(pose, w, h, yaw, pitch);
+    const { open, inside } = shot;
+    const beauty = duo && opening < 1 && (pose === "front" || pose === "back");
+    const t = beauty ? opening : 1;
+    const glide = (1 - t) ** 3 * (1 + 3 * t);
+    const bob = Math.sin(Math.PI * t) ** 2;
+    const cover = pose === "front";
+    const ry =
+      shot.ry + (cover ? 0.98 : -1.7) * glide + (cover ? -0.44 : 0.13) * bob;
+    const rx = shot.rx + (cover ? -0.32 : 0.5) * glide + 0.09 * bob;
+    const rz =
+      shot.rz + (cover ? 0.22 : 0.43) * glide + (cover ? 0.14 : -0.09) * bob;
+    const sy = shot.sy + 12 * glide - 3 * bob;
     const cx = Math.cos(rx),
       cy = Math.cos(ry),
       cz = Math.cos(rz),
@@ -161,6 +176,45 @@ export async function makeTurntable(
         80 * mm,
       );
     }
+    // Keep reflections attached to the glass as the phone rotates. The
+    // lens positions are the optical centres in the Duo's 384 × 512 tile.
+    function reflect(lenses: boolean) {
+      if (!beauty) return;
+      g.save();
+      const x = (t * 2 - 1) * w * 1.32;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(2 - w / 2, 2 - h / 2, w - 4, h - 4, 12);
+      else g.rect(2 - w / 2, 2 - h / 2, w - 4, h - 4);
+      g.clip();
+      const beam = g.createLinearGradient(x - 23, -11, x + 23, 11);
+      beam.addColorStop(0, "#fff0");
+      beam.addColorStop(0.36, "#fff7ea12");
+      beam.addColorStop(0.53, lenses ? "#fffefc66" : "#fffafa46");
+      beam.addColorStop(0.62, "#d9eeff19");
+      beam.addColorStop(1, "#fff0");
+      g.fillStyle = beam;
+      g.fillRect(-w / 2, -h / 2, w, h);
+      if (lenses) {
+        for (const [i, cx] of [-28, -12.5].entries()) {
+          const light = Math.max(0, 1 - Math.abs(t - 0.36 - i * 0.125) * 6);
+          if (!light) continue;
+          const cy = -44;
+          g.globalAlpha = light * light;
+          g.strokeStyle = "#f5fbff";
+          g.lineWidth = 0.56;
+          g.beginPath();
+          g.arc(cx, cy, 6.8, t * 7.6, t * 7.6 + 1.65);
+          g.stroke();
+          const glow = g.createRadialGradient(cx - 1.3, cy - 1.6, 0, cx, cy, 5);
+          glow.addColorStop(0, "#cbf3ffdc");
+          glow.addColorStop(0.26, "#729aff9e");
+          glow.addColorStop(1, "#6991ff00");
+          g.fillStyle = glow;
+          g.fillRect(cx - 6, cy - 6, 12, 12);
+        }
+      }
+      g.restore();
+    }
     function screen() {
       const x = open ? -0.04 * w : 0,
         y = open ? -0.04 * h : 0,
@@ -169,6 +223,7 @@ export async function makeTurntable(
       if (near === open) {
         plane(x, y, depth + (open ? 0.81 : -0.81), open ? X : flip(X));
         tile(0);
+        reflect(false);
       }
     }
     function back() {
@@ -178,6 +233,7 @@ export async function makeTurntable(
       if (near) {
         plane(0, y, depth + 0.67);
         tile(1);
+        reflect(true);
       }
     }
     function internals() {
