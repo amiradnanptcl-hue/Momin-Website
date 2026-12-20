@@ -36,7 +36,7 @@ import "./studio.css";
 import "./explorer.css";
 import "./overlay.css";
 import "./journey.css";
-import "./reel.css";
+import "./sign-off.css";
 import "./drawer.css";
 import "./repair.css";
 import "./urdu.css";

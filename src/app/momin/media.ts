@@ -20,10 +20,7 @@ export function limitedDevice() {
 }
 
 // Use native progressive MP4 decoding. Resolve once when playback is requested.
-export function moviePath(
-  type: "story" | "turn" | "coast" | "intro",
-  lite = false,
-) {
+export function moviePath(type: "story" | "turn" | "coast", lite = false) {
   const folder = type === "turn" ? "lab" : "studio";
   const size =
     lite || limitedDevice() || matchMedia("(max-width: 740px)").matches

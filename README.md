@@ -6,7 +6,7 @@
 
 Momin Ali is an independent iPhone repair technician based in Rawalpindi and Islamabad. His English and Urdu portfolio shows the work behind eight repair services, from screen replacement to microsoldering. Visitors can check a symptom and review a quote request before opening WhatsApp.
 
-[Watch the portrait reel](docs/previews/ifix-reel.mp4) · Momin at the microscope, the certificate handover and the animated iFix contact card. The website also shows his training, chip work and phone teardown before the story loops.
+The opening slideshow follows Momin from the microscope through training, chip work and a phone teardown. An animated iFix contact card closes the loop. Tap to pause or swipe to change slides.
 
 ## On a phone
 

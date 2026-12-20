@@ -44,6 +44,10 @@ with sync_playwright() as p:
        assert not heading.strip().endswith(('.', '۔')),heading
     expect(pg.locator('.story .hero-actions, .story .transport, .story .chapter, .story .watch, .story audio')).to_have_count(0)
     expect(pg.locator('.story .frame')).to_have_count(4)
+    expect(pg.locator('.story .portrait video')).to_have_count(0)
+    title_words=pg.locator('.story-type span')
+    expect(title_words.first).not_to_have_css('color','rgb(255, 103, 46)')
+    expect(title_words.last).to_have_css('color','rgb(255, 103, 46)')
     cities='راولپنڈی–اسلام آباد' if rtl else 'Rawalpindi–Islamabad'
     expect(pg.locator('.head .brand-location')).to_have_text(cities)
     request=pg.locator('.head .request')

@@ -1,18 +1,19 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { moviePath, changeToLite, canPreloadVideo } from "./media";
+import { MapPin } from "lucide-react";
 import { mobile, networks } from "./content";
 import { file } from "./Details";
 import { TechnicianBadge } from "./Brand";
 
 // The two end prints peek into frame on either side of the four main photos.
 const trainingPhotos = [
-  ["lab-relaxed", "Bench practice", "عملی تربیت", "53%"],
+  ["microscope-setup", "Inspection", "معائنہ", "50%"],
   ["training-center-pose", "Training center", "تربیتی ادارہ", "49%"],
   ["team-photo", "In class", "کلاس میں", "58%"],
-  ["lab-work", "Board diagrams", "بورڈ کا خاکہ", "50%"],
-  ["microscope-setup", "Inspection", "معائنہ", "50%"],
+  ["lab-relaxed", "Bench practice", "عملی تربیت", "53%"],
   ["certificate-ceremony-new", "03.02.2026", "۳ فروری ۲۰۲۶", "23%"],
+  ["lab-work", "Board diagrams", "بورڈ کا خاکہ", "50%"],
 ] as const;
 
 const scenes = [
@@ -23,37 +24,37 @@ const scenes = [
     ],
     title: ["Momin Ali", "مومن علی"],
     copy: [
-      "I repair iPhones in Rawalpindi and Islamabad, from cracked screens to damaged chips.",
-      "میں راولپنڈی اور اسلام آباد میں آئی فون کی ٹوٹی اسکرین سے لے کر خراب چِپ تک کی مرمت کرتا ہوں۔",
+      "I bring iPhones back to life, from cracked screens to the smallest chip on the board.",
+      "اسکرین ٹوٹ گئی ہو یا بورڈ پر کوئی چھوٹی سی چپ خراب ہو، میں آپ کا آئی فون ٹھیک کرتا ہوں۔",
     ],
-    time: 6.4,
+    time: 8,
   },
   {
     label: ["Lahore, Pakistan  /  2026", "لاہور، پاکستان  /  ۲۰۲۶"],
     title: ["My training", "میری تربیت"],
     copy: [
-      "I earned my Level 1 and 2 certificates at iPhone Fix Training Center in Lahore.",
-      "میں نے لاہور کے آئی فون فکس ٹریننگ سینٹر سے لیول ۱ اور ۲ کی سند حاصل کی۔",
+      "I trained at iPhone Fix Training Center in Lahore, earning Level 1 and 2 certification in iPhone repair.",
+      "میں نے لاہور کے آئی فون فکس ٹریننگ سینٹر سے آئی فون کی مرمت سیکھی اور لیول ۱ اور ۲ کی سند حاصل کی۔",
     ],
-    time: 4.8,
+    time: 6.5,
   },
   {
     label: ["Under the microscope", "مائیکروسکوپ سے جانچ"],
     title: ["Chip work", "چپ کی مرمت"],
     copy: [
-      "One broken connection can stop an iPhone. I find it and rebuild it under the microscope.",
-      "ایک جوڑ ٹوٹنے سے بھی آئی فون بند ہو سکتا ہے۔ میں مائیکروسکوپ سے خرابی تلاش کر کے یہ جوڑ ٹھیک کرتا ہوں۔",
+      "A single broken connection can leave a phone completely silent. I trace the fault and rebuild the connection under a microscope.",
+      "بورڈ کا ایک جوڑ ٹوٹنے سے بھی فون بند ہو سکتا ہے۔ میں مائیکروسکوپ کی مدد سے خراب جوڑ ڈھونڈ کر اسے دوبارہ بناتا ہوں۔",
     ],
-    time: 4.3,
+    time: 6.5,
   },
   {
     label: ["Eight common repairs", "آئی فون کی آٹھ عام خرابیاں"],
     title: ["Teardown", "فون کے اندر"],
     copy: [
-      "Before I replace a part, I check what failed. Explore the eight repairs I do below.",
-      "کوئی بھی پرزہ بدلنے سے پہلے میں خرابی کی وجہ معلوم کرتا ہوں۔ نیچے دیکھیں کہ میں کن آٹھ خرابیوں کی مرمت کرتا ہوں۔",
+      "Every repair starts with a diagnosis. Take the phone apart in 3D and see what I check for eight common faults.",
+      "مرمت سے پہلے میں خرابی کی وجہ معلوم کرتا ہوں۔ فون کے تھری ڈی ماڈل میں دیکھیں کہ ہر مسئلے کے لیے میں کون سا پرزہ چیک کرتا ہوں۔",
     ],
-    time: 6,
+    time: 8,
   },
   {
     title: ["Momin Ali", "مومن علی"],
@@ -74,7 +75,10 @@ function SignOff({ l }: { l: number }) {
       </div>
       <div className="end-credit">
         <strong>{end.title[l]}</strong>
-        <span>{end.label[l]}</span>
+        <span>
+          <MapPin aria-hidden="true" />
+          {end.label[l]}
+        </span>
       </div>
       <div className="end-contact" dir="ltr">
         <span>mominali.tech</span>
@@ -117,14 +121,9 @@ export function Story({
   const [cutReady, showCut] = useState(false);
   const [handoverReady, showHandover] = useState(false);
   const box = useRef<HTMLElement>(null),
-    intro = useRef<HTMLVideoElement>(null),
     movie = useRef<HTMLVideoElement>(null);
   const touch = useRef<[number, number] | null>(null);
-  const clock = useRef({
-    scene: 0,
-    remaining: scenes[0].time * 1000,
-    start: 0,
-  });
+  const clock = useRef({ scene: 0, remaining: scenes[0].time * 1000 });
   const current = scenes[scene];
   const running =
     play &&
@@ -133,7 +132,7 @@ export function Story({
     !(scene === 0 && (badgeFocused || badgePointed));
   useEffect(() => {
     if (!inView || primed || !play || blocked) return;
-    const timer = setTimeout(() => prime(true), 1150);
+    const timer = setTimeout(() => prime(true), 1850);
     return () => clearTimeout(timer);
   }, [inView, primed, play, blocked]);
   useEffect(() => {
@@ -164,10 +163,9 @@ export function Story({
   useEffect(() => {
     // Keep the remaining chapter time while the menu is open or the hero is off screen.
     if (clock.current.scene !== scene)
-      clock.current = { scene, remaining: current.time * 1000, start: 0 };
+      clock.current = { scene, remaining: current.time * 1000 };
     if (!running) return;
     const elapsedFrom = performance.now();
-    clock.current.start = elapsedFrom;
     const timer = window.setTimeout(() => {
       setScene((scene + 1) % scenes.length);
     }, clock.current.remaining);
@@ -176,47 +174,6 @@ export function Story({
       clock.current.remaining -= performance.now() - elapsedFrom;
     };
   }, [running, scene, current.time]);
-  useEffect(() => {
-    const clip = intro.current;
-    if (
-      !clip ||
-      !running ||
-      !canPreloadVideo() ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    if (!clip.getAttribute("src")) clip.src = moviePath("intro");
-    clip.play().catch(() => {
-      // Low Power Mode can block even silent video. The stills keep running.
-      if (clip.paused) clip.dataset.playing = "false";
-    });
-    return () => clip.pause();
-  }, [running, scene]);
-
-  function syncIntro(clip: HTMLVideoElement) {
-    if (clip.paused || !running) return;
-    const { remaining, start } = clock.current;
-    const elapsed =
-      current.time + (performance.now() - start - remaining) / 1000;
-    // A delayed download must never cut back from the handover to the bench.
-    if (elapsed - clip.currentTime > 0.55 && elapsed < current.time) {
-      // Seek at most once. A non-seekable stream should stay on the timed
-      // stills instead of repeatedly jumping to frame zero.
-      if (
-        clip.dataset.aligned ||
-        !clip.seekable.length ||
-        clip.seekable.end(clip.seekable.length - 1) < elapsed
-      ) {
-        clip.dataset.playing = "false";
-        clip.pause();
-        return;
-      }
-      clip.dataset.aligned = "true";
-      clip.currentTime = elapsed;
-      return;
-    }
-    clip.dataset.playing = "true";
-  }
   useEffect(() => {
     const m = movie.current!;
     if (scene === 3 && running) {
@@ -230,7 +187,7 @@ export function Story({
         canPreloadVideo() &&
         !m.getAttribute("src")
       ) {
-        // Buffer the teardown during the preceding chapter.
+        // The preceding chapter gives the native player 6.5s to buffer.
         m.preload = "auto";
         m.src = moviePath("turn");
       }
@@ -341,22 +298,6 @@ export function Story({
                 )}
               </div>
             </div>
-          )}
-          {scene === 0 && (
-            <video
-              className="intro-reel"
-              ref={intro}
-              muted
-              playsInline
-              preload="none"
-              onPlaying={(e) => syncIntro(e.currentTarget)}
-              onWaiting={(e) => {
-                e.currentTarget.dataset.playing = "false";
-              }}
-              onError={(e) => {
-                e.currentTarget.dataset.playing = "false";
-              }}
-            />
           )}
         </div>
         <div className={"frame macro" + (scene === 2 ? " active" : "")}>
