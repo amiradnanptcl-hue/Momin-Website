@@ -1,0 +1,338 @@
+/* The movie and the still sequence share the same crop and clock. */
+.story .frame.portrait {
+  container-type: size;
+}
+.story .intro-reel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(57%, 96cqh);
+  height: min(100%, 79cqw);
+  object-fit: cover;
+  object-position: 50% 15%;
+  opacity: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 25%);
+  transition: opacity 0.14s;
+}
+.story .intro-reel[data-playing="true"] {
+  opacity: 1;
+}
+.story
+  .frame.portrait:has(.intro-reel[data-playing="true"])
+  > :is(picture, .cut-clock) {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+@media (min-width: 741px) and (max-width: 950px) {
+  .story .intro-reel {
+    width: 55%;
+    top: 50%;
+    translate: 0 -50%;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 23%),
+      linear-gradient(transparent, #000 12% 84%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 740px) {
+  .story .intro-reel {
+    width: min(100%, 61cqh);
+    height: var(--picture-height);
+    inset: 0 0 auto;
+    margin: auto;
+    object-position: 50% 4%;
+    mask-image: none;
+  }
+  @container (min-aspect-ratio:61/100) {
+    .story .intro-reel {
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        black 12% 88%,
+        transparent
+      );
+    }
+  }
+}
+.story .story-type span:nth-child(2) {
+  color: var(--hot);
+}
+.studio[dir="ltr"] .scene0 .story-type span:last-child {
+  transform: skew(-9deg);
+  padding-inline-end: 0.055em;
+}
+.studio[dir="ltr"] .scene0 .story-type {
+  gap: 0.19em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story .story-type strong {
+    animation-duration: 0.62s;
+  }
+  .scene2 .macro picture {
+    animation: inspect-chip var(--duration) linear both;
+    transform-origin: 70% 50%;
+  }
+  .scene2:not(.running) .macro picture {
+    animation-play-state: paused;
+  }
+}
+@keyframes inspect-chip {
+  from {
+    transform: scale(1.13);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The end frame shares the live contact details and the original vector mark. */
+.story.scene4 .cinema {
+  visibility: hidden;
+}
+.studio .story.scene4 .story-surface {
+  inset: 15% 0 auto;
+  width: 100%;
+  height: 85%;
+}
+.sign-off {
+  container-type: size;
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fffdf7;
+  background:
+    radial-gradient(ellipse 46% 60% at 50% 41%, #361d13a3, transparent 83%),
+    linear-gradient(152deg, #120e0d, #08090a 48%, #100c0a);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: clamp(55px, 10svh, 98px);
+  text-align: center;
+}
+.sign-off::before,
+.sign-off::after {
+  position: absolute;
+  content: "";
+  width: max(114cqw, 145cqh);
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.sign-off::before {
+  background: repeating-radial-gradient(
+    closest-side,
+    transparent 0 calc(3.1% - 1px),
+    #ff8a4938 3.1%,
+    transparent calc(3.1% + 1px) 4%
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent 28%,
+    #000 70%,
+    transparent 103%
+  );
+}
+.sign-off::after {
+  height: 1px;
+  top: 35%;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #fc7032ab 7%,
+    transparent 33% 67%,
+    #fc7032ab 93%,
+    transparent
+  );
+  box-shadow: 0 0 54px 4px #fe5b141a;
+}
+.end-mark {
+  width: min(49cqw, 45cqh, 430px);
+  position: relative;
+  aspect-ratio: 90/40;
+  margin-bottom: clamp(18px, 5cqh, 54px);
+}
+.end-mark span {
+  position: absolute;
+  inset: 0;
+  background: url("/studio/ifix-repair.svg") center / contain no-repeat;
+}
+.mark-tool {
+  clip-path: inset(0 66% 0 0);
+}
+.mark-name {
+  clip-path: inset(0 0 0 34%);
+}
+.end-mark .mark-gleam {
+  background: linear-gradient(
+      115deg,
+      transparent 41%,
+      #fffdf8 50%,
+      transparent 59%
+    )
+    125% 50%/280% 100% no-repeat;
+  mask: url("/studio/ifix-repair.svg") center / contain no-repeat;
+}
+.end-credit,
+.end-contact,
+.end-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.end-credit strong {
+  font-size: clamp(24px, 5.6cqh, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  font-weight: 680;
+}
+.end-credit > span {
+  font-size: clamp(14px, 2.9cqh, 26px);
+  margin-top: 0.38em;
+  color: #dccfc9;
+}
+.end-contact {
+  margin-block: clamp(17px, 4.7cqh, 50px);
+  font: 600 clamp(16px, 3.6cqh, 32px)/1.36 var(--sans);
+  letter-spacing: -0.035em;
+}
+.end-contact span:first-child {
+  color: #ff804a;
+}
+.end-social p {
+  margin: 0 0 0.85em;
+  color: #e6dbd5;
+  font-size: clamp(13px, 2.45cqh, 22px);
+}
+.end-social > div {
+  display: flex;
+  gap: clamp(15px, 3cqh, 28px);
+}
+.end-social img {
+  width: clamp(24px, 5cqh, 42px);
+  height: auto;
+}
+.sign-off[dir="rtl"] :is(.end-credit strong, .end-credit span, .end-social p) {
+  font-family: var(--urdu);
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+@media (min-width: 741px) {
+  .end-contact {
+    flex-direction: row;
+    gap: 0.8em;
+  }
+  .end-contact::before {
+    content: "";
+    width: 1px;
+    height: 0.82em;
+    background: #ffffff50;
+    order: 1;
+  }
+  .end-contact span:last-child {
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sign-off {
+    animation: end-enter 0.45s var(--ease) both;
+  }
+  .sign-off::before {
+    animation: end-halo 5.2s ease-out both;
+  }
+  .sign-off::after {
+    animation: end-line 1.45s var(--ease) both;
+  }
+  .mark-tool {
+    animation: tool-in 1s var(--ease) both;
+  }
+  .mark-name {
+    animation: name-in 0.68s 0.37s var(--ease) both;
+  }
+  .mark-gleam {
+    animation: gleam 1.35s 0.9s ease-in-out both;
+  }
+  .end-credit,
+  .end-contact,
+  .end-social p,
+  .end-social img {
+    animation: rise 0.58s var(--ease) both;
+    animation-delay: 0.55s;
+  }
+  .end-contact {
+    animation-delay: 0.71s;
+  }
+  .end-social p {
+    animation-delay: 0.87s;
+  }
+  .end-social img {
+    animation-delay: calc(1s + var(--order) * 0.055s);
+  }
+  .story:not(.running) .sign-off,
+  .story:not(.running) .sign-off *,
+  .story:not(.running) .sign-off::before,
+  .story:not(.running) .sign-off::after {
+    /* A swipe while paused must still reveal the complete contact card. */
+    animation: none;
+  }
+}
+@keyframes end-enter {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes end-halo {
+  from {
+    transform: scale(0.75);
+    opacity: 0.08;
+  }
+  38% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.18);
+    opacity: 0.46;
+  }
+}
+@keyframes end-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes tool-in {
+  from {
+    transform: translateX(35%) scale(0.4);
+    opacity: 0;
+  }
+  38% {
+    transform: translateX(35%);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px #ff6b3288);
+  }
+  to {
+    transform: none;
+    filter: drop-shadow(0 0 9px #ff6b3233);
+  }
+}
+@keyframes name-in {
+  from {
+    clip-path: inset(0 66% 0 34%);
+  }
+  to {
+    clip-path: inset(0 0 0 34%);
+  }
+}
+@keyframes gleam {
+  from {
+    background-position: 125% 50%;
+  }
+  to {
+    background-position: -25% 50%;
+  }
+}

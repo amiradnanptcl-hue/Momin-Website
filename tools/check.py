@@ -108,11 +108,20 @@ with sync_playwright() as p:
     surface.press("ArrowRight" if rtl else "ArrowLeft")
     expect(pg.locator('.story.scene0')).to_be_visible()
     if w == 390:
-       # The reduced-motion fixture starts paused. Play the last scene by choice.
+       # The reduced-motion fixture starts paused. The closing card stays
+       # readable and contains no links, even before playback resumes.
+       surface.press("ArrowLeft")
+       expect(pg.locator(".story.scene4:not(.running)")).to_be_visible()
+       expect(pg.locator(".sign-off .end-mark")).to_be_visible()
+       expect(pg.locator(".end-contact")).to_contain_text("mominali.tech")
+       expect(pg.locator(".end-contact")).to_contain_text("+92 312 0123816")
+       expect(pg.locator(".end-social img")).to_have_count(5)
+       expect(pg.locator(".sign-off a")).to_have_count(0)
        surface.press("ArrowLeft")
        expect(pg.locator(".story.scene3:not(.running)")).to_be_visible()
        surface.press("Space")
        expect(pg.locator(".story.scene3.running")).to_be_visible()
+       expect(pg.locator(".story.scene4.running")).to_be_visible(timeout=10000)
        expect(pg.locator(".story.scene0.running")).to_be_visible(timeout=12000)
        surface.press("Space")
        expect(pg.locator(".story.scene0:not(.running)")).to_be_visible()

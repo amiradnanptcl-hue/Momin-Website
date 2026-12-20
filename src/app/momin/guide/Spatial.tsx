@@ -286,8 +286,9 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
   ) as Pose[];
   const coords = partPositions(id, pose);
   const [motion, setMotion] = useState<OrbitState>("ready");
-  const live = motion === "turning" || motion === "angled";
-  const busy = motion === "loading";
+  const live =
+    motion === "turning" || motion === "angled" || motion === "unfolding";
+  const busy = motion === "loading" || motion === "closed";
   const field = useRef<HTMLDivElement>(null);
   const orbit = useRef<ReturnType<typeof createOrbit> | null>(null);
   const overview = !pic;
@@ -343,11 +344,12 @@ export function Spatial({ d, l, pic, issue, start }: Props) {
           className="render-still"
           width={1092}
           height={700}
-          src={renderPath(id, pose)}
+          src={renderPath(id, motion === "closed" ? "front" : pose)}
           alt={unit.name + " · " + planes[pose][l]}
           draggable={false}
         />
         {!live &&
+          motion !== "closed" &&
           !pic &&
           spots[pose].map(
             (s) =>

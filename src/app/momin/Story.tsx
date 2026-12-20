@@ -1,17 +1,18 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { moviePath, changeToLite, canPreloadVideo } from "./media";
+import { mobile, networks } from "./content";
 import { file } from "./Details";
 import { TechnicianBadge } from "./Brand";
 
 // The two end prints peek into frame on either side of the four main photos.
 const trainingPhotos = [
-  ["microscope-setup", "Inspection", "معائنہ", "50%"],
+  ["lab-relaxed", "Bench practice", "عملی تربیت", "53%"],
   ["training-center-pose", "Training center", "تربیتی ادارہ", "49%"],
   ["team-photo", "In class", "کلاس میں", "58%"],
-  ["lab-relaxed", "Bench practice", "عملی تربیت", "53%"],
-  ["certificate-ceremony-new", "03.02.2026", "۳ فروری ۲۰۲۶", "23%"],
   ["lab-work", "Board diagrams", "بورڈ کا خاکہ", "50%"],
+  ["microscope-setup", "Inspection", "معائنہ", "50%"],
+  ["certificate-ceremony-new", "03.02.2026", "۳ فروری ۲۰۲۶", "23%"],
 ] as const;
 
 const scenes = [
@@ -22,39 +23,82 @@ const scenes = [
     ],
     title: ["Momin Ali", "مومن علی"],
     copy: [
-      "I bring iPhones back to life, from cracked screens to the smallest chip on the board.",
-      "اسکرین ٹوٹ گئی ہو یا بورڈ پر کوئی چھوٹی سی چپ خراب ہو، میں آپ کا آئی فون ٹھیک کرتا ہوں۔",
+      "I repair iPhones in Rawalpindi and Islamabad, from cracked screens to damaged chips.",
+      "میں راولپنڈی اور اسلام آباد میں آئی فون کی ٹوٹی اسکرین سے لے کر خراب چِپ تک کی مرمت کرتا ہوں۔",
     ],
-    time: 8,
+    time: 6.4,
   },
   {
     label: ["Lahore, Pakistan  /  2026", "لاہور، پاکستان  /  ۲۰۲۶"],
     title: ["My training", "میری تربیت"],
     copy: [
-      "I trained at iPhone Fix Training Center in Lahore, earning Level 1 and 2 certification in iPhone repair.",
-      "میں نے لاہور کے آئی فون فکس ٹریننگ سینٹر سے آئی فون کی مرمت سیکھی اور لیول ۱ اور ۲ کی سند حاصل کی۔",
+      "I earned my Level 1 and 2 certificates at iPhone Fix Training Center in Lahore.",
+      "میں نے لاہور کے آئی فون فکس ٹریننگ سینٹر سے لیول ۱ اور ۲ کی سند حاصل کی۔",
     ],
-    time: 6.5,
+    time: 4.8,
   },
   {
     label: ["Under the microscope", "مائیکروسکوپ سے جانچ"],
     title: ["Chip work", "چپ کی مرمت"],
     copy: [
-      "A single broken connection can leave a phone completely silent. I trace the fault and rebuild the connection under a microscope.",
-      "بورڈ کا ایک جوڑ ٹوٹنے سے بھی فون بند ہو سکتا ہے۔ میں مائیکروسکوپ کی مدد سے خراب جوڑ ڈھونڈ کر اسے دوبارہ بناتا ہوں۔",
+      "One broken connection can stop an iPhone. I find it and rebuild it under the microscope.",
+      "ایک جوڑ ٹوٹنے سے بھی آئی فون بند ہو سکتا ہے۔ میں مائیکروسکوپ سے خرابی تلاش کر کے یہ جوڑ ٹھیک کرتا ہوں۔",
     ],
-    time: 6.5,
+    time: 4.3,
   },
   {
     label: ["Eight common repairs", "آئی فون کی آٹھ عام خرابیاں"],
     title: ["Teardown", "فون کے اندر"],
     copy: [
-      "Every repair starts with a diagnosis. Take the phone apart in 3D and see what I check for eight common faults.",
-      "مرمت سے پہلے میں خرابی کی وجہ معلوم کرتا ہوں۔ فون کے تھری ڈی ماڈل میں دیکھیں کہ ہر مسئلے کے لیے میں کون سا پرزہ چیک کرتا ہوں۔",
+      "Before I replace a part, I check what failed. Explore the eight repairs I do below.",
+      "کوئی بھی پرزہ بدلنے سے پہلے میں خرابی کی وجہ معلوم کرتا ہوں۔ نیچے دیکھیں کہ میں کن آٹھ خرابیوں کی مرمت کرتا ہوں۔",
     ],
-    time: 8,
+    time: 6,
+  },
+  {
+    title: ["Momin Ali", "مومن علی"],
+    label: ["Rawalpindi – Islamabad", "راولپنڈی – اسلام آباد"],
+    copy: ["Follow us on social media", "سوشل میڈیا پر ہمیں فالو کریں"],
+    time: 5.2,
   },
 ] as const;
+
+function SignOff({ l }: { l: number }) {
+  const end = scenes[4];
+  return (
+    <div className="sign-off" dir={l ? "rtl" : "ltr"}>
+      <div className="end-mark" role="img" aria-label="iFix Repair" dir="ltr">
+        <span className="mark-tool" />
+        <span className="mark-name" />
+        <span className="mark-gleam" />
+      </div>
+      <div className="end-credit">
+        <strong>{end.title[l]}</strong>
+        <span>{end.label[l]}</span>
+      </div>
+      <div className="end-contact" dir="ltr">
+        <span>mominali.tech</span>
+        <span>{mobile}</span>
+      </div>
+      <div className="end-social">
+        <p>{end.copy[l]}</p>
+        <div dir="ltr">
+          {networks.map(([name, , ur], i) => (
+            <Image
+              key={name}
+              alt={l ? ur : name}
+              width={32}
+              height={32}
+              src={"/studio/social/" + name.toLowerCase() + ".svg"}
+              style={{ "--order": i } as CSSProperties}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Story({
   l,
   blocked,
@@ -71,10 +115,16 @@ export function Story({
   const [inView, setInView] = useState(false);
   const [primed, prime] = useState(false);
   const [cutReady, showCut] = useState(false);
+  const [handoverReady, showHandover] = useState(false);
   const box = useRef<HTMLElement>(null),
+    intro = useRef<HTMLVideoElement>(null),
     movie = useRef<HTMLVideoElement>(null);
   const touch = useRef<[number, number] | null>(null);
-  const clock = useRef({ scene: 0, remaining: scenes[0].time * 1000 });
+  const clock = useRef({
+    scene: 0,
+    remaining: scenes[0].time * 1000,
+    start: 0,
+  });
   const current = scenes[scene];
   const running =
     play &&
@@ -83,7 +133,7 @@ export function Story({
     !(scene === 0 && (badgeFocused || badgePointed));
   useEffect(() => {
     if (!inView || primed || !play || blocked) return;
-    const timer = setTimeout(() => prime(true), 1850);
+    const timer = setTimeout(() => prime(true), 1150);
     return () => clearTimeout(timer);
   }, [inView, primed, play, blocked]);
   useEffect(() => {
@@ -114,9 +164,10 @@ export function Story({
   useEffect(() => {
     // Keep the remaining chapter time while the menu is open or the hero is off screen.
     if (clock.current.scene !== scene)
-      clock.current = { scene, remaining: current.time * 1000 };
+      clock.current = { scene, remaining: current.time * 1000, start: 0 };
     if (!running) return;
     const elapsedFrom = performance.now();
+    clock.current.start = elapsedFrom;
     const timer = window.setTimeout(() => {
       setScene((scene + 1) % scenes.length);
     }, clock.current.remaining);
@@ -125,6 +176,47 @@ export function Story({
       clock.current.remaining -= performance.now() - elapsedFrom;
     };
   }, [running, scene, current.time]);
+  useEffect(() => {
+    const clip = intro.current;
+    if (
+      !clip ||
+      !running ||
+      !canPreloadVideo() ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    if (!clip.getAttribute("src")) clip.src = moviePath("intro");
+    clip.play().catch(() => {
+      // Low Power Mode can block even silent video. The stills keep running.
+      if (clip.paused) clip.dataset.playing = "false";
+    });
+    return () => clip.pause();
+  }, [running, scene]);
+
+  function syncIntro(clip: HTMLVideoElement) {
+    if (clip.paused || !running) return;
+    const { remaining, start } = clock.current;
+    const elapsed =
+      current.time + (performance.now() - start - remaining) / 1000;
+    // A delayed download must never cut back from the handover to the bench.
+    if (elapsed - clip.currentTime > 0.55 && elapsed < current.time) {
+      // Seek at most once. A non-seekable stream should stay on the timed
+      // stills instead of repeatedly jumping to frame zero.
+      if (
+        clip.dataset.aligned ||
+        !clip.seekable.length ||
+        clip.seekable.end(clip.seekable.length - 1) < elapsed
+      ) {
+        clip.dataset.playing = "false";
+        clip.pause();
+        return;
+      }
+      clip.dataset.aligned = "true";
+      clip.currentTime = elapsed;
+      return;
+    }
+    clip.dataset.playing = "true";
+  }
   useEffect(() => {
     const m = movie.current!;
     if (scene === 3 && running) {
@@ -138,7 +230,7 @@ export function Story({
         canPreloadVideo() &&
         !m.getAttribute("src")
       ) {
-        // The preceding chapter gives the native player 6.5s to buffer.
+        // Buffer the teardown during the preceding chapter.
         m.preload = "auto";
         m.src = moviePath("turn");
       }
@@ -229,7 +321,42 @@ export function Story({
                 </picture>
               )}
               <span className="lens-index" />
+              <div className="handover" data-loaded={handoverReady}>
+                {primed && (
+                  <picture>
+                    <source
+                      media="(max-width: 428px) and (max-resolution: 1dppx)"
+                      srcSet="/studio/training/certificate-ceremony-new.webp"
+                    />
+                    <Image
+                      alt=""
+                      width={800}
+                      height={1422}
+                      src={file("certificate-ceremony-new")}
+                      loading="eager"
+                      fetchPriority="low"
+                      onLoad={() => showHandover(true)}
+                    />
+                  </picture>
+                )}
+              </div>
             </div>
+          )}
+          {scene === 0 && (
+            <video
+              className="intro-reel"
+              ref={intro}
+              muted
+              playsInline
+              preload="none"
+              onPlaying={(e) => syncIntro(e.currentTarget)}
+              onWaiting={(e) => {
+                e.currentTarget.dataset.playing = "false";
+              }}
+              onError={(e) => {
+                e.currentTarget.dataset.playing = "false";
+              }}
+            />
           )}
         </div>
         <div className={"frame macro" + (scene === 2 ? " active" : "")}>
@@ -307,51 +434,55 @@ export function Story({
           </svg>
         )}
       </div>
-      <div className="page-width story-shell" dir="ltr">
-        <div className="script" dir={l ? "rtl" : "ltr"}>
-          <div
-            className="words"
-            key={scene}
-            aria-live={play ? "off" : "polite"}
-          >
-            {scene === 0 ? (
-              <div
-                className="credential"
-                onPointerEnter={() => pointBadge(true)}
-                onPointerLeave={() => pointBadge(false)}
-                onPointerCancel={() => pointBadge(false)}
-                onFocus={(e) => holdBadge(e.target.matches(":focus-visible"))}
-                onBlur={() => holdBadge(false)}
-              >
-                <TechnicianBadge
-                  l={l}
-                  label={scenes[0].label[l]}
-                  open={certificate}
-                />
+      {scene === 4 ? (
+        <SignOff l={l} />
+      ) : (
+        <div className="page-width story-shell" dir="ltr">
+          <div className="script" dir={l ? "rtl" : "ltr"}>
+            <div
+              className="words"
+              key={scene}
+              aria-live={play ? "off" : "polite"}
+            >
+              {scene === 0 ? (
+                <div
+                  className="credential"
+                  onPointerEnter={() => pointBadge(true)}
+                  onPointerLeave={() => pointBadge(false)}
+                  onPointerCancel={() => pointBadge(false)}
+                  onFocus={(e) => holdBadge(e.target.matches(":focus-visible"))}
+                  onBlur={() => holdBadge(false)}
+                >
+                  <TechnicianBadge
+                    l={l}
+                    label={scenes[0].label[l]}
+                    open={certificate}
+                  />
+                </div>
+              ) : (
+                <div className="eyeline mono">
+                  <i className="bars" aria-hidden="true">
+                    <b />
+                    <b />
+                    <b />
+                    <b />
+                    <b />
+                  </i>
+                  {current.label[l]}
+                </div>
+              )}
+              <div className="story-type display">
+                {current.title[l].split(" ").map((word, i) => (
+                  <span key={i}>
+                    <strong>{word}</strong>
+                  </span>
+                ))}
               </div>
-            ) : (
-              <div className="eyeline mono">
-                <i className="bars" aria-hidden="true">
-                  <b />
-                  <b />
-                  <b />
-                  <b />
-                  <b />
-                </i>
-                {current.label[l]}
-              </div>
-            )}
-            <div className="story-type display">
-              {current.title[l].split(" ").map((word, i) => (
-                <span key={i}>
-                  <strong>{word}</strong>
-                </span>
-              ))}
+              <p>{current.copy[l]}</p>
             </div>
-            <p>{current.copy[l]}</p>
           </div>
         </div>
-      </div>
+      )}
       <button
         type="button"
         className="story-surface"

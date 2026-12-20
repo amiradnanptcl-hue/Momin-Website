@@ -5,6 +5,8 @@ import * as T from "three";
 
 export function baker(canvas: HTMLCanvasElement) {
   const { renderer, scene, camera } = createStudio(canvas);
+  // The first manual clear must preserve the gaps around every component.
+  renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
   return function bake(name: string) {
     const { group, panel, glass, shell, tray, eye, board, coil, battery, h } =

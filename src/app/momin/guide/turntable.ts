@@ -24,7 +24,9 @@ export async function makeTurntable(
   const ctx = canvas.getContext("2d");
   if (!ctx || img.naturalWidth !== 1152)
     throw Error("Phone surfaces unavailable");
-  const { w, h, z, finish } = profile(name);
+  const { w, h, z, finish, layout } = profile(name);
+  const duo =
+    layout === "fold" ? (await import("./duo")).makeDuo(canvas, img) : null;
   const metal = "#" + finish.toString(16).padStart(6, "0");
   const mm = (h * 1.04) / 512; // Matches the orthographic texture baker.
   const corner = home ? 9 : 14;
@@ -42,7 +44,8 @@ export async function makeTurntable(
   const alloy = lining("#675f59", "#c1bcb4", "#817d77");
   const frame = lining("#303033", metal, "#5d5750");
 
-  function render(pose: Pose, yaw = 0, pitch = 0) {
+  function render(pose: Pose, yaw = 0, pitch = 0, opening = 1) {
+    if (duo && pose === "exploded") return duo(yaw, pitch, opening);
     const { rx, ry, rz, sy, open, inside } = projection(pose, w, h, yaw, pitch);
     const cx = Math.cos(rx),
       cy = Math.cos(ry),

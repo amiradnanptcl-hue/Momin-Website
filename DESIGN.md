@@ -6,7 +6,7 @@ The story starts with Momin at the microscope. Visitors can follow his training 
 
 | File under `src/app/momin/` | Purpose |
 | --- | --- |
-| `Story.tsx` | Four chapters, training photographs, pause, swipe gestures and reduced motion |
+| `Story.tsx`, `reel.css` | Opening film, training photographs, chip work, teardown, animated contact card, pause, swipe gestures and reduced motion |
 | `MominLanding.tsx` | Navigation, language preference, gallery, FAQ and footer |
 | `Playback.tsx` | Visibility and progress controls for timed illustrations |
 | `FooterReel.tsx` and `footer.css` | Compact contact area, Instagram reel preview and portrait player |
@@ -24,6 +24,12 @@ The story starts with Momin at the microscope. Visitors can follow his training 
 | `studio.css`, `overlay.css`, `journey.css` | Responsive layouts, motion, print-inspired registration marks, type and dialog styles |
 
 If contact details change, also update the structured metadata in `src/app/layout.tsx` and the contact card in `public/studio/Momin-Ali.vcf`.
+
+## Opening reel
+
+The silent 6.4-second opening film uses Momin’s actual bench photograph, the camera detail, his scan and the handover photograph. The phone and desktop files are H.264 at 30 fps in 576 × 720 and 800 × 1000. To regenerate them from the original photos, run `node tools/film/intro.cjs` with FFmpeg and `@napi-rs/canvas` 0.1.100 available to Node. These tools run offline. The website needs neither tool at runtime.
+
+The poster is visible immediately. A timed still sequence covers blocked playback and data saver. The following chapters and the closing logo are rendered in the page so that text stays sharp in English and Urdu. The logo, phone number and social icons come from the same files as the header and footer. Only the footer links out to the social accounts.
 
 ## Footer reel
 

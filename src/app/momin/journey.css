@@ -72,6 +72,42 @@
 .story .frame.portrait .optical-insert img {
   object-position: 50% 46%;
 }
+.story .handover {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #060a0b;
+  opacity: 0;
+}
+.story .handover[data-loaded="false"] {
+  background: transparent;
+}
+.story .cut-clock .handover picture {
+  width: min(100%, 96cqh);
+}
+.story .cinema .cut-clock .handover picture img {
+  object-position: center 5%;
+}
+@media (max-width: 740px) {
+  .story .cut-clock .handover picture {
+    inset: clamp(0px, 12cqh - 50px, 22px) 0 auto;
+    margin: auto;
+    width: min(100%, 89cqh);
+    mask-image: linear-gradient(transparent, #000 10%);
+  }
+  .story .cinema .cut-clock .handover picture img {
+    object-position: center top;
+  }
+  @container (min-aspect-ratio: 89/100) {
+    .story .cut-clock .handover picture {
+      mask-image:
+        linear-gradient(transparent, #000 10%),
+        linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+      mask-composite: intersect;
+    }
+  }
+}
 .story .cut-clock:not(:has([data-loaded="true"])) .lens-index {
   opacity: 0 !important;
 }
@@ -128,35 +164,47 @@
   .story .lens-index {
     animation: inspect-lens var(--duration) linear both;
   }
-  .story:not(.running) :is(.cut-clock, .lens-index) {
+  .story .handover {
+    animation: handover-cut var(--duration) ease-in-out both;
+  }
+  .story:not(.running) :is(.cut-clock, .lens-index, .handover) {
     animation-play-state: paused;
   }
 }
 @keyframes optics-cut {
-  0%,
-  77%,
-  100% {
+  0% {
     visibility: hidden;
   }
-  46% {
+  31%,
+  100% {
     visibility: visible;
+  }
+}
+@keyframes handover-cut {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
   }
 }
 @keyframes inspect-lens {
   0%,
-  46% {
+  31% {
     transform: scale(1.23) rotate(-13deg);
     opacity: 0;
   }
-  50% {
+  36% {
     transform: scale(1) rotate(0);
     opacity: 1;
   }
-  71% {
+  66% {
     transform: scale(0.97) rotate(77deg);
     opacity: 1;
   }
-  77%,
+  72%,
   100% {
     transform: scale(0.96) rotate(90deg);
     opacity: 0;
@@ -332,7 +380,7 @@
   }
 }
 
-/* The chapter ends just before the certificate would leave the center. */
+/* The four central training photos each hold for a beat. */
 .archive-deck {
   position: absolute;
   top: 14%;

@@ -6,6 +6,8 @@
 
 Momin Ali is an independent iPhone repair technician based in Rawalpindi and Islamabad. His English and Urdu portfolio shows the work behind eight repair services, from screen replacement to microsoldering. Visitors can check a symptom and review a quote request before opening WhatsApp.
 
+[Watch the portrait reel](docs/previews/ifix-reel.mp4) · Momin at the microscope, the certificate handover and the animated iFix contact card. The website also shows his training, chip work and phone teardown before the story loops.
+
 ## On a phone
 
 | My Services | iPhone Checkup | Parts key | مرمت کے مراحل |
@@ -13,6 +15,7 @@ Momin Ali is an independent iPhone repair technician based in Rawalpindi and Isl
 | [![Screen and internal layers separated in the service tour](docs/previews/services.jpg)](https://mominali.tech/#services) | [![Model picker, See inside button and illustrated symptoms](docs/previews/checkup.jpg)](https://mominali.tech/#checkup) | [![Battery 16 selected in the iPhone 16 Pro internal diagram](docs/previews/parts.jpg)](https://mominali.tech/#checkup) | [![Microsoldering and return step in the Urdu repair guide](docs/previews/repair-urdu.jpg)](https://mominali.tech/?lang=ur#process) |
 
 - **Explore the phone.** The service tour runs automatically. Swipe, choose a service or move the slider to pause on a component. Start a quote with that service selected.
+- **Open the Duo.** In iPhone Checkup, select iPhone Duo and tap **Exploded** to replay the hinge opening. The display unfolds before the parts separate. Tap a marker to start a check.
 - **Find a part.** In iPhone Checkup, select a model. Where an internal diagram is available, **See inside** opens it directly. Tap a number or its entry in the parts key to zoom. Try the iPhone 16 Pro battery, numbered 16 in the internal view and 13 in the exploded view.
 - **Follow a repair.** Move through diagnosis, quote, repair and return. Switch languages from the menu. Open the workshop film from the menu or tap the technician badge to inspect the certificate.
 

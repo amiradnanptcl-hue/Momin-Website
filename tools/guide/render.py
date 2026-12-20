@@ -31,6 +31,11 @@ bundle = subprocess.check_output([
     os.getenv("ESBUILD", "esbuild"), str(src / "rig.ts"),
     "--bundle", "--global-name=lab"
 ], text=True)
+if "iPhone Duo" in names:
+    fold = subprocess.check_output([
+        os.getenv("ESBUILD", "esbuild"), str(src / "duo.ts"),
+        "--bundle", "--global-name=hinge"
+    ], text=True)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
@@ -44,9 +49,23 @@ with sync_playwright() as pw:
         page.evaluate("(name) => { window.rig = lab.makeRig(screenCanvas, name) }", name)
         views = {}
         for pose, keys in poses.items():
-            anchors, pixels = page.evaluate("""pose => [
-                rig.render(pose),screenCanvas.toDataURL("image/webp",.92).split(",")[1]
-            ]""", pose)
+            if name == "iPhone Duo" and pose == "exploded":
+                page.add_script_tag(content=fold)
+                sheet = (out.parent / "turn" / f"{code}.webp").read_bytes()
+                anchors, pixels = page.evaluate("""async data => {
+                    const atlas = new Image();
+                    atlas.src = 'data:image/webp;base64,' + data;
+                    await atlas.decode();
+                    const canvas = document.createElement('canvas');
+                    canvas.width = screenCanvas.width;
+                    canvas.height = screenCanvas.height;
+                    return [hinge.makeDuo(canvas, atlas)(),
+                        canvas.toDataURL("image/webp",.92).split(",")[1]];
+                }""", base64.b64encode(sheet).decode())
+            else:
+                anchors, pixels = page.evaluate("""pose => [
+                    rig.render(pose),screenCanvas.toDataURL("image/webp",.92).split(",")[1]
+                ]""", pose)
             image = base64.b64decode(pixels)
             assert image[8:12] == b"WEBP" and len(image) > 3500, (name, pose)
             (out / f"{code}-{pose}.webp").write_bytes(image)
@@ -57,4 +76,4 @@ with sync_playwright() as pw:
         print(name, flush=True)
     browser.close()
 
-coords.write_text(json.dumps(points, separators=(",", ":"), sort_keys=True) + "\n")
+coords.write_text(json.dumps(points, separators=(",", ":")) + "\n")

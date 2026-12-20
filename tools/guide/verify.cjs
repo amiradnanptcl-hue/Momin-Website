@@ -47,6 +47,7 @@ for (const name of modelNames) {
   assert.equal(sheet.toString("ascii", 12, 16), "VP8X", name);
   assert.equal(sheet.readUIntLE(24, 3) + 1, 1152, name);
   assert.equal(sheet.readUIntLE(27, 3) + 1, 1536, name);
+  assert.ok(sheet[20] & 0x10, name + " needs transparent layer edges");
   assert.ok(geometry.h > geometry.w && geometry.z > 4, name);
   for (const pose of ["front", "back", "inside", "exploded", "port"]) {
     const bytes = fs.readFileSync(

@@ -1,10 +1,12 @@
 import { limitedDevice } from "../media";
 import type { Pose } from "./rig";
 import { makeTurntable } from "./turntable";
+import { profile } from "./profiles";
 
-export type OrbitState = "ready" | "loading" | "turning" | "angled" | "error";
+export type OrbitState =
+  "ready" | "loading" | "closed" | "unfolding" | "turning" | "angled" | "error";
 type Renderer = {
-  render: (pose: Pose, yaw: number, pitch: number) => void;
+  render: (pose: Pose, yaw: number, pitch: number, opening?: number) => void;
   dispose: () => void;
 };
 
@@ -20,6 +22,8 @@ export function createOrbit(
   notify: (s: OrbitState) => void,
 ) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  // One hinged model for both touch and desktop, including the final poster.
+  const fold = profile(name).layout === "fold";
   let state: OrbitState = "ready";
   let pose = initial,
     yaw = 0,
@@ -43,6 +47,7 @@ export function createOrbit(
       }
     | undefined;
   let lightweight =
+    fold ||
     navigator.maxTouchPoints > 0 ||
     limitedDevice() ||
     !window.WebGL2RenderingContext;
@@ -64,10 +69,11 @@ export function createOrbit(
     drag = undefined;
     update("ready");
   }
-  function reset(next = pose) {
+  function reset(next?: Pose) {
     interacted = true;
-    pose = next;
+    pose = next ?? pose;
     settle();
+    if (next === "exploded" && fold && !reduce.matches) void begin(false, true);
   }
   function release() {
     canvas?.removeEventListener("webglcontextlost", lost);
@@ -138,11 +144,12 @@ export function createOrbit(
     }
   }
   // Keep the still and its hit targets until the first frame has been drawn.
-  async function begin(turning: boolean) {
+  async function begin(turning: boolean, unfold = false) {
     cancel();
     const token = generation;
+    if (unfold) update("closed");
     if (!renderer) {
-      update("loading");
+      if (!unfold) update("loading");
       try {
         const { el, driver } = await load();
         if (disposed || token !== generation) {
@@ -166,9 +173,16 @@ export function createOrbit(
         settle();
         return;
       }
-      if (turning) {
-        start ??= time;
-        const t = (time - start) / 4600;
+      start ??= time;
+      const elapsed = time - start;
+      const intro = unfold ? 3400 : 0;
+      const opening = elapsed < intro;
+      if (unfold && !opening && !turning) {
+        settle();
+        return;
+      }
+      if (turning && !opening) {
+        const t = (elapsed - intro) / 4600;
         if (t >= 1) {
           settle();
           return;
@@ -178,13 +192,13 @@ export function createOrbit(
         pitch = Math.sin(phase) * 0.065;
       }
       try {
-        renderer.render(pose, yaw, pitch);
+        renderer.render(pose, yaw, pitch, opening ? elapsed / intro : 1);
       } catch {
         failure(turning);
         return;
       }
-      update(turning ? "turning" : "angled");
-      if (turning) frame = requestAnimationFrame(paint);
+      update(opening ? "unfolding" : turning ? "turning" : "angled");
+      if (turning || opening) frame = requestAnimationFrame(paint);
     };
     frame = requestAnimationFrame(paint);
   }
@@ -250,14 +264,18 @@ export function createOrbit(
     )
       return;
     clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      if (
-        !drag &&
-        !field.contains(document.activeElement) &&
-        !document.querySelector("dialog[open]")
-      )
-        void begin(true);
-    }, 700);
+    const unfold = fold && pose === "exploded";
+    timer = window.setTimeout(
+      () => {
+        if (
+          !drag &&
+          !field.contains(document.activeElement) &&
+          !document.querySelector("dialog[open]")
+        )
+          void begin(true, unfold);
+      },
+      unfold ? 0 : 700,
+    );
   }
   const observer = new IntersectionObserver(
     ([entry]) => {

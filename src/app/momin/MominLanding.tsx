@@ -20,7 +20,7 @@ import {
   Expand,
   Award,
 } from "lucide-react";
-import { nav, photos, urNumber, faq, tel, email, whatsapp } from "./content";
+import { networks, mobile, nav, photos, urNumber, faq, tel, email, whatsapp } from "./content";
 import { Certificate, Viewer, Overlay, file, WhatsAppIcon } from "./Details";
 import { Checkup } from "./guide/Checkup";
 import { Procedure } from "./Procedure";
@@ -36,6 +36,7 @@ import "./studio.css";
 import "./explorer.css";
 import "./overlay.css";
 import "./journey.css";
+import "./reel.css";
 import "./drawer.css";
 import "./repair.css";
 import "./urdu.css";
@@ -241,13 +242,6 @@ function Workshop({
 // Scroll and overlay updates should leave the guide and photo strip intact.
 const Guide = memo(Checkup);
 const Archive = memo(Workshop);
-const networks = [
-  ["Instagram", "https://www.instagram.com/momin__512", "انسٹاگرام"],
-  ["TikTok", "https://www.tiktok.com/@momin_ali_512", "ٹک ٹاک"],
-  ["Facebook", "https://www.facebook.com/share/1DhodbhHvZ/", "فیس بک"],
-  ["Telegram", "https://t.me/MominAli512", "ٹیلی گرام"],
-  ["WhatsApp", whatsapp, "واٹس ایپ"],
-] as const;
 export default function MominLanding() {
   const saved = useSyncExternalStore(subscribe, readLang, () => 0);
   const [choice, setChoice] = useState<number>();
@@ -516,7 +510,7 @@ export default function MominLanding() {
               <div className="direct">
                 <a href={tel}>
                   <PhoneCall size={16} aria-hidden="true" />
-                  <bdi dir="ltr">+92 312 0123816</bdi>
+                  <bdi dir="ltr">{mobile}</bdi>
                 </a>
                 <a href={"mailto:" + email}>
                   <Mail size={17} aria-hidden="true" />

@@ -3,6 +3,15 @@ export const whatsapp = "https://wa.me/923120123816";
 export const tel = "tel:+923120123816";
 export const email = "contact@mominali.tech";
 
+export const mobile = "+92 312 0123816";
+export const networks = [
+  ["Instagram", "https://www.instagram.com/momin__512", "انسٹاگرام"],
+  ["TikTok", "https://www.tiktok.com/@momin_ali_512", "ٹک ٹاک"],
+  ["Facebook", "https://www.facebook.com/share/1DhodbhHvZ/", "فیس بک"],
+  ["Telegram", "https://t.me/MominAli512", "ٹیلی گرام"],
+  ["WhatsApp", whatsapp, "واٹس ایپ"],
+] as const;
+
 export const serviceHeading = ["My Services", "میری خدمات"] as const;
 
 export const nav = [
